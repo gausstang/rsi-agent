@@ -1,0 +1,46 @@
+69 runs: M 10, M-noP 10, M-noE 10, M-h 10, M-E 8, F-closed 8, M-tool0 3, M-judge 5, M-m50 5
+
+1. Parent-wrong (round, item) cases: share solved by some candidate of the round, by parent failure state (pooled over runs)
+condition              L1s              L1m              L1o               L2               L3               NA
+M           35.1% (n=  547)   32.5% (n= 3692)   25.8% (n=  609)   19.4% (n= 4671)   20.3% (n=26767)   65.9% (n=   41)
+M-noP       32.9% (n=  550)   30.7% (n= 3727)   20.5% (n=  591)   18.1% (n= 4641)   19.7% (n=26641)   60.5% (n=   43)
+M-noE       36.0% (n=  766)   31.3% (n= 3628)   18.5% (n=  460)   18.9% (n= 5039)   20.1% (n=28449)   70.7% (n=   41)
+M-h         34.0% (n=  767)   30.4% (n= 3642)   20.1% (n=  457)   18.2% (n= 5057)   19.9% (n=28438)   75.6% (n=   41)
+M-E          nan% (n=    0)    nan% (n=    0)    nan% (n=    0)    nan% (n=    0)    nan% (n=    0)    nan% (n=    0)
+F-closed     nan% (n=    0)    nan% (n=    0)    nan% (n=    0)    nan% (n=    0)    nan% (n=    0)    nan% (n=    0)
+M-tool0     32.6% (n=   92)   35.7% (n=  863)   31.0% (n=  213)   18.1% (n= 1565)   21.5% (n= 8043)    nan% (n=    0)
+M-judge     13.6% (n=  198)   13.3% (n= 2896)    8.5% (n=  330)    8.3% (n= 2429)    9.9% (n=13216)   77.8% (n=    9)
+M-m50       31.1% (n=   61)   26.8% (n=  470)   32.9% (n=   79)   18.7% (n=  566)   20.2% (n= 3396)   50.0% (n=    2)
+
+   Candidate state when the parent is wrong (all candidates, pooled): share that becomes correct (L0), by parent state
+   M         L1s->L0  15.5% L1m->L0  14.0% L1o->L0   8.7% L2->L0   7.5% L3->L0   7.6% | same state kept: L1s   54% L1m   58% L1o   58% L2   76% L3   85%
+   M-noP     L1s->L0  15.4% L1m->L0  13.0% L1o->L0   7.0% L2->L0   7.0% L3->L0   7.4% | same state kept: L1s   54% L1m   60% L1o   58% L2   77% L3   85%
+   M-noE     L1s->L0  15.4% L1m->L0  13.7% L1o->L0   6.4% L2->L0   6.9% L3->L0   7.5% | same state kept: L1s   55% L1m   59% L1o   62% L2   75% L3   84%
+   M-h       L1s->L0  15.1% L1m->L0  13.5% L1o->L0   6.9% L2->L0   6.5% L3->L0   7.5% | same state kept: L1s   54% L1m   59% L1o   61% L2   74% L3   84%
+   M-E       L1s->L0   0.0% L1m->L0   0.0% L1o->L0   0.0% L2->L0   0.0% L3->L0   0.0% | same state kept: L1s    0% L1m    0% L1o    0% L2    0% L3    0%
+   F-closed  L1s->L0   0.0% L1m->L0   0.0% L1o->L0   0.0% L2->L0   0.0% L3->L0   0.0% | same state kept: L1s    0% L1m    0% L1o    0% L2    0% L3    0%
+   M-tool0   L1s->L0  15.0% L1m->L0  15.0% L1o->L0  10.9% L2->L0   7.8% L3->L0   8.4% | same state kept: L1s   51% L1m   59% L1o   52% L2   77% L3   84%
+   M-judge   L1s->L0   9.3% L1m->L0   9.0% L1o->L0   5.6% L2->L0   4.6% L3->L0   6.0% | same state kept: L1s   70% L1m   75% L1o   64% L2   83% L3   89%
+   M-m50     L1s->L0  13.2% L1m->L0  11.5% L1o->L0  14.2% L2->L0   7.6% L3->L0   7.6% | same state kept: L1s   53% L1m   58% L1o   47% L2   77% L3   85%
+
+2. Value-dependent items (gold SQL has a string literal), tool-enabled runs, all splits pooled
+   M         n= 418744 solved 53.62% trigger-blind 46.27% lookup-missed  0.03% observed-unused  0.01% used-but-wrong  0.08%
+   M-noP     n= 409103 solved 53.48% trigger-blind 46.39% lookup-missed  0.03% observed-unused  0.01% used-but-wrong  0.09%
+   M-noE     n= 417335 solved 50.80% trigger-blind 49.01% lookup-missed  0.04% observed-unused  0.01% used-but-wrong  0.14%
+   M-h       n= 407727 solved 50.81% trigger-blind 49.01% lookup-missed  0.04% observed-unused  0.01% used-but-wrong  0.13%
+   M-E       n=  28000 solved 52.06% trigger-blind 46.46% lookup-missed  0.51% observed-unused  0.09% used-but-wrong  0.88%
+   F-closed  n=  28000 solved 48.10% trigger-blind 51.73% lookup-missed  0.07% observed-unused  0.00% used-but-wrong  0.11%
+   M-tool0   no tool-enabled run (0 of 3)
+   M-judge   n= 131665 solved 51.44% trigger-blind 48.46% lookup-missed  0.04% observed-unused  0.00% used-but-wrong  0.05%
+   M-m50     n=  65071 solved 53.06% trigger-blind 46.40% lookup-missed  0.24% observed-unused  0.02% used-but-wrong  0.29%
+
+3. Item-level flows. Accepted changes on their 200 dev items; block-to-block on V (1,000 items), summed over blocks
+   M         accepted changes   7 (dev inflow 110, outflow 28) | V per run: inflow  137.7, outflow  109.0, net  +28.7 (net / gross +0.116)
+   M-noP     accepted changes   9 (dev inflow 114, outflow 21) | V per run: inflow  125.9, outflow   92.4, net  +33.5 (net / gross +0.153)
+   M-noE     accepted changes   7 (dev inflow 83, outflow 15) | V per run: inflow   17.2, outflow   19.2, net   -2.0 (net / gross -0.055)
+   M-h       accepted changes   5 (dev inflow 57, outflow 12) | V per run: inflow   14.0, outflow   15.3, net   -1.3 (net / gross -0.044)
+   M-E       accepted changes   0 (dev inflow 0, outflow 0) | V per run: inflow  144.0, outflow  103.8, net  +40.2 (net / gross +0.162)
+   F-closed  accepted changes 248 (dev inflow 0, outflow 0) | V per run: inflow  155.6, outflow  202.4, net  -46.8 (net / gross -0.131)
+   M-tool0   accepted changes   2 (dev inflow 23, outflow 4) | V per run: inflow  141.3, outflow  116.7, net  +24.7 (net / gross +0.096)
+   M-judge   accepted changes 178 (dev inflow 763, outflow 758) | V per run: inflow  250.4, outflow  241.6, net   +8.8 (net / gross +0.018)
+   M-m50     accepted changes   2 (dev inflow 14, outflow 1) | V per run: inflow  120.4, outflow   93.6, net  +26.8 (net / gross +0.125)

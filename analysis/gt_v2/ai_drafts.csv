@@ -1,0 +1,106 @@
+item_id,ai_pred_correct,ai_gold_wrong,ai_reason
+1b9e1ce3c7,Y,N,"Returns the molecule label ('-'), answering whether TR124 is carcinogenic per evidence."
+92e5ab4b53,Y,N,Same count; subquery on Country name equals gold join.
+ce1ab6ac21,Y,N,Same joins and filter on power_name; identical rows.
+6d1f7957a1,N,N,"Returns 6 duplicate class rows instead of the distinct speed classes (Balanced, Fast)."
+9dc2058448,N,N,No DISTINCT: 20 rows with repeated emails instead of the 3 distinct people.
+62834d8576,N,N,Self-joins via otherFaceIds and returns card ids instead of cardKingdomFoilId/cardKingdomId pairs; empty result.
+fcb20877c5,Y,N,Top bounty VoteTypeId=8 vote joined to user; same display name and website.
+60c3081085,U,N,"No DISTINCT; 129 vs 128 rows, extra row may be a duplicate team or a same-named distinct team."
+911da6c103,N,N,Takes Segment from gasstations instead of the customer's segment in customers.
+7aa3aeef4e,Y,N,Follows evidence formula with x100 and 2019 date range; same 10.0.
+1fa3cf6b80,N,N,Uses literal bond_type ' = ' with spaces instead of '='; returns no molecules.
+9ec61249c8,Y,N,Gold eyes and Marvel publisher via subquery; same count 2.
+df5a678998,Y,N,Filters comments by the given CreationDate; same text.
+285e7b6dd0,Y,N,OR on the two blocks equals IN; same rows.
+dd79d673ac,Y,N,Neutral alignment via subquery; same 28 names.
+bad367ebf3,N,N,"Uses results.time over all races, ignoring lap 1 in lapTimes."
+76e91b62d1,Y,N,Same query and result.
+f8e6f49673,Y,N,Counts hero_power rows for Amazo; same 44.
+d3d50c1d55,N,N,Unneeded inner joins to frpm and satscores drop all rows; empty result.
+9fd7054424,Y,N,Meetings with more than 10 attendees via HAVING; same count 4.
+2d70872d95,Y,N,Same grouping by expense_description with approved filter; same totals.
+902c8344ff,Y,N,Same join on OwnerUserId; same location.
+e650e71555,N,Y,"Repeats each ruling once per printing (12 rows, few distinct); gold has the same duplicates."
+9435ba37ea,N,N,No DISTINCT: 479 rows repeating patients per lab record instead of distinct patients with age.
+e88504d515,Y,N,Same joins and filter on full_name; same 4 powers.
+840df5cc19,Y,N,Ratio per evidence with label; same value and label.
+1c84d1c06c,Y,N,Counts badges for csgillespie via subquery; same 95.
+0edcd7d52f,Y,N,"Join via player_fifa_api_id, distinct players, filters per evidence; same 892."
+8314e3e67a,Y,N,Distinct attending members for Community Theater 2019; same 17.
+cd55287a9f,Y,N,heading_accuracy on 2014-09-18 for the player via fifa id; same 65.
+6075ca7532,Y,N,Same filter; same count.
+4bf163da57,Y,N,Same filters; same count 2.
+d7bc6e77cc,Y,N,Counts hero_power rows for Super Strength; same 358.
+75da77598c,Y,N,Blue hair and male via subqueries; same races.
+f5e07d0b5f,Y,N,MAX(duration) per evidence; same value as gold.
+ab9da331d4,Y,N,Same filters; same count 2.
+5b3fe09cf9,N,N,Returns budget categories instead of the events' own category (event type).
+f929dbe36d,Y,N,Same filters; same Q1 time.
+ed56507f90,Y,Y,Distinct languages with flavor text; gold repeats languages (15 rows vs 8 distinct).
+bfe26c76fb,Y,N,Same filters per evidence; same average.
+4bc721387f,N,N,Filters set code LIKE '%RUSS%' instead of Russian translations; empty result.
+4b6232fc18,Y,N,Distinct translation languages for baseSetSize 309; same 10 rows.
+1b933c9c32,Y,N,Evidence formula with x100 over 2019 events; same 10.0.
+bff91c0034,Y,N,Same filter; same count 122.
+c329bd87ac,U,N,Hardcodes a member_id instead of filtering by Angela Sanders' name; output matches.
+f294992fac,Y,N,Same query and result.
+4c38ec4985,N,N,Counts lab rows (299) instead of distinct admitted patients (24).
+822059c0ba,Y,N,Looks up via driverRef 'davidson'; same URL.
+d6544af687,N,N,Joins votes on his posts and uses integer division; not his posts over his votes.
+a974024564,Y,N,Sums bounty over votes on posts with 'data' in title; same 250.
+e0e48b77d3,N,N,Compares set code instead of name to 'From the Vault: Lore'; empty result.
+800194b12a,Y,N,Evidence formula with x100 over 2019 events; same 10.0.
+5714141817,N,N,Lists all 12 years instead of only the last (MAX year) season.
+41b5363864,Y,N,MAX(home_team_goal) for Eredivisie; same 10.
+50d09b02ab,Y,N,Same join; same DisplayName.
+3cc5c68318,N,N,Query fails (no such column Laboratory.ID) and selects aCL columns instead of ANA.
+0a90420159,U,N,Uses event.status instead of evidence-defined budget.event_status; same value 'Closed'.
+3d558e50a3,N,N,Query fails: card.account_id does not exist.
+1fee43d643,N,Y,Pred uses RNP='-' (0 rows) instead of 'negative'/'0'; gold's OR/AND precedence drops admission filter for negatives.
+38fcdc69dc,Y,N,Same query and result.
+484f4163fd,N,N,Counts non-null UpVotes rather than users with UpVotes = 0; gives 100%.
+c3d4fff012,N,N,"Groups transactions by date in 1993, not accounts opened in 1993 by month; yearly comparison subquery malformed."
+f5dec7418d,N,N,"Does not exclude NULL dob, which sorts first; returns wrong nationality."
+b633942dcb,N,Y,Repeats the ruling text per printing (10 rows); gold has the same duplicates.
+4814c45ca1,U,N,Lists the ids but gives no explicit count; count only implicit as row count (same as gold).
+cbb1791541,U,N,Age average uses SUM/COUNT incl. NULL ages per literal evidence (9.13); gold AVG ignores NULLs (34.08).
+1c42473408,N,N,Hardcodes setCode '10E' instead of translation filter and repeats names (508 vs 368 distinct).
+300168aa4b,Y,N,Same joins; same 5 powers.
+ae3d071acd,N,N,No DISTINCT: 418 rows with repeated names instead of 136 distinct cards.
+e1c6dd4351,Y,N,Same joins; same 5 powers.
+126ce587c5,Y,N,Top Reputation via ORDER BY LIMIT 1; same name (tie handling acceptable).
+b8a512049e,Y,N,AVG(heading_accuracy) per player above 180 cm; same top 10.
+9a46191377,Y,N,Average of yearly race counts 2000-2009; same 17.4.
+006a5fbf17,Y,N,"Same 57 schools; returns DOCType description rather than DOC code, both give the DOC type."
+6a28ded95f,N,Y,dob > '1975-01-01' includes drivers born in 1975; gold repeats drivers per result row.
+f6f0831676,Y,N,"Card id, ruling text and hasContentWarning present; extra col card text."
+94138f0166,N,N,Query fails (no such column height) and orders by overall_rating.
+2e6aa2c778,Y,N,Distinct users with Supporter badge in 2011; same 1232.
+f7f2c3fe22,Y,Y,"Pred uses Description year per evidence; gold uses First Date, contrary to evidence."
+4ec2242a4c,Y,N,Same joins; same name and race.
+0d4b07e036,N,N,No DISTINCT: 11 rows repeating members instead of the 3 distinct members.
+478cc45a1d,Y,N,Same ordering by budget amount; same event.
+2fccb3a23f,N,Y,"Uses event attendance plus status filter, not budget/expense; gold repeats names (4 rows, 2 people)."
+b42f74b318,Y,N,Three counties tie for most closures; returns one tied county (tie).
+2d05bb9460,Y,N,Same filters on name and number; same 6 languages.
+2c7ff98927,N,N,Query fails: First Date taken from Laboratory alias instead of Patient.
+4d68403141,Y,N,Same join; same eye colour.
+38a3b0af1a,Y,N,Distinct Spanish set codes; same 121 rows.
+8ce55c8a23,Y,N,Most draws in 2015/2016 by league; same league.
+93d151ec7b,Y,N,Same filter and ordering; same artist.
+9c0b855bb8,Y,N,Same join and date filter; same 4 categories.
+f0f6f86132,N,N,Counts triple bonds (6) instead of distinct molecules (4).
+60d7aa1919,Y,N,Same joins; loan amount and status match.
+f61cc6f987,Y,N,Away team of the match with max away goals; same team.
+ed0b5da3cf,Y,N,Join to sets on setCode; same type.
+43ecc680ae,U,N,Returns connected atom pairs (both directions) rather than distinct atom ids; question can be read either way.
+3ebf073baa,N,N,Query fails (AvgScrMath not in schools) and omits mail street and 7th-row selection.
+db5a010ecf,Y,N,Distinct languages for ARC Archenemy; same 10 rows.
+fe891076bf,Y,N,Text comparison toughness '99'; same count 1.
+0a5d4f0554,Y,N,Same query and result.
+09b0ca5a71,Y,N,Excludes Human race id; same average 109.0.
+d20ddd98b0,Y,Y,One diagnosis per qualifying patient (68); gold repeats per lab record (544 rows).
+194104f770,Y,N,Counts hero_power rows for Stealth; same 127.
+3fdf78a402,Y,N,Percentage per evidence with x100; same 100.0.
+d866e48c9f,Y,N,Brown eyes via subquery and weight filter; same 91 rows.

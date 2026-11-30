@@ -42,6 +42,7 @@ The runs used one NVIDIA H800 GPU (80 GB) under Ubuntu 22.04, with:
 - vLLM 0.31.0
 - Python 3.12.3
 - PyTorch 2.13.0 (CUDA 13.0)
+- Transformers 5.17.0
 - PEFT 0.21.2
 - TRL 1.14.2
 
