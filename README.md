@@ -31,7 +31,7 @@ Seven primary hypotheses (eight tests, Holm correction) and nine secondary hypot
 
 ## Data and outputs
 
-- **Run outputs, logs, LoRA adapters, analysis archives and the data splits** are in the Zenodo dataset record DOI 10.5281/zenodo.DATASET_RECORD_NUMBER.
+- **Run outputs, logs, LoRA adapters, analysis archives and the data splits** are in the Zenodo dataset record DOI 10.5281/zenodo.24685334.
 - **BIRD** is not redistributed here. Obtain it from its authors (CC BY-SA 4.0).
 - **Qwen3 weights** (4B, 8B and 14B) are not included. Obtain them from the Qwen3 release.
 
