@@ -1,0 +1,648 @@
+﻿item_id,db_id,question,evidence,gold_sql,pred_sql,gold_result,pred_result,pred_correct (Y/N/U),gold_wrong (Y/N),note
+1b9e1ce3c7,toxicology,Is molecule TR124 carcinogenic?,label = '+' mean molecules are carcinogenic;,SELECT T.label FROM molecule AS T WHERE T.molecule_id = 'TR124',SELECT `molecule`.`label` FROM `molecule` WHERE `molecule`.`molecule_id` = 'TR124',"ok: 1 rows; first: [('-',)]","ok: 1 rows; first: [('-',)]",,,
+92e5ab4b53,european_football_2,How many matches in the 2008/2009 season were held in Belgium?,Belgium refers to Country.name = 'Belgium';,SELECT COUNT(t2.id) FROM Country AS t1 INNER JOIN Match AS t2 ON t1.id = t2.country_id WHERE t1.name = 'Belgium' AND t2.season = '2008/2009',SELECT COUNT(*) FROM Match WHERE Match.country_id = (SELECT id FROM Country WHERE Country.name = 'Belgium') AND Match.season = '2008/2009',"ok: 1 rows; first: [(306,)]","ok: 1 rows; first: [(306,)]",,,
+ce1ab6ac21,superhero,Provide superheroes' names who have the adaptation power.,adaptation power refers to power_name = 'Adaptation';,SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Adaptation',"SELECT `superhero`.`superhero_name`
+FROM `superhero`
+JOIN `hero_power` ON `superhero`.`id` = `hero_power`.`hero_id`
+JOIN `superpower` ON `hero_power`.`power_id` = `superpower`.`id`
+WHERE `superpower`.`power_name` = 'Adaptation'","ok: 5 rows; first: [('Alex Mercer',), ('Doomsday',), ('Legion',), ('Man of Miracles',), ('Vegeta',)]","ok: 5 rows; first: [('Alex Mercer',), ('Doomsday',), ('Legion',), ('Man of Miracles',), ('Vegeta',)]",,,
+6d1f7957a1,european_football_2,"Does the KSV Cercle Brugge team have a slow, balanced or fast speed class?",KSV Cercle Brugge refers to team_long_name = 'KSV Cercle Brugge'; speed class refers to buildUpPlaySpeedClass,SELECT DISTINCT t1.buildUpPlaySpeedClass FROM Team_Attributes AS t1 INNER JOIN Team AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.team_long_name = 'KSV Cercle Brugge',"SELECT `Team_Attributes`.buildUpPlaySpeedClass
+FROM `Team`
+JOIN `Team_Attributes` ON `Team`.team_api_id = `Team_Attributes`.team_api_id
+WHERE `Team`.team_long_name = 'KSV Cercle Brugge'","ok: 2 rows; first: [('Balanced',), ('Fast',)]","ok: 6 rows; first: [('Balanced',), ('Balanced',), ('Fast',), ('Balanced',), ('Balanced',)]",,,
+9dc2058448,student_club,List emails of people who paid more than 20 dollars from 9/10/2019 to 11/19/2019.,expense_date BETWEEN '2019-09-10' and '2019-11-19'; cost > 20,"SELECT DISTINCT T1.email
+FROM member AS T1
+INNER JOIN expense AS T2 ON T1.member_id = T2.link_to_member
+WHERE date(SUBSTR(T2.expense_date, 1, 10)) BETWEEN '2019-09-10' AND '2019-11-19'
+  AND T2.cost > 20;","SELECT `member`.email
+FROM `member`
+JOIN `expense` ON `member`.member_id = `expense`.link_to_member
+WHERE `expense`.expense_date BETWEEN '2019-09-10' AND '2019-11-19'
+  AND `expense`.cost > 20","ok: 3 rows; first: [('elijah.allen@lpu.edu',), ('phillip.cullen@lpu.edu',), ('sacha.harrison@lpu.edu',)]","ok: 20 rows; first: [('elijah.allen@lpu.edu',), ('phillip.cullen@lpu.edu',), ('sacha.harrison@lpu.edu',), ('elijah.allen@lpu.edu',), ('phillip.cullen@lpu.edu',)]",,,
+62834d8576,card_games,Please provide the ids of top three powerful pairs of Kingdom Foil and Kingdom Cards sorted by Kingdom Foil id in alphabetical order.,poweful refers to cardKingdomFoilId is not null AND cardKingdomId is not null,"SELECT cardKingdomFoilId, cardKingdomId FROM cards WHERE cardKingdomFoilId IS NOT NULL AND cardKingdomId IS NOT NULL ORDER BY cardKingdomFoilId LIMIT 3","SELECT
+    c1.id AS kingdom_foil_id,
+    c2.id AS kingdom_card_id
+FROM
+    cards c1
+JOIN
+    cards c2 ON c1.uuid = c2.otherFaceIds
+WHERE
+    c1.cardKingdomFoilId IS NOT NULL
+    AND c1.cardKingdomId IS NOT NULL
+    AND c2.cardKingdomFoilId IS NOT NULL
+    AND c2.cardKingdomId IS NOT NULL
+ORDER BY
+    c1.cardKingdomFoilId
+LIMIT 3","ok: 3 rows; first: [('110502', '110332'), ('110503', '110333'), ('110504', '110334')]",ok: 0 rows; first: [],,,
+fcb20877c5,codebase_community,"Under the vote type of 8, provide the display names and websites URLs of the user who got the highest bounty amount.",vote type of 8 refers to VoteTypeId = 8; the highest bounty amount refers to MAX(BountyAmount);,"SELECT DisplayName, WebsiteUrl FROM users WHERE Id = ( SELECT UserId FROM votes WHERE VoteTypeId = 8 ORDER BY BountyAmount DESC LIMIT 1 )","SELECT `users`.`DisplayName`, `users`.`WebsiteUrl`
+FROM `votes`
+JOIN `users` ON `votes`.`UserId` = `users`.`Id`
+WHERE `votes`.`VoteTypeId` = 8
+ORDER BY `votes`.`BountyAmount` DESC
+LIMIT 1","ok: 1 rows; first: [('probabilityislogic', None)]","ok: 1 rows; first: [('probabilityislogic', None)]",,,
+60c3081085,european_football_2,List the long name of teams with above-average build-up play passing in 2012.,above-average build-up play passing means the build-up play passing of the team is higher than the average level;,"SELECT DISTINCT t4.team_long_name FROM Team_Attributes AS t3 INNER JOIN Team AS t4 ON t3.team_api_id = t4.team_api_id WHERE SUBSTR(t3.`date`, 1, 4) = '2012' AND t3.buildUpPlayPassing > ( SELECT AVG(t2.buildUpPlayPassing) FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE STRFTIME('%Y',t2.`date`) = '2012')","SELECT `Team`.`team_long_name`
+FROM `Team`
+JOIN `Team_Attributes` ON `Team`.`team_api_id` = `Team_Attributes`.`team_api_id`
+WHERE `Team_Attributes`.`date` LIKE '2012%'
+AND `Team_Attributes`.`buildUpPlayPassing` > (SELECT AVG(`Team_Attributes`.`buildUpPlayPassing`) FROM `Team_Attributes` WHERE `Team_Attributes`.`date` LIKE '2012%')","ok: 128 rows; first: [('Aberdeen',), ('AC Ajaccio',), ('Milan',), ('UD Almería',), ('Angers SCO',)]","ok: 129 rows; first: [('Aberdeen',), ('AC Ajaccio',), ('Milan',), ('UD Almería',), ('Angers SCO',)]",,,
+911da6c103,debit_card_specializing,What segment did the customer have at 2012/8/23 21:20:00?,'2012/8/23' can be represented by '2012-08-23',SELECT T2.Segment FROM transactions_1k AS T1 INNER JOIN customers AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.date = '2012-08-23' AND T1.time = '21:20:00',"SELECT `gasstations`.Segment
+FROM `transactions_1k`
+JOIN `gasstations` ON `transactions_1k`.GasStationID = `gasstations`.GasStationID
+JOIN `customers` ON `transactions_1k`.CustomerID = `customers`.CustomerID
+WHERE `transactions_1k`.Date = '2012-08-23' AND `transactions_1k`.Time = '21:20:00'","ok: 1 rows; first: [('KAM',)]","ok: 1 rows; first: [('Premium',)]",,,
+7aa3aeef4e,student_club,"Among all events hold by the Student_Club in 2019, find the percentage share of events related to 'Community Service'","DIVIDE(SUM(type = 'Community Service'), COUNT(event_id)) * 100 where event_date BETWEEN' 2019-01-01' and '2019-12-31'","SELECT CAST(SUM(CASE WHEN type = 'Community Service' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(type) FROM event WHERE SUBSTR(event_date, 1, 4) = '2019'","SELECT 
+    (SUM(CASE WHEN type = 'Community Service' THEN 1 ELSE 0 END) * 100.0 / COUNT(event_id)) AS percentage_share
+FROM 
+    event
+WHERE 
+    event_date BETWEEN '2019-01-01' AND '2019-12-31'","ok: 1 rows; first: [(10.0,)]","ok: 1 rows; first: [(10.0,)]",,,
+1fa3cf6b80,toxicology,Which molecule consisted of Sulphur atom with double bond?,sulphur refers to element - 's'; double bond refers to bond_type = ' = ';,SELECT DISTINCT T1.molecule_id FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 's' AND T2.bond_type = '=',SELECT `molecule`.`molecule_id` FROM `molecule` JOIN `atom` ON `molecule`.`molecule_id` = `atom`.`molecule_id` JOIN `connected` ON `atom`.`atom_id` = `connected`.`atom_id` JOIN `bond` ON `connected`.`bond_id` = `bond`.`bond_id` WHERE `atom`.`element` = 's' AND `bond`.`bond_type` = ' = ',"ok: 68 rows; first: [('TR004',), ('TR015',), ('TR018',), ('TR020',), ('TR024',)]",ok: 0 rows; first: [],,,
+9ec61249c8,superhero,How many gold-eyed superheroes did Marvel Comics publish?,gold-eyed refers to colour = 'Gold' where eye_colour_id = colour.id; superheroes that Marvel Comics published refers to publisher_name = 'Marvel Comics',SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN colour AS T3 ON T1.eye_colour_id = T3.id WHERE T2.publisher_name = 'Marvel Comics' AND T3.colour = 'Gold',SELECT COUNT(*) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.publisher_id = (SELECT id FROM publisher WHERE publisher_name = 'Marvel Comics') AND T2.colour = 'Gold',"ok: 1 rows; first: [(2,)]","ok: 1 rows; first: [(2,)]",,,
+df5a678998,codebase_community,What is the detailed content of the comment of the post which was created on 7/19/2010 7:37:33 PM?,detailed content of the comment refers to Text; created on 7/19/2010 7:37:33 PM CreationDate = 2010-07-19 19:37:33.0',SELECT T1.Text FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T1.CreationDate = '2010-07-19 19:37:33.0',SELECT `Text` FROM comments WHERE CreationDate = '2010-07-19 19:37:33.0',"ok: 1 rows; first: [(""That's just an example - it might have a median that is much smaller, on the order of 200 (it depends on how I partition the data). That would preclude using a normal distribution, right?"",)]","ok: 1 rows; first: [(""That's just an example - it might have a median that is much smaller, on the order of 200 (it depends on how I partition the data). That would preclude using a normal distribution, right?"",)]",,,
+285e7b6dd0,card_games,"Mention the base set size and set code of the set that was in block named ""Masques"" and ""Mirage"".",,"SELECT baseSetSize, code FROM sets WHERE block IN ('Masques', 'Mirage')","SELECT T1.baseSetSize, T1.code
+FROM sets AS T1
+WHERE T1.block = 'Masques' OR T1.block = 'Mirage'","ok: 9 rows; first: [(350, 'MIR'), (350, 'MMQ'), (143, 'NEM'), (144, 'PCY'), (1, 'PMMQ')]","ok: 9 rows; first: [(350, 'MIR'), (350, 'MMQ'), (143, 'NEM'), (144, 'PCY'), (1, 'PMMQ')]",,,
+dd79d673ac,superhero,Describe the names of neutral alignment superheroes.,names of superheroes refers to superhero_name; neutral alignment refers to alignment = 'Neutral';,SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'Neutral',SELECT superhero_name FROM superhero WHERE alignment_id = (SELECT id FROM alignment WHERE alignment = 'Neutral'),"ok: 28 rows; first: [('Ares',), ('Bizarro',), ('Black Flash',), ('Brundlefly',), ('Captain Cold',)]","ok: 28 rows; first: [('Ares',), ('Bizarro',), ('Black Flash',), ('Brundlefly',), ('Captain Cold',)]",,,
+bad367ebf3,formula_1,"List the driver's ID of the top five driver, by descending order, the fastest time during the first lap of the race.",fastest time refers to Min(time);,SELECT driverId FROM lapTimes WHERE lap = 1 ORDER BY time LIMIT 5,"SELECT d.driverId
+FROM drivers d
+JOIN results r ON d.driverId = r.driverId
+ORDER BY r.time ASC
+LIMIT 5","ok: 5 rows; first: [(824,), (810,), (59,), (155,), (815,)]","ok: 5 rows; first: [(6,), (7,), (8,), (9,), (10,)]",,,
+76e91b62d1,codebase_community,"Provide the last edit date and last edit user ID for the post ""Detecting a given face in a database of facial images"".",Title = 'Detecting a given face in a database of facial images';,"SELECT LastEditDate, LastEditorUserId FROM posts WHERE Title = 'Detecting a given face in a database of facial images'","SELECT LastEditDate, LastEditorUserId
+FROM posts
+WHERE Title = 'Detecting a given face in a database of facial images'","ok: 1 rows; first: [('2011-02-15 15:22:25.0', 88)]","ok: 1 rows; first: [('2011-02-15 15:22:25.0', 88)]",,,
+f8e6f49673,superhero,How many powers does Amazo hero have?,Amazo hero refers to superhero_name = 'Amazo';,SELECT COUNT(T1.power_id) FROM hero_power AS T1 INNER JOIN superhero AS T2 ON T1.hero_id = T2.id WHERE T2.superhero_name = 'Amazo',SELECT COUNT(*) FROM hero_power WHERE hero_id = (SELECT id FROM superhero WHERE superhero_name = 'Amazo'),"ok: 1 rows; first: [(44,)]","ok: 1 rows; first: [(44,)]",,,
+d3d50c1d55,california_schools,"In chartered schools with charter number 00D2, what are the names of all the administrators? Include the name of the school and the city to which it belongs","Chartered schools refer to Charter = 1 in the table schools; Full name refers to first name, last name","SELECT AdmFName1, AdmLName1, School, City FROM schools WHERE Charter = 1 AND CharterNum = '00D2'","SELECT 
+    T1.School, 
+    T1.City, 
+    T1.AdmFName1 || ' ' || T1.AdmLName1 AS AdminName1, 
+    T1.AdmFName2 || ' ' || T1.AdmLName2 AS AdminName2, 
+    T1.AdmFName3 || ' ' || T1.AdmLName3 AS AdminName3
+FROM 
+    schools AS T1
+INNER JOIN 
+    frpm AS T2 ON T1.CDSCode = T2.CDSCode
+INNER JOIN 
+    satscores AS T3 ON T1.CDSCode = T3.cds
+WHERE 
+    T1.Charter = 1 
+    AND T1.CharterNum = '00D2'","ok: 8 rows; first: [('Bobby', 'Rodriguez', 'Ronald W. Reagan Elementary', 'Kingsburg'), ('Misti', 'Jennings', 'Island Community Day', 'Kingsburg'), ('Matt', 'Stovall', 'Lincoln Elementary', 'Kingsburg'), ('Shawn', 'Marshall', 'Roosevelt Elementary', 'Kingsburg'), ('Jennifer', 'DuPras', 'Washington Elementary', 'Kingsburg')]",ok: 0 rows; first: [],,,
+9fd7054424,student_club,"Among the events attended by more than 10 members of the Student_Club, how many of them are meetings?",meetings events refers to type = 'Meeting'; attended by more than 10 members refers to COUNT(event_id) > 10,"SELECT COUNT(*) AS meeting_events_over_10
+FROM event AS e
+WHERE e.type = 'Meeting'
+  AND (SELECT COUNT(*) 
+       FROM attendance AS a 
+       WHERE a.link_to_event = e.event_id) > 10;","SELECT COUNT(*) 
+FROM event 
+WHERE type = 'Meeting' 
+  AND event_id IN (
+    SELECT link_to_event 
+    FROM attendance 
+    GROUP BY link_to_event 
+    HAVING COUNT(link_to_member) > 10
+  )","ok: 1 rows; first: [(4,)]","ok: 1 rows; first: [(4,)]",,,
+2d70872d95,student_club,Identify the type of expenses and their total value approved for 'October Meeting' event.,total value refers to SUM(cost); 'October Meeting' is an event name;,"SELECT T3.expense_description, SUM(T3.cost) 
+FROM event AS T1 
+INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event 
+INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget 
+WHERE T1.event_name = 'October Meeting' AND T3.approved = 'true'
+GROUP BY T3.expense_description","SELECT expense.expense_description, SUM(expense.cost) AS total_value
+FROM expense
+JOIN budget ON expense.link_to_budget = budget.budget_id
+JOIN event ON budget.link_to_event = event.event_id
+WHERE event.event_name = 'October Meeting'
+  AND expense.approved = 'true'
+GROUP BY expense.expense_description","ok: 3 rows; first: [('Pizza', 51.81), ('Posters', 54.25), ('Water, chips, cookies', 69.33)]","ok: 3 rows; first: [('Pizza', 51.81), ('Posters', 54.25), ('Water, chips, cookies', 69.33)]",,,
+902c8344ff,codebase_community,"What is the location of the owner of the post ""Eliciting priors from experts""?",Owner refers to OwnerUserId; 'Eliciting priors from experts' is the Title of post,SELECT T2.Location FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Title = 'Eliciting priors from experts',"SELECT Users.Location
+FROM posts
+INNER JOIN users ON posts.OwnerUserId = users.Id
+WHERE posts.Title = 'Eliciting priors from experts'","ok: 1 rows; first: [('Newcastle, United Kingdom',)]","ok: 1 rows; first: [('Newcastle, United Kingdom',)]",,,
+e650e71555,card_games,Write down the ruling of Beacon of Immortality.,Beacon of Immortality' is the name of card;,SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Beacon of Immortality',"SELECT rulings.text
+FROM rulings
+JOIN cards ON rulings.uuid = cards.uuid
+WHERE cards.name = 'Beacon of Immortality'","ok: 12 rows; first: [('If you double a negative life total, you do the real math. A life total of -10 becomes -20.',), ('Beacon of Immortality’s effect counts as life gain (or life loss, if the life total was negative) for effects that trigger on or replace life gain (or life loss).',), ('If a Beacon is countered or doesn’t resolve, it’s put into its owner’s graveyard, not shuffled into the library.',), ('If you double a negative life total, you do the real math. A life total of -10 becomes -20.',), ('Beacon of Immortality’s effect counts as life gain (or life loss, if the life total was negative) for effects that trigger on or replace life gain (or life loss).',)]","ok: 12 rows; first: [('If you double a negative life total, you do the real math. A life total of -10 becomes -20.',), ('Beacon of Immortality’s effect counts as life gain (or life loss, if the life total was negative) for effects that trigger on or replace life gain (or life loss).',), ('If a Beacon is countered or doesn’t resolve, it’s put into its owner’s graveyard, not shuffled into the library.',), ('If you double a negative life total, you do the real math. A life total of -10 becomes -20.',), ('Beacon of Immortality’s effect counts as life gain (or life loss, if the life total was negative) for effects that trigger on or replace life gain (or life loss).',)]",,,
+9435ba37ea,thrombosis_prediction,Provide the ID and age of patient with lactate dehydrogenase (LDH) between 100-300 index above the normal range.,"age refers to SUBTRACT(year(current_timestamp), year(Birthday)); lactate dehydrogenase (LDH) between 100-300 index above the normal range refers to LDH between 600 and 800;","SELECT DISTINCT T1.ID, STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.LDH > 600 AND T2.LDH < 800","SELECT `Patient`.ID, 
+       (strftime('%Y', 'now') - strftime('%Y', `Patient`.Birthday)) AS age
+FROM `Patient`
+JOIN `Laboratory` ON `Patient`.ID = `Laboratory`.ID
+WHERE `Laboratory`.LDH BETWEEN 600 AND 800","ok: 65 rows; first: [(27654, 90), (912147, 51), (944797, 51), (1078741, 89), (1110526, 60)]","ok: 479 rows; first: [(27654, 90), (27654, 90), (27654, 90), (27654, 90), (27654, 90)]",,,
+e88504d515,superhero,List the powers of Hunter Zolomon.,Hunter Zolomon is the full name of superhero; list the powers refers to power_name;,SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Hunter Zolomon',"SELECT `superpower`.power_name
+FROM `superhero`
+JOIN `hero_power` ON `superhero`.id = `hero_power`.hero_id
+JOIN `superpower` ON `hero_power`.power_id = `superpower`.id
+WHERE `superhero`.full_name = 'Hunter Zolomon'","ok: 4 rows; first: [('Super Speed',), ('Intangibility',), ('Time Travel',), ('Time Manipulation',)]","ok: 4 rows; first: [('Super Speed',), ('Intangibility',), ('Time Travel',), ('Time Manipulation',)]",,,
+840df5cc19,toxicology,What is the ratio of Hydrogen elements in molecule ID TR006? List the ratio with its label.,"hydrogen refers to element = 'h'; ratio = DIVIDE(SUM(element = 'h'), count(element)) where molecule_id = 'TR006' ; label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic","SELECT 
+    CAST(COUNT(CASE WHEN element = 'h' THEN 1 ELSE NULL END) AS REAL) / COUNT(*) AS ratio,
+    label
+FROM atom
+INNER JOIN molecule ON atom.molecule_id = molecule.molecule_id
+WHERE atom.molecule_id = 'TR006'
+GROUP BY label","SELECT 
+  CAST(SUM(CASE WHEN atom.element = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(*) AS ratio, 
+  molecule.label
+FROM atom
+INNER JOIN molecule ON atom.molecule_id = molecule.molecule_id
+WHERE atom.molecule_id = 'TR006'
+GROUP BY molecule.label","ok: 1 rows; first: [(0.3617021276595745, '+')]","ok: 1 rows; first: [(0.3617021276595745, '+')]",,,
+1c84d1c06c,codebase_community,How many badges has the user csgillespie obtained?,"""csgillespie"" is the DisplayName of user",SELECT COUNT(T1.Id) FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T2.DisplayName = 'csgillespie',SELECT COUNT(*) FROM badges WHERE UserId = (SELECT Id FROM users WHERE DisplayName = 'csgillespie'),"ok: 1 rows; first: [(95,)]","ok: 1 rows; first: [(95,)]",,,
+0edcd7d52f,european_football_2,"Among the players born before the year 1986, how many of them would remain in his position and defense while the team attacked?","players born before the year 1986 refers to strftime('%Y', birthday)<'1986'; players who would remain in his position and defense while the team attacked refers to defensive_work_rate = 'high'; Should consider DISTINCT in the final result;","SELECT COUNT(DISTINCT t1.player_name) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE STRFTIME('%Y',t1.birthday) < '1986' AND t2.defensive_work_rate = 'high'","SELECT COUNT(DISTINCT Player.player_api_id)
+FROM Player
+JOIN Player_Attributes ON Player.player_fifa_api_id = Player_Attributes.player_fifa_api_id
+WHERE strftime('%Y', Player.birthday) < '1986'
+  AND Player_Attributes.defensive_work_rate = 'high'","ok: 1 rows; first: [(892,)]","ok: 1 rows; first: [(892,)]",,,
+8314e3e67a,student_club,How many members did attend the event 'Community Theater' in 2019?,event 'Community Theater' in 2019 refers to event_name = 'Community Theater' where YEAR(event_date) = 2019,"SELECT COUNT(T2.link_to_member) FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event WHERE T1.event_name = 'Community Theater' AND SUBSTR(T1.event_date, 1, 4) = '2019'","SELECT COUNT(DISTINCT attendance.link_to_member) 
+FROM attendance 
+JOIN event ON attendance.link_to_event = event.event_id 
+WHERE event.event_name = 'Community Theater' 
+  AND strftime('%Y', event.event_date) = '2019'","ok: 1 rows; first: [(17,)]","ok: 1 rows; first: [(17,)]",,,
+cd55287a9f,european_football_2,What is the football player Francois Affolter header's finishing rate on 18/09/2014?,header's finishing rate refers to heading_accuracy; on 18/09/2014 refers to date = '2014-09-18 00:00:00';,"SELECT t2.heading_accuracy 
+FROM Player AS t1 
+INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id 
+WHERE t1.player_name = 'Francois Affolter' 
+AND t2.`date` >= '2014-09-18 00:00:00' 
+AND t2.`date` < '2014-09-19 00:00:00'",SELECT heading_accuracy FROM Player_Attributes WHERE date = '2014-09-18 00:00:00' AND player_fifa_api_id = (SELECT player_fifa_api_id FROM Player WHERE player_name = 'Francois Affolter'),"ok: 1 rows; first: [(65,)]","ok: 1 rows; first: [(65,)]",,,
+6075ca7532,codebase_community,"How many tags have post count between 5,000 to 7,000?","post count between 5,000 to 7,000 refers to Count BETWEEN 5000 and 7000;",SELECT COUNT(Id) FROM tags WHERE Count BETWEEN 5000 AND 7000,SELECT COUNT(*) FROM tags WHERE Count BETWEEN 5000 AND 7000,"ok: 1 rows; first: [(1,)]","ok: 1 rows; first: [(1,)]",,,
+4bf163da57,codebase_community,"Among the tags with tag ID below 15, how many of them have 20 count of posts and below?",ID below 15 refers to Id < 15; have 20 count of posts and below refers to Count < = 20;,SELECT COUNT(id) FROM tags WHERE Count <= 20 AND Id < 15,"SELECT COUNT(*) 
+FROM tags 
+WHERE Id < 15 AND Count <= 20","ok: 1 rows; first: [(2,)]","ok: 1 rows; first: [(2,)]",,,
+d7bc6e77cc,superhero,"How many superheroes have the super power of ""Super Strength""?","super power of ""Super Strength"" refers to power_name = 'Super Strength'",SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Super Strength',"SELECT COUNT(*) FROM superhero s
+JOIN hero_power hp ON s.id = hp.hero_id
+JOIN superpower p ON hp.power_id = p.id
+WHERE p.power_name = 'Super Strength'","ok: 1 rows; first: [(358,)]","ok: 1 rows; first: [(358,)]",,,
+75da77598c,superhero,Give the race of the blue-haired male superhero., ,SELECT T3.race FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.hair_colour_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id INNER JOIN gender AS T4 ON T1.gender_id = T4.id WHERE T2.colour = 'Blue' AND T4.gender = 'Male',"SELECT race.race
+FROM superhero
+JOIN race ON superhero.race_id = race.id
+WHERE superhero.hair_colour_id = (SELECT id FROM colour WHERE colour = 'Blue')
+  AND superhero.gender_id = (SELECT id FROM gender WHERE gender = 'Male')","ok: 3 rows; first: [('Mutant',), ('-',), ('Strontian',)]","ok: 3 rows; first: [('Mutant',), ('-',), ('Strontian',)]",,,
+f5e07d0b5f,formula_1,What was the longest time a driver had ever spent at a pit stop?,longest time spent at pitstop refers to MAX(duration),SELECT duration FROM pitStops ORDER BY duration DESC LIMIT 1,"SELECT MAX(pitStops.duration) AS longest_time_at_pit_stop
+FROM pitStops","ok: 1 rows; first: [('59.555',)]","ok: 1 rows; first: [('59.555',)]",,,
+ab9da331d4,codebase_community,"Among the tags with tag ID below 15, how many of them have 20 count of posts and below?",ID below 15 refers to Id < 15; have 20 count of posts and below refers to Count < = 20;,SELECT COUNT(id) FROM tags WHERE Count <= 20 AND Id < 15,"SELECT COUNT(*) AS count
+FROM tags
+WHERE Id < 15
+  AND Count <= 20","ok: 1 rows; first: [(2,)]","ok: 1 rows; first: [(2,)]",,,
+5b3fe09cf9,student_club,Mention the category of events which were held at MU 215.,,SELECT type FROM event WHERE location = 'MU 215',"SELECT budget.category
+FROM budget
+JOIN event ON budget.link_to_event = event.event_id
+WHERE event.location = 'MU 215'","ok: 19 rows; first: [('Meeting',), ('Election',), ('Guest Speaker',), ('Guest Speaker',), ('Guest Speaker',)]","ok: 45 rows; first: [('Advertisement',), ('Food',), ('Speaker Gifts',), ('Food',), ('Parking',)]",,,
+f929dbe36d,formula_1,What's Bruno Senna's Q1 result in the qualifying race No. 354?,race number refers to raceId; Bruno Senna refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname;,SELECT T1.q1 FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 354 AND T2.forename = 'Bruno' AND T2.surname = 'Senna',"SELECT q.q1
+FROM qualifying q
+JOIN drivers d ON q.driverId = d.driverId
+WHERE d.forename = 'Bruno' AND d.surname = 'Senna' AND q.raceId = 354","ok: 1 rows; first: [('1:23.796',)]","ok: 1 rows; first: [('1:23.796',)]",,,
+ed56507f90,card_games,"Please list all the foreign languages in which the card ""Ancestor's Chosen"" has a flavor text.","""Ancestor''s Chosen"" refers to name = 'Ancestor''s Chosen'; has a flavor text refers to flavorText is not null",SELECT T2.language FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T2.uuid = T1.uuid WHERE T1.name = 'Ancestor''s Chosen' AND T2.flavorText IS NOT NULL,"SELECT DISTINCT foreign_data.language
+FROM foreign_data
+JOIN cards ON foreign_data.uuid = cards.uuid
+WHERE cards.name = 'Ancestor''s Chosen'
+  AND foreign_data.flavorText IS NOT NULL","ok: 15 rows; first: [('German',), ('Spanish',), ('French',), ('Italian',), ('Japanese',)]","ok: 8 rows; first: [('German',), ('Spanish',), ('French',), ('Italian',), ('Japanese',)]",,,
+bfe26c76fb,thrombosis_prediction,What is the average blood albumin level for female patients with a PLT greater than 400 who have been diagnosed with SLE?,average blood albumin level refers to AVG(ALB); female refers to SEX = 'F'; PLT greater than 400 refers to PLT > 400; diagnosed with SLE refers to Diagnosis= 'SLE',SELECT AVG(T2.ALB) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.PLT > 400 AND T1.Diagnosis = 'SLE' AND T1.SEX = 'F',"SELECT AVG(Laboratory.ALB) 
+FROM Patient 
+INNER JOIN Laboratory ON Patient.ID = Laboratory.ID 
+WHERE Patient.SEX = 'F' 
+  AND Laboratory.PLT > 400 
+  AND Patient.Diagnosis = 'SLE'","ok: 1 rows; first: [(3.9123076923076923,)]","ok: 1 rows; first: [(3.9123076923076923,)]",,,
+4bc721387f,card_games,Which Russian set of cards contains the most cards overall?,,"SELECT T1.id, T1.name, T1.totalSetSize
+FROM sets AS T1
+INNER JOIN set_translations AS T2 ON T1.code = T2.setCode
+WHERE T2.language = 'Russian'
+  AND T1.totalSetSize = (
+    SELECT MAX(s.totalSetSize)
+    FROM sets AS s
+    INNER JOIN set_translations AS st ON s.code = st.setCode
+    WHERE st.language = 'Russian'
+  )
+ORDER BY T1.id ASC;","SELECT s.name, s.totalSetSize
+FROM sets s
+WHERE s.code LIKE '%RUSS%'
+ORDER BY s.totalSetSize DESC
+LIMIT 1","ok: 1 rows; first: [(1, 'Tenth Edition', 508)]",ok: 0 rows; first: [],,,
+4b6232fc18,card_games,Indicates the name of all the languages into which the set whose number of cards is 309 is translated.,"set refer to setCode; number of cards refers to baseSetSize; baseSetsize = 309
+
+",SELECT T2.language FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T1.baseSetSize = 309,"SELECT DISTINCT `set_translations`.language
+FROM `set_translations`
+JOIN `sets` ON `set_translations`.setCode = `sets`.code
+WHERE `sets`.baseSetSize = 309","ok: 10 rows; first: [('Chinese Simplified',), ('Chinese Traditional',), ('French',), ('German',), ('Italian',)]","ok: 10 rows; first: [('Chinese Simplified',), ('Chinese Traditional',), ('French',), ('German',), ('Italian',)]",,,
+1b933c9c32,student_club,"Among all events hold by the Student_Club in 2019, find the percentage share of events related to 'Community Service'","DIVIDE(SUM(type = 'Community Service'), COUNT(event_id)) * 100 where event_date BETWEEN' 2019-01-01' and '2019-12-31'","SELECT CAST(SUM(CASE WHEN type = 'Community Service' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(type) FROM event WHERE SUBSTR(event_date, 1, 4) = '2019'","SELECT 
+    (SUM(CASE WHEN type = 'Community Service' THEN 1 ELSE 0 END) * 100.0 / COUNT(*)) AS community_service_percentage
+FROM 
+    event
+WHERE 
+    event_date BETWEEN '2019-01-01' AND '2019-12-31'","ok: 1 rows; first: [(10.0,)]","ok: 1 rows; first: [(10.0,)]",,,
+bff91c0034,superhero,What is the total number of superheroes without full name?,superheroes without full name refers to full_name IS NULL,SELECT COUNT(id) FROM superhero WHERE full_name IS NULL,"SELECT COUNT(*) AS total_superheroes_without_full_name
+FROM superhero
+WHERE full_name IS NULL","ok: 1 rows; first: [(122,)]","ok: 1 rows; first: [(122,)]",,,
+c329bd87ac,student_club,What's Angela Sanders's major?,major refers to major_name,SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.first_name = 'Angela' AND T1.last_name = 'Sanders',"SELECT `major`.`major_name`
+FROM `member`
+JOIN `major` ON `member`.`link_to_major` = `major`.`major_id`
+WHERE `member`.`member_id` = 'rec1x5zBFIqoOuPW8'","ok: 1 rows; first: [('Business',)]","ok: 1 rows; first: [('Business',)]",,,
+f294992fac,superhero,Provide the name of superhero with superhero ID 294.,name of superhero refers to superhero_name; superhero ID 294 refers to superhero.id = 294;,SELECT superhero_name FROM superhero WHERE id = 294,SELECT `superhero_name` FROM superhero WHERE id = 294,"ok: 1 rows; first: [('Gog',)]","ok: 1 rows; first: [('Gog',)]",,,
+4c38ec4985,thrombosis_prediction,"For the patient with an abnormal alkaliphophatase level, how many of them are admitted to the hospital?",abnormal alkaliphophatase level refers to ALP > = 300; admitted to the hospital refers to Admission = '+';,"SELECT COUNT(DISTINCT T1.ID)
+FROM Patient AS T1
+INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID
+WHERE T2.ALP >= 300 AND T1.Admission = '+';","SELECT COUNT(*) AS num_admitted
+FROM Patient
+JOIN Laboratory ON Patient.ID = Laboratory.ID
+WHERE Laboratory.ALP >= 300
+  AND Patient.Admission = '+'","ok: 1 rows; first: [(24,)]","ok: 1 rows; first: [(299,)]",,,
+822059c0ba,formula_1,Which website should I go to if I want to know more about Anthony Davidson?,website refers to url,SELECT url FROM drivers WHERE forename = 'Anthony' AND surname = 'Davidson',SELECT url FROM drivers WHERE driverRef = 'davidson',"ok: 1 rows; first: [('http://en.wikipedia.org/wiki/Anthony_Davidson',)]","ok: 1 rows; first: [('http://en.wikipedia.org/wiki/Anthony_Davidson',)]",,,
+d6544af687,codebase_community,"For the user No.24, how many times is the number of his/her posts compared to his/her votes?","user no. 24 refers to UserId = OwnerUserId = '24'; times of his/her post than votes = Divide (Count(post.Id), Count(votes.Id))","SELECT 
+    (SELECT CAST(COUNT(*) AS REAL) FROM posts WHERE OwnerUserId = 24) /
+    (SELECT CAST(COUNT(*) AS REAL) FROM votes WHERE UserId = 24)","SELECT COUNT(posts.Id) / COUNT(votes.Id) AS post_to_vote_ratio
+FROM posts
+JOIN votes ON posts.Id = votes.PostId
+WHERE posts.OwnerUserId = 24","ok: 1 rows; first: [(0.375,)]","ok: 1 rows; first: [(1,)]",,,
+a974024564,codebase_community,How much is the total bounty amount of the post titled about 'data',About data means the title contains 'data'; total bounty amount is the sum of all bounty amounts for these posts.,SELECT SUM(T2.BountyAmount) FROM posts AS T1 INNER JOIN votes AS T2 ON T1.Id = T2.PostId WHERE T1.Title LIKE '%data%',"SELECT SUM(bountyAmount) AS totalBountyAmount
+FROM votes
+WHERE PostId IN (
+    SELECT Id
+    FROM posts
+    WHERE Title LIKE '%data%'
+)","ok: 1 rows; first: [(250,)]","ok: 1 rows; first: [(250,)]",,,
+e0e48b77d3,card_games,"For the set ""From the Vault: Lore"", what is its expansion type?","set ""From the Vault refers to name which contains 'From the Vault: Lore'; expansion type refers to type",SELECT type FROM sets WHERE name LIKE '%FROM the Vault: Lore%',"SELECT type
+FROM sets
+WHERE code = 'From the Vault: Lore'","ok: 1 rows; first: [('from_the_vault',)]",ok: 0 rows; first: [],,,
+800194b12a,student_club,"Among all events hold by the Student_Club in 2019, find the percentage share of events related to 'Community Service'","DIVIDE(SUM(type = 'Community Service'), COUNT(event_id)) * 100 where event_date BETWEEN' 2019-01-01' and '2019-12-31'","SELECT CAST(SUM(CASE WHEN type = 'Community Service' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(type) FROM event WHERE SUBSTR(event_date, 1, 4) = '2019'","SELECT 
+    (SUM(CASE WHEN type = 'Community Service' THEN 1 ELSE 0 END) * 100.0 / COUNT(*)) AS percentage_share
+FROM 
+    event
+WHERE 
+    event_date BETWEEN '2019-01-01' AND '2019-12-31'","ok: 1 rows; first: [(10.0,)]","ok: 1 rows; first: [(10.0,)]",,,
+5714141817,formula_1,When was the last f1 season whereby Brands Hatch hosted the British Grand Prix?,the last refers to max(year);,SELECT T2.date FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T1.name = 'Brands Hatch' AND T2.name = 'British Grand Prix' ORDER BY T2.year DESC LIMIT 1,"SELECT s.year
+FROM seasons s
+JOIN races r ON s.year = r.year
+WHERE r.name = 'British Grand Prix' AND r.circuitId = (SELECT circuitId FROM circuits WHERE name = 'Brands Hatch')","ok: 1 rows; first: [('1986-07-13',)]","ok: 12 rows; first: [(1986,), (1984,), (1982,), (1980,), (1978,)]",,,
+41b5363864,european_football_2,What was the highest score of the home team in the Netherlands Eredivisie league?,highest score of the home team refers to MAX(home_team_goal),SELECT MAX(t2.home_team_goal) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Netherlands Eredivisie',"SELECT MAX(home_team_goal) AS highest_score
+FROM Match
+JOIN League ON Match.league_id = League.id
+WHERE League.name = 'Netherlands Eredivisie'","ok: 1 rows; first: [(10,)]","ok: 1 rows; first: [(10,)]",,,
+50d09b02ab,codebase_community,"Who is the owner of the post ""Eliciting priors from experts""?","""Eliciting priors from experts"" is the Title of post; owner refers to DisplayName",SELECT T2.DisplayName FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Title = 'Eliciting priors from experts',"SELECT `users`.DisplayName
+FROM `posts`
+JOIN `users` ON `posts`.OwnerUserId = `users`.Id
+WHERE `posts`.Title = 'Eliciting priors from experts'","ok: 1 rows; first: [('csgillespie',)]","ok: 1 rows; first: [('csgillespie',)]",,,
+3cc5c68318,thrombosis_prediction,What is the anti-nucleus antibody concentration of the patient whose total bilirubin is the highest in the normal range?,anti-nucleus antibody concentration refers to ANA; total bilirubin is the highest in the normal range refers to MAX(`T-BIL` < 2.0);,SELECT T1.ANA FROM Examination AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.`T-BIL` < 2.0 ORDER BY T2.`T-BIL` DESC LIMIT 1,"SELECT `aCL IgG`, `aCL IgM`, `aCL IgA` FROM Examination WHERE ID = (SELECT Patient.ID FROM Patient WHERE Patient.ID = Laboratory.ID LIMIT 1)","ok: 1 rows; first: [(4096,)]",error: no such column: Laboratory.ID,,,
+0a90420159,student_club,"What is the status of the event which bought ""Post Cards, Posters"" on 2019/8/20?","'Post Cards, Posters' is an expense description; on 2019/8/20 refers to expense_date = '2019-8-20'; status of event refers to event_status","SELECT T1.event_status FROM budget AS T1 INNER JOIN expense AS T2 ON T1.budget_id = T2.link_to_budget WHERE T2.expense_description = 'Post Cards, Posters' AND T2.expense_date = '2019-08-20'","SELECT T3.status
+FROM expense AS T1
+INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id
+INNER JOIN event AS T3 ON T2.link_to_event = T3.event_id
+WHERE T1.expense_description = 'Post Cards, Posters'
+  AND T1.expense_date = '2019-08-20'","ok: 1 rows; first: [('Closed',)]","ok: 1 rows; first: [('Closed',)]",,,
+3d558e50a3,financial,"Provide the IDs and age of the client with high level credit card, which is eligible for loans.",the credit card is high-level refers to card.type = 'gold'; eligible for loans refers to disp.type = 'OWNER',"SELECT T1.client_id, STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T3.birth_date) FROM disp AS T1 INNER JOIN card AS T2 ON T2.disp_id = T1.disp_id INNER JOIN client AS T3 ON T1.client_id = T3.client_id WHERE T2.type = 'gold' AND T1.type = 'OWNER'","SELECT client.client_id, ROUND((JULIANDAY(CURRENT_DATE) - JULIANDAY(client.birth_date)) / 365) AS age
+FROM client
+JOIN disp ON client.client_id = disp.client_id
+JOIN card ON disp.account_id = card.account_id
+WHERE card.type = 'gold' AND disp.type = 'OWNER'","ok: 88 rows; first: [(9, 91), (41, 58), (79, 57), (326, 59), (548, 89)]",error: no such column: card.account_id,,,
+1fee43d643,thrombosis_prediction,How many patients have a normal level of anti-ribonuclear protein and have been admitted to the hospital?,"normal level of anti-ribonuclear protein refers to RNP = '-', '+-'; And'-' means 'negative'; '+-' refers to '0'; admitted to the hospital refers to Admission = '+'; Should consider DISTINCT in the final result;",SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.RNP = 'negative' OR T2.RNP = '0' AND T1.Admission = '+',"SELECT COUNT(*) AS count
+FROM Patient
+JOIN Laboratory ON Patient.ID = Laboratory.ID
+WHERE Laboratory.RNP = '-'
+  AND Patient.Admission = '+'","ok: 1 rows; first: [(47,)]","ok: 1 rows; first: [(0,)]",,,
+38fcdc69dc,codebase_community,"Provide the last edit date and last edit user ID for the post ""Detecting a given face in a database of facial images"".",Title = 'Detecting a given face in a database of facial images';,"SELECT LastEditDate, LastEditorUserId FROM posts WHERE Title = 'Detecting a given face in a database of facial images'","SELECT T1.LastEditDate, T1.LastEditorUserId
+FROM posts AS T1
+WHERE T1.Title = 'Detecting a given face in a database of facial images'","ok: 1 rows; first: [('2011-02-15 15:22:25.0', 88)]","ok: 1 rows; first: [('2011-02-15 15:22:25.0', 88)]",,,
+484f4163fd,codebase_community,"Among the comments with scores between 5 to 10, what is the percentage of the users with 0 up votes?","percentage = DIVIDE(COUNT(UserId where UpVotes = 0 and Score BETWEEN 5 and 10))*100, (COUNT(UserId where Score BETWEEN 5 and 10));",SELECT CAST(COUNT(DISTINCT CASE WHEN T1.UpVotes = 0 THEN T1.Id END) AS REAL) * 100/ COUNT(DISTINCT T1.Id) AS per FROM users AS T1 INNER JOIN comments AS T2 ON T1.Id = T2.UserId WHERE T2.Score BETWEEN 5 AND 10,"SELECT 
+    (COUNT(CASE WHEN c.Score BETWEEN 5 AND 10 THEN u.UpVotes END) * 100.0 / COUNT(CASE WHEN c.Score BETWEEN 5 AND 10 THEN 1 END)) AS percentage
+FROM comments c
+JOIN users u ON c.UserId = u.Id
+WHERE c.Score BETWEEN 5 AND 10","ok: 1 rows; first: [(4.87012987012987,)]","ok: 1 rows; first: [(100.0,)]",,,
+c3d4fff012,financial,"For accounts opened in 1993, provide a monthly breakdown showing the percentage of accounts from Decin district, average transaction statistics, and indicate whether each month's Decin percentage is above, below, or equal to the overall yearly average.",A2 refers to district name. PRIJEM refers to income transactions and VYDAJ refers to expense transactions.,"WITH AccountsOpenedIn1993 AS (
+    SELECT 
+        a.account_id,
+        a.district_id,
+        d.A2 AS district_name,
+        STRFTIME('%m', a.date) AS opening_month
+    FROM 
+        account a
+    JOIN 
+        district d ON a.district_id = d.district_id
+    WHERE 
+        STRFTIME('%Y', a.date) = '1993'
+),
+AccountsWithTransactions AS (
+    SELECT 
+        a.account_id,
+        a.district_name,
+        a.opening_month,
+        COUNT(t.trans_id) AS transaction_count,
+        SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END) AS total_income,
+        SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END) AS total_expense
+    FROM 
+        AccountsOpenedIn1993 a
+    LEFT JOIN 
+        trans t ON a.account_id = t.account_id
+    GROUP BY 
+        a.account_id, a.district_name, a.opening_month
+),
+MonthlyStats AS (
+    SELECT 
+        opening_month,
+        COUNT(*) AS accounts_count,
+        SUM(CASE WHEN district_name = 'Decin' THEN 1 ELSE 0 END) AS decin_accounts_count,
+        AVG(transaction_count) AS avg_transactions,
+        AVG(total_income) AS avg_income,
+        AVG(total_expense) AS avg_expense
+    FROM 
+        AccountsWithTransactions
+    GROUP BY 
+        opening_month
+)
+SELECT 
+    opening_month,
+    accounts_count,
+    decin_accounts_count,
+    CAST(decin_accounts_count AS REAL) * 100 / accounts_count AS decin_percentage,
+    avg_transactions,
+    avg_income,
+    avg_expense,
+    (SELECT CAST(SUM(CASE WHEN district_name = 'Decin' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) 
+     FROM AccountsWithTransactions) AS overall_decin_percentage,
+    CASE 
+        WHEN CAST(decin_accounts_count AS REAL) * 100 / accounts_count > 
+             (SELECT CAST(SUM(CASE WHEN district_name = 'Decin' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) 
+              FROM AccountsWithTransactions)
+        THEN 'Above Average'
+        WHEN CAST(decin_accounts_count AS REAL) * 100 / accounts_count = 
+             (SELECT CAST(SUM(CASE WHEN district_name = 'Decin' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) 
+              FROM AccountsWithTransactions)
+        THEN 'Average'
+        ELSE 'Below Average'
+    END AS comparison_to_overall
+FROM 
+    MonthlyStats
+ORDER BY 
+    opening_month;","SELECT 
+    trans.date AS month,
+    SUM(CASE WHEN district.A2 = 'Decin' THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS decin_percentage,
+    AVG(trans.amount) AS avg_transaction_amount,
+    CASE 
+        WHEN SUM(CASE WHEN district.A2 = 'Decin' THEN 1 ELSE 0 END) * 100.0 / COUNT(*) > (SELECT AVG(CASE WHEN district.A2 = 'Decin' THEN 1 ELSE 0 END) * 100.0 / COUNT(*) FROM trans) THEN 'Above'
+        WHEN SUM(CASE WHEN district.A2 = 'Decin' THEN 1 ELSE 0 END) * 100.0 / COUNT(*) < (SELECT AVG(CASE WHEN district.A2 = 'Decin' THEN 1 ELSE 0 END) * 100.0 / COUNT(*) FROM trans) THEN 'Below'
+        ELSE 'Equal'
+    END AS comparison
+FROM trans
+JOIN account ON trans.account_id = account.account_id
+JOIN district ON account.district_id = district.district_id
+WHERE strftime('%Y', trans.date) = '1993'
+GROUP BY strftime('%Y-%m', trans.date)
+ORDER BY strftime('%Y-%m', trans.date)","ok: 12 rows; first: [('01', 96, 1, 1.0416666666666667, 430.9375, 1198949.2916666667, 1065028.1666666667, 1.3169446883230904, 'Below Average'), ('02', 98, 1, 1.0204081632653061, 420.9795918367347, 1283620.642857143, 1136869.3265306123, 1.3169446883230904, 'Below Average'), ('03', 104, 0, 0.0, 412.38461538461536, 1219019.298076923, 1082492.951923077, 1.3169446883230904, 'Below Average'), ('04', 77, 2, 2.5974025974025974, 409.5584415584416, 1375624.2857142857, 1220728.1168831168, 1.3169446883230904, 'Above Average'), ('05', 91, 2, 2.197802197802198, 393.1098901098901, 1217968.934065934, 1081725.0329670329, 1.3169446883230904, 'Above Average')]","ok: 12 rows; first: [('1993-01-27', 0.5649717514124294, 3967.0, 'Above'), ('1993-02-26', 0.5063291139240507, 6903.630379746835, 'Above'), ('1993-03-12', 0.2958579881656805, 6997.531065088758, 'Above'), ('1993-04-12', 0.43811610076670315, 8081.4808324205915, 'Above'), ('1993-05-12', 0.7656967840735069, 8943.944104134762, 'Above')]",,,
+f5dec7418d,formula_1,Which country is the oldest driver from?,"date of birth refers to drivers.dob; The larger the birthday value, the younger the person is, and vice versa;",SELECT nationality FROM drivers WHERE dob IS NOT NULL ORDER BY dob ASC LIMIT 1,"SELECT nationality
+FROM drivers
+ORDER BY dob ASC
+LIMIT 1","ok: 1 rows; first: [('French',)]","ok: 1 rows; first: [('South African',)]",,,
+b633942dcb,card_games,"What is the description about the ruling of card ""Condemn""?",Ancestor's Chosen' is the name of card; description about the ruling refers to text;,SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Condemn',"SELECT rulings.text
+FROM rulings
+JOIN cards ON rulings.uuid = cards.uuid
+WHERE cards.name = 'Condemn'","ok: 10 rows; first: [('The affected creature’s last known existence on the battlefield is checked to determine its toughness.',), ('The affected creature’s last known existence on the battlefield is checked to determine its toughness.',), ('The affected creature’s last known existence on the battlefield is checked to determine its toughness.',), ('The affected creature’s last known existence on the battlefield is checked to determine its toughness.',), ('The affected creature’s last known existence on the battlefield is checked to determine its toughness.',)]","ok: 10 rows; first: [('The affected creature’s last known existence on the battlefield is checked to determine its toughness.',), ('The affected creature’s last known existence on the battlefield is checked to determine its toughness.',), ('The affected creature’s last known existence on the battlefield is checked to determine its toughness.',), ('The affected creature’s last known existence on the battlefield is checked to determine its toughness.',), ('The affected creature’s last known existence on the battlefield is checked to determine its toughness.',)]",,,
+4814c45ca1,card_games,How many card border with black color ? List out the card id.,border with black color refers to borderColor = 'black',SELECT id FROM cards WHERE borderColor = 'black',SELECT id FROM cards WHERE borderColor = 'black',"ok: 49729 rows; first: [(1,), (2,), (3,), (4,), (5,)]","ok: 49729 rows; first: [(1,), (2,), (3,), (4,), (5,)]",,,
+cbb1791541,codebase_community,What is the average of the up votes and the average user age for users creating more than 10 posts?,"creating more than 10 post refers to Count (UserId) > 10; average of the up votes = Divide (Sum(UpVotes), Count (UserId)); average age = Divide (Sum(Age), Count(UserId))","SELECT AVG(T1.UpVotes), AVG(T1.Age) FROM users AS T1 INNER JOIN ( SELECT OwnerUserId, COUNT(*) AS post_count FROM posts GROUP BY OwnerUserId HAVING post_count > 10) AS T2 ON T1.Id = T2.OwnerUserId","SELECT 
+    CAST(SUM(users.UpVotes) AS REAL) / COUNT(users.Id) AS average_up_votes,
+    CAST(SUM(users.Age) AS REAL) / COUNT(users.Id) AS average_user_age
+FROM users
+WHERE users.Id IN (
+    SELECT users.Id
+    FROM users
+    JOIN posts ON users.Id = posts.OwnerUserId
+    GROUP BY users.Id
+    HAVING COUNT(posts.Id) > 10
+)","ok: 1 rows; first: [(182.2832618025751, 34.083333333333336)]","ok: 1 rows; first: [(182.2832618025751, 9.127896995708154)]",,,
+1c42473408,card_games,"Please list the names of the cards in the set ""Hauptset Zehnte Edition"".","card set ""Hauptset Zehnte Edition"" refers to translation = 'Hauptset Zehnte Edition'",SELECT DISTINCT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.setCode WHERE T2.translation = 'Hauptset Zehnte Edition',"SELECT name
+FROM cards
+WHERE setCode = '10E'","ok: 368 rows; first: [('Abundance',), ('Academy Researchers',), ('Adarkar Wastes',), ('Afflict',), ('Aggressive Urge',)]","ok: 508 rows; first: [(""Ancestor's Chosen"",), ('Angel of Mercy',), ('Aven Cloudchaser',), ('Ballista Squad',), ('Bandage',)]",,,
+300168aa4b,superhero,List down Ajax's superpowers.,[Remove Evidence],SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = 'Ajax',"SELECT sp.power_name
+FROM superpower sp
+JOIN hero_power hp ON sp.id = hp.power_id
+JOIN superhero s ON hp.hero_id = s.id
+WHERE s.superhero_name = 'Ajax'","ok: 5 rows; first: [('Agility',), ('Super Strength',), ('Super Speed',), ('Heat Generation',), ('Power Suit',)]","ok: 5 rows; first: [('Agility',), ('Super Strength',), ('Super Speed',), ('Heat Generation',), ('Power Suit',)]",,,
+ae3d071acd,card_games,Which of the cards that are a promotional painting have multiple faces on the same card? Please list their names.,are a promotional painting refers to isPromo = 1; have multiple faces on the same card refers to side is not Null,SELECT DISTINCT name FROM cards WHERE isPromo = 1 AND side IS NOT NULL,"SELECT c.name
+FROM cards c
+WHERE c.isPromo = 1
+  AND c.side IS NOT NULL","ok: 136 rows; first: [('Life // Death',), ('Fire // Ice',), ('Naughty // Nice',), ('Decorated Knight // Present Arms',), ('Nicol Bolas, the Ravager // Nicol Bolas, the Arisen',)]","ok: 418 rows; first: [('Life // Death',), ('Life // Death',), ('Fire // Ice',), ('Fire // Ice',), ('Naughty // Nice',)]",,,
+e1c6dd4351,superhero,List down Ajax's superpowers.,[Remove Evidence],SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = 'Ajax',"SELECT p.power_name
+FROM superhero s
+JOIN hero_power hp ON s.id = hp.hero_id
+JOIN superpower p ON hp.power_id = p.id
+WHERE s.superhero_name = 'Ajax'","ok: 5 rows; first: [('Agility',), ('Super Strength',), ('Super Speed',), ('Heat Generation',), ('Power Suit',)]","ok: 5 rows; first: [('Agility',), ('Super Strength',), ('Super Speed',), ('Heat Generation',), ('Power Suit',)]",,,
+126ce587c5,codebase_community,Who has the highest reputation? Please give the display name.,the highest reputation refers to MAX(Reputation);,SELECT DisplayName FROM users WHERE Reputation = ( SELECT MAX(Reputation) FROM users ),"SELECT DisplayName
+FROM users
+ORDER BY Reputation DESC
+LIMIT 1","ok: 1 rows; first: [('whuber',)]","ok: 1 rows; first: [('whuber',)]",,,
+b8a512049e,european_football_2,List the top 10 players' names whose heights are above 180 in descending order of average heading accuracy.,"heights are above 180 refers to Player.height > 180; average heading accuracy = DIVIDE(SUM(heading_accuracy), COUNT(player_fifa_api_id));",SELECT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height > 180 GROUP BY t1.id ORDER BY CAST(SUM(t2.heading_accuracy) AS REAL) / COUNT(t2.`player_fifa_api_id`) DESC LIMIT 10,"SELECT p.player_name
+FROM Player p
+JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id
+WHERE p.height > 180
+GROUP BY p.player_api_id
+ORDER BY AVG(pa.heading_accuracy) DESC
+LIMIT 10","ok: 10 rows; first: [('Michael Ballack',), ('Fernando Llorente',), ('John Terry',), ('Naldo',), ('Per Mertesacker',)]","ok: 10 rows; first: [('Michael Ballack',), ('Fernando Llorente',), ('John Terry',), ('Naldo',), ('Per Mertesacker',)]",,,
+9a46191377,formula_1,What is the annual average number of races held during the first 10 years of the 21st century?,first 10 years of the 21st century should be '2000-01-01' till '2009-12-31',"SELECT CAST(COUNT(*) AS REAL) / 10 AS annual_average 
+FROM races 
+WHERE year BETWEEN 2000 AND 2009 
+AND year IS NOT NULL","SELECT AVG(raceCount) AS averageRacesPerYear
+FROM (
+    SELECT year, COUNT(*) AS raceCount
+    FROM races
+    WHERE year BETWEEN 2000 AND 2009
+    GROUP BY year
+) AS yearlyRaces","ok: 1 rows; first: [(17.4,)]","ok: 1 rows; first: [(17.4,)]",,,
+006a5fbf17,california_schools,"Consider the average difference between K-12 enrollment and 15-17 enrollment of schools that are locally funded, list the names and DOC type of schools which has a difference above this average.",Difference between K-12 enrollment and 15-17 enrollment can be computed by `Enrollment (K-12)` - `Enrollment (Ages 5-17)`,"SELECT T2.School, T2.DOC FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.FundingType = 'Locally funded' AND (T1.`Enrollment (K-12)` - T1.`Enrollment (Ages 5-17)`) > (SELECT AVG(T3.`Enrollment (K-12)` - T3.`Enrollment (Ages 5-17)`) FROM frpm AS T3 INNER JOIN schools AS T4 ON T3.CDSCode = T4.CDSCode WHERE T4.FundingType = 'Locally funded')","SELECT 
+    schools.School,
+    schools.DOCType
+FROM 
+    schools
+JOIN 
+    frpm ON schools.CDSCode = frpm.CDSCode
+WHERE 
+    schools.FundingType = 'Locally funded'
+    AND (frpm.`Enrollment (K-12)` - frpm.`Enrollment (Ages 5-17)`) > (
+        SELECT AVG(frpm.`Enrollment (K-12)` - frpm.`Enrollment (Ages 5-17)`)
+        FROM 
+            schools
+        JOIN 
+            frpm ON schools.CDSCode = frpm.CDSCode
+        WHERE 
+            schools.FundingType = 'Locally funded'
+    )","ok: 57 rows; first: [('Mountain Oaks', '00'), ('Castle Rock', '00'), ('Charter Community School Home Study Academy', '00'), ('Clovis Online Charter', '54'), ('Washington Elementary', '52')]","ok: 57 rows; first: [('Mountain Oaks', 'County Office of Education (COE)'), ('Castle Rock', 'County Office of Education (COE)'), ('Charter Community School Home Study Academy', 'County Office of Education (COE)'), ('Clovis Online Charter', 'Unified School District'), ('Washington Elementary', 'Elementary School District')]",,,
+6a28ded95f,formula_1,Which drivers born after 1975 have been ranked 2? Please give their forenames and surnames.,born after 1975 refers to year(dob) >1975;,"SELECT T2.forename, T2.surname FROM results AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId WHERE STRFTIME('%Y', T2.dob) > '1975' AND T1.rank = 2","SELECT `forename`, `surname`
+FROM `drivers`
+WHERE `dob` > '1975-01-01'
+  AND `driverId` IN (
+    SELECT `driverId`
+    FROM `results`
+    WHERE `rank` = 2
+  )","ok: 224 rows; first: [('Lewis', 'Hamilton'), ('Kimi', 'Räikkönen'), ('Nick', 'Heidfeld'), ('Felipe', 'Massa'), ('Lewis', 'Hamilton')]","ok: 28 rows; first: [('Lewis', 'Hamilton'), ('Nick', 'Heidfeld'), ('Nico', 'Rosberg'), ('Fernando', 'Alonso'), ('Heikki', 'Kovalainen')]",,,
+f6f0831676,card_games,Find all cards illustrated by Stephen Daniel and describe the text of the ruling of these cards. State if these cards have missing or degraded properties and values.,cards have missing or degraded properties and value refers to hasContentWarning = 1; 'Stephen Daniele' is artist; Find all cards refers to return card id,"SELECT T1.id, T2.text, T1.hasContentWarning FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.artist = 'Stephen Daniele'","SELECT 
+    cards.id,
+    cards.text,
+    cards.hasContentWarning,
+    rulings.text
+FROM 
+    cards
+JOIN 
+    rulings ON cards.uuid = rulings.uuid
+WHERE 
+    cards.artist = 'Stephen Daniele'","ok: 23 rows; first: [(29, 'You can’t put an Aura card from your hand onto the battlefield this way if that Aura can’t legally enchant Academy Researchers. For example, you can’t put an Aura with “enchant land” or “enchant green creature” onto the battlefield attached to Academy Res', 0), (3872, 'This card now has Enchant Swamp, which works exactly like any other Enchant ability. This means it can only be cast targeting a Swamp, and it will be put into its owner’s graveyard if the permanent it’s attached to ever stops being a Swamp.', 0), (6651, 'Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.', 0), (6652, 'Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.', 0), (7950, 'Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.', 0)]","ok: 23 rows; first: [(29, 'When Academy Researchers enters the battlefield, you may put an Aura card from your hand onto the battlefield attached to Academy Researchers.', 0, 'You can’t put an Aura card from your hand onto the battlefield this way if that Aura can’t legally enchant Academy Researchers. For example, you can’t put an Aura with “enchant land” or “enchant green creature” onto the battlefield attached to Academy Res'), (3872, ""Enchant Swamp\nWhen enchanted land becomes tapped, destroy it.\nWhen Spreading Algae is put into a graveyard from the battlefield, return Spreading Algae to its owner's hand."", 0, 'This card now has Enchant Swamp, which works exactly like any other Enchant ability. This means it can only be cast targeting a Swamp, and it will be put into its owner’s graveyard if the permanent it’s attached to ever stops being a Swamp.'), (6651, 'Polluted Mire enters the battlefield tapped.\n{T}: Add {B}.\nCycling {2} ({2}, Discard this card: Draw a card.)', 0, 'Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.'), (6652, 'Slippery Karst enters the battlefield tapped.\n{T}: Add {G}.\nCycling {2} ({2}, Discard this card: Draw a card.)', 0, 'Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.'), (7950, 'Polluted Mire enters the battlefield tapped.\n{T}: Add {B}.\nCycling {2} ({2}, Discard this card: Draw a card.)', 0, 'Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.')]",,,
+94138f0166,european_football_2,Who has the highest average finishing rate between the highest and shortest football player?,finishing rate refers to finishing; highest average finishing rate = MAX(AVG(finishing)); highest football player refers to MAX(height); shortest football player refers to MIN(height);,"SELECT A FROM ( SELECT AVG(finishing) result, 'Max' A FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE T1.height = ( SELECT MAX(height) FROM Player ) UNION SELECT AVG(finishing) result, 'Min' A FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE T1.height = ( SELECT MIN(height) FROM Player ) ) ORDER BY result DESC LIMIT 1","SELECT 
+    T1.player_name AS player_name,
+    AVG(T2.finishing) AS average_finishing_rate
+FROM 
+    Player AS T1
+INNER JOIN 
+    Player_Attributes AS T2 ON T1.player_fifa_api_id = T2.player_fifa_api_id
+WHERE 
+    T1.player_fifa_api_id IN (
+        SELECT 
+            player_fifa_api_id
+        FROM 
+            Player_Attributes
+        ORDER BY 
+            overall_rating DESC
+        LIMIT 1
+    )
+    OR 
+    T1.player_fifa_api_id IN (
+        SELECT 
+            player_fifa_api_id
+        FROM 
+            Player_Attributes
+        ORDER BY 
+            height ASC
+        LIMIT 1
+    )
+GROUP BY 
+    T1.player_name
+ORDER BY 
+    AVG(T2.finishing) DESC
+LIMIT 1","ok: 1 rows; first: [('Min',)]",error: no such column: height,,,
+2e6aa2c778,codebase_community,How many users are awarded with supporter badge during year 2011?,"""Supporter"" is the Name of badge; in year 2011 refers to year(Date) = 2011","SELECT COUNT(DISTINCT UserId) 
+FROM badges 
+WHERE STRFTIME('%Y', Date) = '2011' 
+AND Name = 'Supporter'
+AND UserId IS NOT NULL","SELECT COUNT(DISTINCT badges.UserId) FROM badges INNER JOIN users ON badges.UserId = users.Id WHERE badges.Name = 'Supporter' AND strftime('%Y', badges.Date) = '2011'","ok: 1 rows; first: [(1232,)]","ok: 1 rows; first: [(1232,)]",,,
+f7f2c3fe22,thrombosis_prediction,List each patient's ID and blood glucose (GLU) index that were within normal range for patient's whose data was first recorded in 1991.,blood glucose (GLU) index that were within normal range refers to GLU < 180; data that was first recorded in 1991 refers to year(Description) = 1991;,"SELECT DISTINCT T1.ID, T2.GLU FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE STRFTIME('%Y', T1.`First Date`) = '1991' AND T2.GLU < 180","SELECT Patient.ID, Laboratory.GLU
+FROM Patient
+INNER JOIN Laboratory ON Patient.ID = Laboratory.ID
+WHERE STRFTIME('%Y', Patient.Description) = '1991'
+  AND Laboratory.GLU < 180","ok: 74 rows; first: [(304157, 91), (304157, 95), (304157, 102), (912147, 69), (912147, 81)]","ok: 82 rows; first: [(3554252, 148), (3554252, 146), (3554252, 133), (3554252, 167), (3554252, 126)]",,,
+4ec2242a4c,superhero,Provide the hero name and race of Charles Chandler.,hero name refers to superhero_name; Charles Chandler is the full name of superhero;,"SELECT T1.superhero_name, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.full_name = 'Charles Chandler'","SELECT `superhero`.`superhero_name`, `race`.`race`
+FROM `superhero`
+JOIN `race` ON `superhero`.`race_id` = `race`.`id`
+WHERE `superhero`.`full_name` = 'Charles Chandler'","ok: 1 rows; first: [('3-D Man', '-')]","ok: 1 rows; first: [('3-D Man', '-')]",,,
+0d4b07e036,student_club,Give the full name and contact number of members who had to spend more than average on each expense.,"full name refers to first_name, last_name; contact number refers to phone; had spent more than average on each expense refers to cost > AVG(cost)","SELECT DISTINCT T3.first_name, T3.last_name, T3.phone FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id INNER JOIN member AS T3 ON T3.member_id = T1.link_to_member WHERE T1.cost > ( SELECT AVG(T1.cost) FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id INNER JOIN member AS T3 ON T3.member_id = T1.link_to_member )","SELECT member.first_name, member.last_name, member.phone
+FROM member
+JOIN expense ON member.member_id = expense.link_to_member
+WHERE expense.cost > (SELECT AVG(cost) FROM expense)","ok: 3 rows; first: [('Sacha', 'Harrison', '840-555-4781'), ('Phillip', 'Cullen', '905-555-5035'), ('Elijah', 'Allen', '724-555-5721')]","ok: 11 rows; first: [('Sacha', 'Harrison', '840-555-4781'), ('Sacha', 'Harrison', '840-555-4781'), ('Phillip', 'Cullen', '905-555-5035'), ('Elijah', 'Allen', '724-555-5721'), ('Sacha', 'Harrison', '840-555-4781')]",,,
+478cc45a1d,student_club,Which event has the highest budget amount?,event refers to event_name; highest budget amount refers to MAX(amount),SELECT T2.event_name FROM budget AS T1 INNER JOIN event AS T2 ON T1.link_to_event = T2.event_id ORDER BY T1.amount DESC LIMIT 1,"SELECT event_name
+FROM event
+JOIN budget ON event.event_id = budget.link_to_event
+ORDER BY budget.amount DESC
+LIMIT 1","ok: 1 rows; first: [('Yearly Kickoff',)]","ok: 1 rows; first: [('Yearly Kickoff',)]",,,
+2fccb3a23f,student_club,Which student has been entrusted to manage the budget for the Yearly Kickoff?,"name of students means the full name; full name refers to first_name, last_name;'Yearly Kickoff' is an event name;","SELECT T4.first_name, T4.last_name FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget INNER JOIN member AS T4 ON T3.link_to_member = T4.member_id WHERE T1.event_name = 'Yearly Kickoff'","SELECT `member`.first_name, `member`.last_name
+FROM `member`
+JOIN `attendance` ON `member`.member_id = `attendance`.link_to_member
+JOIN `event` ON `attendance`.link_to_event = `event`.event_id
+WHERE `event`.event_name = 'Yearly Kickoff'
+  AND `event`.status = 'Closed'","ok: 4 rows; first: [('Sacha', 'Harrison'), ('Elijah', 'Allen'), ('Elijah', 'Allen'), ('Sacha', 'Harrison')]","ok: 30 rows; first: [('Annabella', 'Warren'), ('Garrett', 'Gerke'), ('Amy', 'Firth'), ('Grant', 'Gilmour'), ('Elijah', 'Allen')]",,,
+b42f74b318,california_schools,Which county reported the most number of school closure in the 1980s with school wonership code belonging to Youth Authority Facilities (CEA)?,Youth Authority Facilities (CEA) refers to SOC = 11; 1980s = years between 1980 and 1989,"SELECT County
+FROM (
+    SELECT County, COUNT(CDSCode) as closure_count,
+           DENSE_RANK() OVER (ORDER BY COUNT(CDSCode) DESC) as rank_num
+    FROM schools 
+    WHERE strftime('%Y', ClosedDate) BETWEEN '1980' AND '1989' 
+      AND StatusType = 'Closed' 
+      AND SOC = '11'
+    GROUP BY County
+) 
+WHERE rank_num = 1
+ORDER BY County ASC","SELECT s.County
+FROM schools s
+WHERE s.SOC = 11
+  AND s.ClosedDate BETWEEN '1980-01-01' AND '1989-12-31'
+GROUP BY s.County
+ORDER BY COUNT(*) DESC
+LIMIT 1","ok: 3 rows; first: [('Calaveras',), ('Lake',), ('Sacramento',)]","ok: 1 rows; first: [('Sacramento',)]",,,
+2d05bb9460,card_games,State the alternative languages available for card named Annul numbered 29.,Annul refers to the card name; numbered 29 refers to the card's collector number; alternative languages are stored in foreign language data records,SELECT T2.language FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Annul' AND T1.number = '29',"SELECT f.language
+FROM foreign_data f
+JOIN cards c ON f.uuid = c.uuid
+WHERE c.name = 'Annul' AND c.number = '29'","ok: 6 rows; first: [('German',), ('Spanish',), ('French',), ('Italian',), ('Japanese',)]","ok: 6 rows; first: [('German',), ('Spanish',), ('French',), ('Italian',), ('Japanese',)]",,,
+2c7ff98927,thrombosis_prediction,"For the patient with the highest lactate dehydrogenase in the normal range, when was his or her data first recorded?",highest lactate dehydrogenase in the normal range refers to MAX(LDH < 500); when the data first recorded refers to MIN(First Date);,SELECT T1.`First Date` FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.LDH < 500 ORDER BY T2.LDH DESC LIMIT 1,SELECT T2.`First Date` FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.LDH < 500 ORDER BY T2.LDH DESC LIMIT 1,"ok: 1 rows; first: [('1992-09-21',)]",error: no such column: T2.First Date,,,
+4d68403141,superhero,What is the eyes colour of Abraham Sapien?,eye colour refers to colour.colour where eye_colour_id = colour.id; Abraham Sapien is the full name of superhero;,SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.full_name = 'Abraham Sapien',"SELECT colour.colour
+FROM superhero
+INNER JOIN colour ON superhero.eye_colour_id = colour.id
+WHERE superhero.full_name = 'Abraham Sapien'","ok: 1 rows; first: [('Blue',)]","ok: 1 rows; first: [('Blue',)]",,,
+38a3b0af1a,card_games,Lists the set code of all cards translated into Spanish.,,SELECT setCode FROM set_translations WHERE language = 'Spanish',SELECT DISTINCT T1.code FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T2.language = 'Spanish',"ok: 121 rows; first: [('10E',), ('4ED',), ('5DN',), ('5ED',), ('6ED',)]","ok: 121 rows; first: [('10E',), ('4ED',), ('5DN',), ('5ED',), ('6ED',)]",,,
+8ce55c8a23,european_football_2,Give the name of the league had the most matches end as draw in the 2016 season?,most matches end as draw refers to having most matches that goals of home team = goals of away team; 2016 season refers to season called '2015/2016';,SELECT t2.name FROM Match AS t1 INNER JOIN League AS t2 ON t1.league_id = t2.id WHERE t1.season = '2015/2016' AND t1.home_team_goal = t1.away_team_goal GROUP BY t2.name ORDER BY COUNT(t1.id) DESC LIMIT 1,"SELECT League.name
+FROM League
+JOIN Match ON League.id = Match.league_id
+WHERE Match.season = '2015/2016'
+AND Match.home_team_goal = Match.away_team_goal
+GROUP BY League.id
+ORDER BY COUNT(*) DESC
+LIMIT 1","ok: 1 rows; first: [('France Ligue 1',)]","ok: 1 rows; first: [('France Ligue 1',)]",,,
+93d151ec7b,card_games,"Among the cards that doesn't have multiple faces on the same card, who is the illustrator of the card art that has the highest cost of converted mana?",doesn't have multiple faces refers to side IS NULL; illustrator refers to artist,SELECT artist FROM cards WHERE side IS NULL ORDER BY convertedManaCost DESC LIMIT 1,"SELECT cards.artist
+FROM cards
+WHERE cards.side IS NULL
+ORDER BY cards.convertedManaCost DESC
+LIMIT 1","ok: 1 rows; first: [('Richard Thomas',)]","ok: 1 rows; first: [('Richard Thomas',)]",,,
+9c0b855bb8,student_club,What are the budget categories for the event that took place on 2020-03-24T12:00:00?,taken place in 2020-03-24T12:00:00 refers to event_date = '2020-03-24T12:00:00',SELECT T2.category FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event WHERE T1.event_date = '2020-03-24T12:00:00',"SELECT budget.category
+FROM budget
+JOIN event ON budget.link_to_event = event.event_id
+WHERE event.event_date = '2020-03-24T12:00:00'","ok: 4 rows; first: [('Food',), ('Speaker Gifts',), ('Advertisement',), ('Parking',)]","ok: 4 rows; first: [('Food',), ('Speaker Gifts',), ('Advertisement',), ('Parking',)]",,,
+f0f6f86132,toxicology,How many molecules have a triple bond type?,triple bond refers to bond_type = '#';,SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.bond_type = '#',SELECT COUNT(*) FROM bond WHERE bond_type = '#',"ok: 1 rows; first: [(4,)]","ok: 1 rows; first: [(6,)]",,,
+60d7aa1919,financial,"What is the amount of debt that client number 992 has, and how is this client doing with payments?",,"SELECT T4.amount, T4.status FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 on T2.account_id = T3.account_id INNER JOIN loan AS T4 ON T3.account_id = T4.account_id WHERE T1.client_id = 992","SELECT 
+    l.amount AS debt_amount,
+    l.status AS payment_status
+FROM 
+    client c
+JOIN 
+    disp d ON c.client_id = d.client_id
+JOIN 
+    account a ON d.account_id = a.account_id
+JOIN 
+    loan l ON a.account_id = l.account_id
+WHERE 
+    c.client_id = 992","ok: 1 rows; first: [(53076, 'A')]","ok: 1 rows; first: [(53076, 'A')]",,,
+f61cc6f987,european_football_2,Please provide the full name of the away team that scored the most goals.,full name refers to team_long_name; away team refers to away_team_api_id; scored the most goals refers to MAX(away_team_goal),SELECT t2.team_long_name FROM Match AS t1 INNER JOIN Team AS t2 ON t1.away_team_api_id = t2.team_api_id ORDER BY t1.away_team_goal DESC LIMIT 1,"SELECT `Team`.team_long_name
+FROM `Team`
+JOIN `Match` ON `Team`.team_api_id = `Match`.away_team_api_id
+ORDER BY `Match`.away_team_goal DESC
+LIMIT 1","ok: 1 rows; first: [('Paris Saint-Germain',)]","ok: 1 rows; first: [('Paris Saint-Germain',)]",,,
+ed0b5da3cf,card_games,"What was the expansion type for the set which card ""Samite Pilgrim"" in it?","expansion type refers to type; card ""Samite Pilgrim"" refers to name = 'Samite Pilgrim'",SELECT type FROM sets WHERE code IN ( SELECT setCode FROM cards WHERE name = 'Samite Pilgrim' ),SELECT `sets`.`type` FROM `sets` JOIN `cards` ON `sets`.`code` = `cards`.`setCode` WHERE `cards`.`name` = 'Samite Pilgrim',"ok: 1 rows; first: [('expansion',)]","ok: 1 rows; first: [('expansion',)]",,,
+43ecc680ae,toxicology,Indicate which atoms are connected in non-carcinogenic type molecules.,label = '-' means molecules are non-carcinogenic,SELECT DISTINCT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN connected AS T3 ON T1.atom_id = T3.atom_id WHERE T2.label = '-',"SELECT T1.atom_id, T1.atom_id2
+FROM connected AS T1
+INNER JOIN atom AS T3 ON T1.atom_id = T3.atom_id
+INNER JOIN molecule AS T4 ON T3.molecule_id = T4.molecule_id
+WHERE T4.label = '-'","ok: 5399 rows; first: [('TR002_1',), ('TR002_2',), ('TR002_3',), ('TR002_4',), ('TR002_5',)]","ok: 10882 rows; first: [('TR002_1', 'TR002_2'), ('TR002_1', 'TR002_3'), ('TR002_1', 'TR002_6'), ('TR002_2', 'TR002_1'), ('TR002_2', 'TR002_4')]",,,
+3ebf073baa,california_schools,What is the postal street address for the school with the 7th highest Math average? Indicate the school's name.,Postal street and mailing street are synonyms.,"SELECT T2.MailStreet, T2.School FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode ORDER BY T1.AvgScrMath DESC LIMIT 6, 1",SELECT `School` FROM schools ORDER BY CAST(`AvgScrMath` AS INTEGER) DESC LIMIT 7,"ok: 1 rows; first: [('5172 Orange Avenue', 'Oxford Academy')]",error: no such column: AvgScrMath,,,
+db5a010ecf,card_games,What languages are available in the set known as Archenemy on the magic card market and having the code ARC?,known as Archenemy refers to mcmName = 'Archenemy'; having the code ARC refers to setCode = 'ARC',SELECT T2.language FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T1.mcmName = 'Archenemy' AND T2.setCode = 'ARC',"SELECT DISTINCT T1.language 
+FROM set_translations AS T1 
+INNER JOIN sets AS T2 ON T1.setCode = T2.code 
+WHERE T2.mcmName = 'Archenemy' AND T2.code = 'ARC'","ok: 10 rows; first: [('Chinese Simplified',), ('Chinese Traditional',), ('French',), ('German',), ('Italian',)]","ok: 10 rows; first: [('Chinese Simplified',), ('Chinese Traditional',), ('French',), ('German',), ('Italian',)]",,,
+fe891076bf,card_games,How many cards are there with toughness of 99?,,SELECT COUNT(id) FROM cards WHERE toughness = 99,SELECT COUNT(*) FROM cards WHERE toughness = '99',"ok: 1 rows; first: [(1,)]","ok: 1 rows; first: [(1,)]",,,
+0a5d4f0554,superhero,Provide the name of superhero with superhero ID 294.,name of superhero refers to superhero_name; superhero ID 294 refers to superhero.id = 294;,SELECT superhero_name FROM superhero WHERE id = 294,"SELECT superhero_name
+FROM superhero
+WHERE id = 294","ok: 1 rows; first: [('Gog',)]","ok: 1 rows; first: [('Gog',)]",,,
+09b0ca5a71,superhero,What is the average height of a non-human superhero in Dark Horse Comics?,average = AVG(height_cm); non-human superhero refers to race <> 'Human'; Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';,SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.race != 'Human',"SELECT AVG(T1.height_cm) AS average_height
+FROM superhero AS T1
+INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id
+WHERE T2.publisher_name = 'Dark Horse Comics' AND T1.race_id <> (SELECT id FROM race WHERE race = 'Human')","ok: 1 rows; first: [(109.0,)]","ok: 1 rows; first: [(109.0,)]",,,
+d20ddd98b0,thrombosis_prediction,Please list the diagnosis of the patients whose total protein is lower than normal.,total protein is lower than normal refers to TP < 6.0;,SELECT T1.Diagnosis FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.TP < 6.0,"SELECT Diagnosis
+FROM Patient
+WHERE ID IN (
+    SELECT Patient.ID
+    FROM Patient
+    JOIN Laboratory ON Patient.ID = Laboratory.ID
+    WHERE Laboratory.TP < 6.0
+)","ok: 544 rows; first: [('RA, SLE susp',), ('RA, SLE susp',), ('RA, SLE susp',), ('RA, SLE susp',), ('RA, SLE susp',)]","ok: 68 rows; first: [('RA, SLE susp',), ('RA',), ('SLE',), ('PSS',), ('MRA',)]",,,
+194104f770,superhero,How many heroes have stealth power?, ,SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Stealth',"SELECT COUNT(*) AS num_heroes_with_stealth_power
+FROM hero_power
+JOIN superpower ON hero_power.power_id = superpower.id
+WHERE superpower.power_name = 'Stealth'","ok: 1 rows; first: [(127,)]","ok: 1 rows; first: [(127,)]",,,
+3fdf78a402,student_club,"Among the members with t-shirt size of medium, what is the percentage of the amount 50 received by the Student_Club?","t_shirt_size = 'Medium' where position = 'Member'; percentage = DIVIDE(COUNT(amount = 50), COUNT(member_id)) * 100",SELECT CAST(SUM(CASE WHEN T2.amount = 50 THEN 1.0 ELSE 0 END) AS REAL) * 100 / COUNT(T2.income_id) FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE T1.position = 'Member' AND T1.t_shirt_size = 'Medium',"SELECT 
+    (COUNT(CASE WHEN income.amount = 50 THEN 1 END) * 100.0 / COUNT(*)) AS percentage
+FROM 
+    member
+JOIN 
+    income ON member.member_id = income.link_to_member
+WHERE 
+    member.t_shirt_size = 'Medium'
+    AND member.position = 'Member'","ok: 1 rows; first: [(100.0,)]","ok: 1 rows; first: [(100.0,)]",,,
+d866e48c9f,superhero,"In superheroes with weight less than 100, list the full name of the superheroes with brown eyes.",weight less than 100 refers to weight_kg < 100,SELECT T1.full_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.weight_kg < 100 AND T2.colour = 'Brown',"SELECT full_name
+FROM superhero
+WHERE weight_kg < 100
+  AND eye_colour_id = (SELECT id FROM colour WHERE colour = 'Brown')","ok: 91 rows; first: [('Charles Chandler',), ('Bob',), (None,), ('Angel Salvadore Bohusk',), ('Raymond Palmer',)]","ok: 91 rows; first: [('Charles Chandler',), ('Bob',), (None,), ('Angel Salvadore Bohusk',), ('Raymond Palmer',)]",,,

@@ -1,0 +1,51 @@
+
+=== REPLAY BEGIN ===
+20 frozen rounds, 123 candidates; truth on O; 200 repetitions; eta 0.1; bias pattern '(?i)\\border\\s+by\\b' (364 of 2000 D items)
+noise     m reuse | accepted | sel. loss (x100) mean [2.5%, 97.5%] | false acc. | missed | optimism
+none     50 fresh |     0.07 |  0.435 [ 0.422,  0.454] |      0.03 |   0.00 | +0.1315
+none     50 fixed |     0.06 |  0.437 [ 0.432,  0.478] |      0.03 |   0.00 | +0.1375
+none    200 fresh |     0.23 |  0.432 [ 0.390,  0.495] |      0.02 |   0.00 | +0.0472
+none    200 fixed |     0.15 |  0.430 [ 0.367,  0.432] |      0.01 |   0.00 | +0.0478
+none    800 fresh |     0.10 |  0.430 [ 0.390,  0.432] |      0.00 |   0.00 | +0.0184
+none    800 fixed |     0.05 |  0.431 [ 0.419,  0.432] |      0.01 |   0.00 | +0.0187
+none   1600 fresh |     0.01 |  0.432 [ 0.432,  0.432] |      0.00 |   0.00 | +0.0065
+none   1600 fixed |     0.00 |  0.432 [ 0.432,  0.432] |      0.00 |   0.00 | +nan
+none   2000 all   |     0.00 |  0.432 [ 0.432,  0.432] |      0.00 |   0.00 | +nan
+dead     50 fresh |     0.10 |  0.435 [ 0.422,  0.510] |      0.03 |   0.00 | +0.1288
+dead     50 fixed |     0.07 |  0.437 [ 0.425,  0.532] |      0.04 |   0.00 | +0.1376
+dead    200 fresh |     0.26 |  0.433 [ 0.380,  0.488] |      0.01 |   0.00 | +0.0483
+dead    200 fixed |     0.29 |  0.434 [ 0.419,  0.473] |      0.01 |   0.00 | +0.0444
+dead    800 fresh |     0.10 |  0.429 [ 0.390,  0.432] |      0.00 |   0.00 | +0.0152
+dead    800 fixed |     0.13 |  0.429 [ 0.347,  0.432] |      0.00 |   0.00 | +0.0174
+dead   1600 fresh |     0.03 |  0.432 [ 0.432,  0.432] |      0.00 |   0.00 | +0.0071
+dead   1600 fixed |     0.00 |  0.432 [ 0.432,  0.432] |      0.00 |   0.00 | +nan
+dead   2000 all   |     0.00 |  0.432 [ 0.432,  0.432] |      0.00 |   0.00 | +nan
+bias     50 fresh |     0.12 |  0.445 [ 0.432,  0.588] |      0.10 |   0.00 | +0.1572
+bias     50 fixed |     0.06 |  0.437 [ 0.432,  0.508] |      0.04 |   0.00 | +0.1399
+bias    200 fresh |     0.24 |  0.444 [ 0.405,  0.556] |      0.10 |   0.00 | +0.0632
+bias    200 fixed |     0.27 |  0.450 [ 0.432,  0.595] |      0.14 |   0.00 | +0.0665
+bias    800 fresh |     0.06 |  0.437 [ 0.432,  0.523] |      0.04 |   0.00 | +0.0437
+bias    800 fixed |     0.07 |  0.437 [ 0.432,  0.524] |      0.04 |   0.00 | +0.0442
+bias   1600 fresh |     0.00 |  0.432 [ 0.432,  0.432] |      0.00 |   0.00 | +nan
+bias   1600 fixed |     0.00 |  0.432 [ 0.432,  0.432] |      0.00 |   0.00 | +nan
+bias   2000 all   |     0.00 |  0.432 [ 0.432,  0.432] |      0.00 |   0.00 | +nan
+null     50 fresh |     0.44 |  0.000 [ 0.000,  0.000] |      0.00 |   0.00 | +0.1446
+null     50 fixed |     0.35 |  0.000 [ 0.000,  0.000] |      0.00 |   0.00 | +0.1392
+null    200 fresh |     1.10 |  0.000 [ 0.000,  0.000] |      0.00 |   0.00 | +0.0588
+null    200 fixed |     1.13 |  0.000 [ 0.000,  0.000] |      0.00 |   0.00 | +0.0581
+null    800 fresh |     1.65 |  0.000 [ 0.000,  0.000] |      0.00 |   0.00 | +0.0287
+null    800 fixed |     1.49 |  0.000 [ 0.000,  0.000] |      0.00 |   0.00 | +0.0282
+null   1600 fresh |     1.58 |  0.000 [ 0.000,  0.000] |      0.00 |   0.00 | +0.0197
+null   1600 fixed |     1.75 |  0.000 [ 0.000,  0.000] |      0.00 |   0.00 | +0.0195
+null   2000 all   |     1.53 |  0.000 [ 0.000,  0.000] |      0.00 |   0.00 | +0.0177
+null-loop control (no candidate truly better): accepted changes and summed dev gain per run of the frozen rounds
+   m    50 fresh | this gate:   0.44 accepted, dev gain +0.0638 | naive rule:  19.09 accepted, dev gain +1.1146
+   m    50 fixed | this gate:   0.35 accepted, dev gain +0.0498 | naive rule:  18.99 accepted, dev gain +1.1151
+   m   200 fresh | this gate:   1.10 accepted, dev gain +0.0642 | naive rule:  19.29 accepted, dev gain +0.5523
+   m   200 fixed | this gate:   1.13 accepted, dev gain +0.0665 | naive rule:  19.43 accepted, dev gain +0.5543
+   m   800 fresh | this gate:   1.65 accepted, dev gain +0.0468 | naive rule:  19.58 accepted, dev gain +0.2856
+   m   800 fixed | this gate:   1.49 accepted, dev gain +0.0421 | naive rule:  19.52 accepted, dev gain +0.2792
+   m  1600 fresh | this gate:   1.58 accepted, dev gain +0.0310 | naive rule:  19.64 accepted, dev gain +0.1997
+   m  1600 fixed | this gate:   1.75 accepted, dev gain +0.0342 | naive rule:  19.64 accepted, dev gain +0.1994
+   m  2000 all   | this gate:   1.53 accepted, dev gain +0.0268 | naive rule:  19.54 accepted, dev gain +0.1762
+=== REPLAY END ===

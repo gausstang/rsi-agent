@@ -1,0 +1,44 @@
+matplotlib not available: figure skipped
+=== HP1 DIAGNOSTICS (EXPLORATORY) BEGIN ===
+median relevance 0.5; 8 M-E runs x 646 zero-bin questions
+question level: {'retest_rate_zero_bin': 0.0341, 'retest_rate_A': 0.0777, 'retest_rate_B': 0.0136, 'ME_escape_rate_zero_bin': 0.375, 'M_escape_rate_zero_bin': 0.3301}
+D1 subsets: relevance | category | n | escape | retest | diff [95% run-cluster] | M escape
+  all             all              5168 0.375 0.034 +0.341 [+0.322,+0.361]  M 0.330
+  all             A (R14 solves)   1648 0.692 0.078 +0.615 [+0.581,+0.650]  M 0.606
+  all             B (R14 fails)    3520 0.226 0.014 +0.213 [+0.198,+0.227]  M 0.201
+  low (<median)   all              2359 0.223 0.018 +0.205 [+0.188,+0.227]  M 0.330
+  low (<median)   A (R14 solves)    526 0.544 0.046 +0.498 [+0.454,+0.547]  M 0.606
+  low (<median)   B (R14 fails)    1833 0.131 0.010 +0.121 [+0.106,+0.139]  M 0.201
+  tied (=median)  all              1505 0.445 0.029 +0.417 [+0.386,+0.449]  M 0.330
+  tied (=median)  A (R14 solves)    492 0.728 0.061 +0.667 [+0.621,+0.712]  M 0.606
+  tied (=median)  B (R14 fails)    1013 0.308 0.013 +0.295 [+0.271,+0.320]  M 0.201
+  high (>median)  all              1304 0.568 0.069 +0.499 [+0.481,+0.525]  M 0.330
+  high (>median)  A (R14 solves)    630 0.789 0.117 +0.671 [+0.632,+0.717]  M 0.606
+  high (>median)  B (R14 fails)     674 0.362 0.024 +0.338 [+0.309,+0.362]  M 0.201
+D2 bins: bin | n | escape | retest | diff [95%]
+  [0,.30)      269 0.030 0.000 +0.030 [+0.020,+0.041]
+  [.30,.40)    887 0.118 0.002 +0.116 [+0.098,+0.136]
+  [.40,.45)    884 0.329 0.026 +0.303 [+0.272,+0.336]
+  [.45,.50)    319 0.386 0.056 +0.329 [+0.309,+0.353]
+  =.50        1505 0.445 0.029 +0.417 [+0.385,+0.448]
+  (.50,.55)    591 0.536 0.034 +0.503 [+0.469,+0.539]
+  [.55,.60)    640 0.584 0.109 +0.475 [+0.452,+0.496]
+  [.60,.70)     73 0.685 0.000 +0.685 [+0.592,+0.776]
+D3 saturation: k | q25 | median | q75 | share below full-set median
+      5 0.229 0.300 0.375 0.892
+     10 0.261 0.341 0.415 0.806
+     25 0.305 0.384 0.500 0.706
+     50 0.333 0.408 0.500 0.648
+    100 0.355 0.429 0.500 0.589
+    200 0.375 0.470 0.500 0.523
+    400 0.400 0.500 0.500 0.464
+    600 0.400 0.500 0.508 0.456
+D4 components: {"registered": {"median": 0.5, "n_low": 2359, "low_escape_minus_retest": 0.20517168291649004, "spearman_rel_escape": 0.3437998439171607}, "keyword_only": {"median": 1.0, "n_low": 2404, "low_escape_minus_retest": 0.2054908485856905, "spearman_rel_escape": 0.33671311119591957}, "identifier_only": {"median": 0.125, "n_low": 2280, "low_escape_minus_retest": 0.28903508771929826, "spearman_rel_escape": 0.1547781700671998}, "share_identifier_zero_at_registered_max": 0.5715944272445821, "share_identifier_only_max_zero": 0.15363777089783281}
+D5 difficulty: difficulty | relevance | n | escape | retest | diff [95%]
+  challenging  low (<median)    1043 0.067 0.000 +0.067 [+0.058,+0.075]
+  challenging  high (>median)     86 0.395 0.151 +0.244 [+0.155,+0.337]
+  moderate     low (<median)     695 0.334 0.046 +0.288 [+0.266,+0.308]
+  moderate     high (>median)    474 0.441 0.063 +0.378 [+0.356,+0.406]
+  simple       low (<median)     621 0.362 0.018 +0.345 [+0.298,+0.396]
+  simple       high (>median)    744 0.669 0.063 +0.606 [+0.584,+0.631]
+=== HP1 DIAGNOSTICS END ===

@@ -1,0 +1,16 @@
+=== EXPLORATORY READOUTS BEGIN ===
+S0 pass@1 0.4400; S0 vote@32 0.4628
+M         n=10 pass@1 0.4767 | -S0 +0.0367 [+0.0190,+0.0544] | learn cost 3.20 GPU-h | vote@32 0.5246 (vs greedy +0.0478)
+M-noP     n=10 pass@1 0.4833 | -S0 +0.0433 [+0.0282,+0.0583] | learn cost 3.00 GPU-h | vote@32 0.5291 (vs greedy +0.0458)
+M-noE     n=10 pass@1 0.4408 | -S0 +0.0008 [-0.0020,+0.0036] | learn cost 1.99 GPU-h | vote@32 0.4638 (vs greedy +0.0229)
+M-h       n=10 pass@1 0.4394 | -S0 -0.0006 [-0.0039,+0.0027] | learn cost 1.75 GPU-h | vote@32 0.4650 (vs greedy +0.0256)
+M-E       n= 8 pass@1 0.4809 | -S0 +0.0408 [+0.0292,+0.0524] | learn cost 1.18 GPU-h | vote@32 0.5323 (vs greedy +0.0514)
+F-closed  n= 8 pass@1 0.4024 | -S0 -0.0376 [-0.0462,-0.0291] | learn cost 0.74 GPU-h | vote@32 0.4435 (vs greedy +0.0412)
+M-tool0   n= 3 pass@1 0.4850 | -S0 +0.0450 [+0.0072,+0.0827] | learn cost 3.14 GPU-h | vote@32 0.5217 (vs greedy +0.0367)
+M-judge   n= 5 pass@1 0.4544 | -S0 +0.0143 [-0.0122,+0.0409] | learn cost 3.53 GPU-h | vote@32 0.5198 (vs greedy +0.0654)
+M-m50     n= 5 pass@1 0.4705 | -S0 +0.0305 [+0.0053,+0.0557] | learn cost 2.21 GPU-h | vote@32 0.5180 (vs greedy +0.0475)
+M - M-E      -0.0030 [-0.0318,+0.0258] p=0.8115 seeds [1, 2, 3, 4, 5, 6, 7, 8]
+M-noP - M-E  +0.0024 [-0.0204,+0.0251] p=0.8131 seeds [1, 2, 3, 4, 5, 6, 7, 8]
+M-noE - M-E  -0.0408 [-0.0526,-0.0290] p=0.0001 seeds [1, 2, 3, 4, 5, 6, 7, 8]
+M-h - M-E    -0.0425 [-0.0530,-0.0321] p=0.0000 seeds [1, 2, 3, 4, 5, 6, 7, 8]
+=== EXPLORATORY READOUTS END ===

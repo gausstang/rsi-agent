@@ -1,0 +1,7 @@
+=== POSITIVE CONTROL BEGIN ===
+S0 / instr_min: restore gain on D' +0.0080 [-0.0120, +0.0280] -> not used
+S0 / no_selfcorr: restore gain on D' +0.0250 [+0.0153, +0.0347] -> USED | O +0.0330 [+0.0250, +0.0410] | detection (alone / strictest BH-8): m=50 0.02/0.00, m=200 0.61/0.13, m=800 1.00/1.00
+S0 / no_workflow: restore gain on D' +0.0160 [+0.0001, +0.0319] -> USED | O +0.0110 [-0.0013, +0.0233] | detection (alone / strictest BH-8): m=50 0.03/0.00, m=200 0.18/0.03, m=800 0.40/0.07
+S0 / instr_min+no_selfcorr: restore gain on D' +0.0330 [+0.0121, +0.0539] -> USED | O +0.0355 [+0.0199, +0.0511] | detection (alone / strictest BH-8): m=50 0.11/0.01, m=200 0.35/0.08, m=800 0.87/0.45
+3 of 4 pairs passed calibration
+=== POSITIVE CONTROL END ===

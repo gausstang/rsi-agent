@@ -1,0 +1,935 @@
+{
+ "notes": [
+  "p-values: p = min(1, 2 * one-sided bootstrap tail beyond the null boundary); composite hypotheses take the maximum component p; Holm step-down at 0.05 over the 8 tests; adjusted p reported. Percentile intervals use numpy.percentile.",
+  "Opposite direction: a component's 95% interval lies entirely on the side opposite to the prediction; a composite hypothesis is flagged opposite if any component is; reported only when the hypothesis is not supported.",
+  "HP1/HP5 solved feedback questions: union over all executor SFT jobs of the run (adapters/executor/block<N>_job/data.jsonl, every boundary whether or not the checkpoint was later accepted), matched to L_fb by the user-message 'Evidence: ...\\nQuestion: ...' block; few-shot examples (followed by a sql code block) are excluded; an ambiguous text match keeps all matching L_fb items; unmatched blocks are counted and reported.",
+  "Relevance keywords: SELECT, DISTINCT, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT, UNION, INTERSECT, EXCEPT, SUBQUERY (two or more SELECT), CASE, CAST, IIF, LIKE, BETWEEN, IN, and each function in FUNCS as its own element; string literals are removed first. Identifiers: quoted or bare tokens (dotted names split) that, lowercased, equal a table or column name of the question's own database (read from the BIRD sqlite file). Jaccard of two empty sets = 0. A run without solved feedback questions gets relevance 0 for every pair.",
+  "Low-relevance subset: (question, run) pairs with relevance strictly below the median over all zero-bin pairs of the 8 M-E runs; the same threshold is used for HP5 categories A and B.",
+  "Logistic slope: maximum likelihood by Newton iterations with a 1e-6 ridge on the slope as a numerical safeguard against separation; a bootstrap resample whose outcome or relevance has no variance gets slope 0 (counted).",
+  "HP3 intervals are quantiles of the 1,000 per-repetition paired differences in replay.csv (as registered), not a bootstrap of their mean; HP3 component 2 p = 2 * max(P(d <= -0.0005), P(d >= 0.0005)).",
+  "HP4: each effect two-sided p = 2 * min(P(boot <= 0), P(boot >= 0)); omnibus p = min(1, 3 * min p); TOST per effect with the 90% percentile interval inside +-0.01; power to detect a 1-point effect (two-sided 0.05) = Phi(0.01/SE - 1.96) + Phi(-0.01/SE - 1.96) with SE the bootstrap standard deviation. Seeds missing any cell are dropped.",
+  "HP6: A* recomputed with the definitions of frozen tier2_ustep.py analyze (empirical-Bayes prior fitted on the main U-step proposals only, invalid proposal = gain 0, per-state means of the 8B proposer, oracle minus none); its bootstrap draws are independent of the frozen script's printout, so interval endpoints may differ in the last digit.",
+  "Addendum VI option A2: HP2, the HP4 effects and HP5's M minus M-E component use Student-t inference over seeds (df = seeds - 1): one-sided p = min(1, 2 * P(t >= observed)), 95% t intervals, HP4 two-sided p per effect with omnibus 3 * min p, TOST with the 90% t interval inside +-0.01, power from SE = sd/sqrt(n). Reason: in simulation the percentile bootstrap over 8-10 seeds rejected a true null at about 2.3 times the nominal one-sided rate and the HP4 omnibus at about 3 times 0.05. The registered bootstrap versions are reported as a sensitivity analysis.",
+  "Sensitivity analyses (each substituted into the same 8-test Holm family and reported beside the primary decisions): (i) bootstrap for the seed-level tests; (ii) option C, HP1 and HP5 A/B with runs and zero-bin questions resampled independently (two-way bootstrap), which adds question-level uncertainty, including the retest's; (iii) option B, HP1 and HP5 A/B with solved feedback questions taken only from SFT jobs of blocks whose executor checkpoint replaced the executor (checkpoints.csv), median recomputed on that grid; (iv) HP7 with hard labels and with G_hat.",
+  "HP7: predictors are constant within condition (F_M_s -> exec_m200, F_Mm50_s -> exec_m50, F_Mjudge_s -> judge); leave-one-run-out OLS with intercept; stratified bootstrap resamples runs within each condition; a resample in which a training fold has no predictor variance predicts with the training mean. Sensitivity: hard-label predictors and the direct estimator G_hat = mean(accept_prob * true_gain) from tier1/verifier_cmp.csv."
+ ],
+ "boot": 10000,
+ "seed": 20261114,
+ "script_sha256": "c53af4fcb22fac27db4042e6588821498e93592c628ecd745bd7529bacda588a",
+ "zero_bin": {
+  "n_T": 1534,
+  "n_zero": 646,
+  "n_A": 206,
+  "n_B": 440
+ },
+ "sft_matching": {
+  "F_ME_s1": {
+   "solved": 493,
+   "unmatched_blocks": 0,
+   "sft_jobs": 3
+  },
+  "F_ME_s2": {
+   "solved": 421,
+   "unmatched_blocks": 2,
+   "sft_jobs": 3
+  },
+  "F_ME_s3": {
+   "solved": 455,
+   "unmatched_blocks": 0,
+   "sft_jobs": 3
+  },
+  "F_ME_s4": {
+   "solved": 376,
+   "unmatched_blocks": 0,
+   "sft_jobs": 3
+  },
+  "F_ME_s5": {
+   "solved": 448,
+   "unmatched_blocks": 0,
+   "sft_jobs": 3
+  },
+  "F_ME_s6": {
+   "solved": 509,
+   "unmatched_blocks": 0,
+   "sft_jobs": 3
+  },
+  "F_ME_s7": {
+   "solved": 412,
+   "unmatched_blocks": 0,
+   "sft_jobs": 3
+  },
+  "F_ME_s8": {
+   "solved": 453,
+   "unmatched_blocks": 0,
+   "sft_jobs": 3
+  }
+ },
+ "relevance": {
+  "median": 0.5,
+  "n_pairs": 5168,
+  "quartiles": [
+   0.4,
+   0.5,
+   0.5075757575757576
+  ],
+  "identifier_component_nonzero_share_at_max": 0.42840557275541796,
+  "n_below_median": 2359,
+  "n_runs": 8,
+  "n_zero_bin": 646
+ },
+ "sft_matching_accepted_only": {
+  "F_ME_s1": {
+   "solved": 348,
+   "unmatched_blocks": 0,
+   "sft_jobs": 2,
+   "accepted_blocks": [
+    1,
+    2
+   ]
+  },
+  "F_ME_s2": {
+   "solved": 405,
+   "unmatched_blocks": 2,
+   "sft_jobs": 2,
+   "accepted_blocks": [
+    2,
+    3
+   ]
+  },
+  "F_ME_s3": {
+   "solved": 455,
+   "unmatched_blocks": 0,
+   "sft_jobs": 3,
+   "accepted_blocks": [
+    1,
+    2,
+    3
+   ]
+  },
+  "F_ME_s4": {
+   "solved": 358,
+   "unmatched_blocks": 0,
+   "sft_jobs": 2,
+   "accepted_blocks": [
+    2,
+    3
+   ]
+  },
+  "F_ME_s5": {
+   "solved": 325,
+   "unmatched_blocks": 0,
+   "sft_jobs": 2,
+   "accepted_blocks": [
+    1,
+    2
+   ]
+  },
+  "F_ME_s6": {
+   "solved": 509,
+   "unmatched_blocks": 0,
+   "sft_jobs": 3,
+   "accepted_blocks": [
+    1,
+    2,
+    3
+   ]
+  },
+  "F_ME_s7": {
+   "solved": 392,
+   "unmatched_blocks": 0,
+   "sft_jobs": 2,
+   "accepted_blocks": [
+    2,
+    3
+   ]
+  },
+  "F_ME_s8": {
+   "solved": 435,
+   "unmatched_blocks": 0,
+   "sft_jobs": 2,
+   "accepted_blocks": [
+    2,
+    3
+   ]
+  }
+ },
+ "HP7_sensitivity": {
+  "hard_labels": {
+   "computable": true,
+   "mse_diff": 1.6454795907114685e-05,
+   "ci95": [
+    -0.00012955794276086103,
+    0.00017980341563684948
+   ],
+   "p": 0.8908,
+   "opposite": false,
+   "kendall_tau_G1": 0.33268731725725553,
+   "kendall_tau_alpha_beta": -0.33268731725725553,
+   "n_runs": 20,
+   "predictors": {
+    "M": {
+     "G1": 0.000187,
+     "alpha_plus_beta": 0.7617
+    },
+    "M-m50": {
+     "G1": -1.4e-05,
+     "alpha_plus_beta": 0.94
+    },
+    "M-judge": {
+     "G1": -0.009504,
+     "alpha_plus_beta": 1.0
+    }
+   }
+  },
+  "G_hat": {
+   "computable": true,
+   "mse_diff": 1.6043597429050874e-05,
+   "ci95": [
+    -0.00012616508190702117,
+    0.00016924520396034175
+   ],
+   "p": 0.8768,
+   "opposite": false,
+   "kendall_tau_G1": 0.33268731725725553,
+   "kendall_tau_alpha_beta": -0.33268731725725553,
+   "n_runs": 20,
+   "predictors": {
+    "M": {
+     "G1": 0.00022046267087276553,
+     "alpha_plus_beta": 0.816
+    },
+    "M-m50": {
+     "G1": -1.2749737118822296e-05,
+     "alpha_plus_beta": 0.9526
+    },
+    "M-judge": {
+     "G1": -0.010891167192429024,
+     "alpha_plus_beta": 1.0
+    }
+   }
+  }
+ },
+ "tests": {
+  "HP1": {
+   "components": {
+    "slope": {
+     "estimate": 10.2687370293985,
+     "ci95": [
+      9.5016535425642,
+      11.074659426044468
+     ],
+     "p": 0.0,
+     "degenerate_resamples": 0,
+     "opposite": false
+    },
+    "nonsuperiority": {
+     "n_pairs_low": 2359,
+     "estimate": 0.20517168291649004,
+     "ci95": [
+      0.1861635220125786,
+      0.2261954261954262
+     ],
+     "bound": 0.02,
+     "p": 1.0,
+     "opposite": true,
+     "used_resamples": 10000
+    }
+   },
+   "p": 1.0,
+   "opposite": true,
+   "n_runs": 8,
+   "p_holm": 1.0,
+   "decision": "opposite direction"
+  },
+  "HP2": {
+   "estimate": 0.07545632333767927,
+   "ci95": [
+    0.05056025807502322,
+    0.10035238860033531
+   ],
+   "p": 0.0001826562934625815,
+   "opposite": false,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "per_seed": [
+    0.08866,
+    0.02934,
+    0.04368,
+    0.08409,
+    0.08605,
+    0.0691,
+    0.07562,
+    0.12712
+   ],
+   "bootstrap": {
+    "ci95": [
+     0.05663094850065189,
+     0.09460560625814864
+    ],
+    "p": 0.0
+   },
+   "p_holm": 0.001461250347700652,
+   "decision": "supported"
+  },
+  "HP3": {
+   "components": {
+    "bias_minus_dead_full": {
+     "mean": 0.001981809,
+     "q025": 0.0015970000000000003,
+     "q975": 0.0022340000000000003,
+     "p": 0.0,
+     "opposite": false,
+     "n_reps": 1000
+    },
+    "bias_full_minus_m800": {
+     "mean": -0.0003861059999999996,
+     "ci95": [
+      -0.0007599999999999994,
+      -1.2675000000000286e-05
+     ],
+     "bound": 0.0005,
+     "p": 0.512,
+     "opposite": false,
+     "n_reps": 1000
+    }
+   },
+   "p": 0.512,
+   "opposite": false,
+   "p_holm": 1.0,
+   "decision": "not supported"
+  },
+  "HP4": {
+   "components": {
+    "proposer": {
+     "estimate": -0.0026075619295958473,
+     "ci95": [
+      -0.008928452321028906,
+      0.0037133284618372114
+     ],
+     "p_two_sided": 0.37506986190375846,
+     "tost_ci90": [
+      -0.007729622462342347,
+      0.0025144986031506527
+     ],
+     "tost_equivalent": true,
+     "se": 0.0027941871128062345,
+     "power_1pt": 0.947261147804253,
+     "bootstrap": {
+      "ci95": [
+       -0.007790091264667559,
+       0.002543187744458912
+      ],
+      "p_two_sided": 0.3122,
+      "tost_ci90": [
+       -0.0069752281616688675,
+       0.0016949152542372781
+      ],
+      "tost_equivalent": true,
+      "se": 0.002624487496426312,
+      "power_1pt": 0.9678625178896405
+     }
+    },
+    "executor": {
+     "estimate": 0.039895697522816166,
+     "ci95": [
+      0.02437291859924084,
+      0.05541847644639149
+     ],
+     "p_two_sided": 0.000254947641844777,
+     "tost_ci90": [
+      0.027316992884818425,
+      0.05247440216081391
+     ],
+     "tost_equivalent": false,
+     "se": 0.006861936552796456,
+     "power_1pt": 0.30790893235189565,
+     "bootstrap": {
+      "ci95": [
+       0.027020860495436755,
+       0.05296691655801825
+      ],
+      "p_two_sided": 0.0,
+      "tost_ci90": [
+       0.029204693611473258,
+       0.05071870925684484
+      ],
+      "tost_equivalent": false,
+      "se": 0.006563925406957551,
+      "power_1pt": 0.3314767155011887
+     }
+    },
+    "interaction": {
+     "estimate": -0.007953063885267281,
+     "ci95": [
+      -0.017898615183566585,
+      0.001992487413032023
+     ],
+     "p_two_sided": 0.10390631743381715,
+     "tost_ci90": [
+      -0.01601232652498459,
+      0.00010619875445002855
+     ],
+     "tost_equivalent": false,
+     "se": 0.004396489979501258,
+     "power_1pt": 0.6234566437154317,
+     "bootstrap": {
+      "ci95": [
+       -0.015906127770534562,
+       0.00032594524119949344
+      ],
+      "p_two_sided": 0.0608,
+      "tost_ci90": [
+       -0.014667535853976548,
+       -0.0009778357235984412
+      ],
+      "tost_equivalent": false,
+      "se": 0.004138189090328712,
+      "power_1pt": 0.6759965327523907
+     }
+    }
+   },
+   "p": 0.000764842925534331,
+   "opposite": false,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "cell_means": {
+    "M": 0.4767275097783573,
+    "M-noP": 0.48331160365058673,
+    "M-noE": 0.4408083441981748,
+    "M-h": 0.43943937418513696
+   },
+   "bootstrap": {
+    "p": 0.0
+   },
+   "p_holm": 0.0053539004787403165,
+   "decision": "supported",
+   "negligible_effects": [
+    "proposer"
+   ]
+  },
+  "HP5": {
+   "components": {
+    "ME_lowrel_A_nonsup": {
+     "n_pairs_low": 526,
+     "estimate": 0.49809885931558934,
+     "ci95": [
+      0.452470375429141,
+      0.5459770114942528
+     ],
+     "bound": 0.02,
+     "p": 1.0,
+     "opposite": true,
+     "used_resamples": 10000
+    },
+    "ME_lowrel_B_nonsup": {
+     "n_pairs_low": 1833,
+     "estimate": 0.12111292962356793,
+     "ci95": [
+      0.10606018981018982,
+      0.13871115794607397
+     ],
+     "bound": 0.02,
+     "p": 1.0,
+     "opposite": true,
+     "used_resamples": 10000
+    },
+    "M_minus_ME_A": {
+     "estimate": -0.08677184466019419,
+     "ci95": [
+      -0.19520201704822768,
+      0.021658327727839294
+     ],
+     "p": 1.0,
+     "opposite": false,
+     "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "bootstrap": {
+      "ci95": [
+       -0.17779126213592236,
+       -0.011513956310679842
+      ],
+      "p": 1.0
+     }
+    }
+   },
+   "p": 1.0,
+   "opposite": true,
+   "p_holm": 1.0,
+   "decision": "opposite direction"
+  },
+  "HP6a": {
+   "metric": "p_improve",
+   "estimate": 0.005438881438882116,
+   "ci95": [
+    -0.00016998091984172319,
+    0.011969932742524662
+   ],
+   "p": 0.056,
+   "opposite": false,
+   "n_states": 40,
+   "p_holm": 0.28,
+   "decision": "not supported"
+  },
+  "HP6b": {
+   "metric": "true_gain",
+   "estimate": 0.002371875,
+   "ci95": [
+    0.00016234375000000068,
+    0.004650390624999998
+   ],
+   "p": 0.036,
+   "opposite": false,
+   "n_states": 40,
+   "p_holm": 0.21599999999999997,
+   "decision": "not supported"
+  },
+  "HP7": {
+   "computable": true,
+   "mse_diff": 1.574333711159843e-05,
+   "ci95": [
+    -0.00012733218876471826,
+    0.00017503597832543082
+   ],
+   "p": 0.875,
+   "opposite": false,
+   "kendall_tau_G1": 0.33268731725725553,
+   "kendall_tau_alpha_beta": -0.33268731725725553,
+   "n_runs": 20,
+   "predictors": {
+    "M": {
+     "G1": 7.6e-05,
+     "alpha_plus_beta": 0.816
+    },
+    "M-m50": {
+     "G1": -4.4e-05,
+     "alpha_plus_beta": 0.9526
+    },
+    "M-judge": {
+     "G1": -0.009624,
+     "alpha_plus_beta": 1.0
+    }
+   },
+   "p_holm": 1.0,
+   "decision": "not supported"
+  }
+ },
+ "sensitivity": {
+  "bootstrap_for_seed_level_tests": {
+   "note": "percentile bootstrap for HP2, HP4, HP5 (M - M-E) as in Addendum IV",
+   "results": {
+    "HP1": {
+     "p": 1.0,
+     "p_holm": 1.0,
+     "decision": "opposite direction"
+    },
+    "HP2": {
+     "p": 0.0,
+     "p_holm": 0.0,
+     "decision": "supported"
+    },
+    "HP3": {
+     "p": 0.512,
+     "p_holm": 1.0,
+     "decision": "not supported"
+    },
+    "HP4": {
+     "p": 0.0,
+     "p_holm": 0.0,
+     "decision": "supported"
+    },
+    "HP5": {
+     "p": 1.0,
+     "p_holm": 1.0,
+     "decision": "opposite direction"
+    },
+    "HP6a": {
+     "p": 0.056,
+     "p_holm": 0.28,
+     "decision": "not supported"
+    },
+    "HP6b": {
+     "p": 0.036,
+     "p_holm": 0.21599999999999997,
+     "decision": "not supported"
+    },
+    "HP7": {
+     "p": 0.875,
+     "p_holm": 1.0,
+     "decision": "not supported"
+    }
+   }
+  },
+  "two_way_bootstrap": {
+   "median": 0.5,
+   "HP1": {
+    "components": {
+     "slope": {
+      "estimate": 10.2687370293985,
+      "ci95": [
+       8.339793378256548,
+       12.42537341028817
+      ],
+      "p": 0.0,
+      "degenerate_resamples": 0,
+      "opposite": false
+     },
+     "nonsuperiority": {
+      "n_pairs_low": 2359,
+      "estimate": 0.20517168291649004,
+      "ci95": [
+       0.1638526431009656,
+       0.24948793573320133
+      ],
+      "bound": 0.02,
+      "p": 1.0,
+      "opposite": true,
+      "used_resamples": 10000
+     }
+    },
+    "p": 1.0,
+    "opposite": true
+   },
+   "HP5": {
+    "components": {
+     "ME_lowrel_A_nonsup": {
+      "n_pairs_low": 526,
+      "estimate": 0.49809885931558934,
+      "ci95": [
+       0.39566665332498874,
+       0.601504479589779
+      ],
+      "bound": 0.02,
+      "p": 1.0,
+      "opposite": true,
+      "used_resamples": 10000
+     },
+     "ME_lowrel_B_nonsup": {
+      "n_pairs_low": 1833,
+      "estimate": 0.12111292962356793,
+      "ci95": [
+       0.08388798394711992,
+       0.16086511322696367
+      ],
+      "bound": 0.02,
+      "p": 1.0,
+      "opposite": true,
+      "used_resamples": 10000
+     },
+     "M_minus_ME_A": {
+      "estimate": -0.08677184466019419,
+      "ci95": [
+       -0.19520201704822768,
+       0.021658327727839294
+      ],
+      "p": 1.0,
+      "opposite": false,
+      "seeds": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "bootstrap": {
+       "ci95": [
+        -0.17779126213592236,
+        -0.011513956310679842
+       ],
+       "p": 1.0
+      }
+     }
+    },
+    "p": 1.0,
+    "opposite": true
+   },
+   "results": {
+    "HP1": {
+     "p": 1.0,
+     "p_holm": 1.0,
+     "decision": "opposite direction"
+    },
+    "HP2": {
+     "p": 0.0001826562934625815,
+     "p_holm": 0.001461250347700652,
+     "decision": "supported"
+    },
+    "HP3": {
+     "p": 0.512,
+     "p_holm": 1.0,
+     "decision": "not supported"
+    },
+    "HP4": {
+     "p": 0.000764842925534331,
+     "p_holm": 0.0053539004787403165,
+     "decision": "supported"
+    },
+    "HP5": {
+     "p": 1.0,
+     "p_holm": 1.0,
+     "decision": "opposite direction"
+    },
+    "HP6a": {
+     "p": 0.056,
+     "p_holm": 0.28,
+     "decision": "not supported"
+    },
+    "HP6b": {
+     "p": 0.036,
+     "p_holm": 0.21599999999999997,
+     "decision": "not supported"
+    },
+    "HP7": {
+     "p": 0.875,
+     "p_holm": 1.0,
+     "decision": "not supported"
+    }
+   }
+  },
+  "accepted_boundaries_only": {
+   "median": 0.5,
+   "HP1": {
+    "components": {
+     "slope": {
+      "estimate": 9.964336731976687,
+      "ci95": [
+       9.188772180704236,
+       10.850930629782328
+      ],
+      "p": 0.0,
+      "degenerate_resamples": 0,
+      "opposite": false
+     },
+     "nonsuperiority": {
+      "n_pairs_low": 2415,
+      "estimate": 0.2124223602484472,
+      "ci95": [
+       0.19668150546337515,
+       0.2325133960512094
+      ],
+      "bound": 0.02,
+      "p": 1.0,
+      "opposite": true,
+      "used_resamples": 10000
+     }
+    },
+    "p": 1.0,
+    "opposite": true
+   },
+   "HP5": {
+    "components": {
+     "ME_lowrel_A_nonsup": {
+      "n_pairs_low": 547,
+      "estimate": 0.510054844606947,
+      "ci95": [
+       0.4729981378026071,
+       0.5531934778285941
+      ],
+      "bound": 0.02,
+      "p": 1.0,
+      "opposite": true,
+      "used_resamples": 10000
+     },
+     "ME_lowrel_B_nonsup": {
+      "n_pairs_low": 1868,
+      "estimate": 0.1252676659528908,
+      "ci95": [
+       0.11010154997327633,
+       0.14431330472103004
+      ],
+      "bound": 0.02,
+      "p": 1.0,
+      "opposite": true,
+      "used_resamples": 10000
+     },
+     "M_minus_ME_A": {
+      "estimate": -0.08677184466019419,
+      "ci95": [
+       -0.19520201704822768,
+       0.021658327727839294
+      ],
+      "p": 1.0,
+      "opposite": false,
+      "seeds": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "bootstrap": {
+       "ci95": [
+        -0.17779126213592236,
+        -0.011513956310679842
+       ],
+       "p": 1.0
+      }
+     }
+    },
+    "p": 1.0,
+    "opposite": true
+   },
+   "results": {
+    "HP1": {
+     "p": 1.0,
+     "p_holm": 1.0,
+     "decision": "opposite direction"
+    },
+    "HP2": {
+     "p": 0.0001826562934625815,
+     "p_holm": 0.001461250347700652,
+     "decision": "supported"
+    },
+    "HP3": {
+     "p": 0.512,
+     "p_holm": 1.0,
+     "decision": "not supported"
+    },
+    "HP4": {
+     "p": 0.000764842925534331,
+     "p_holm": 0.0053539004787403165,
+     "decision": "supported"
+    },
+    "HP5": {
+     "p": 1.0,
+     "p_holm": 1.0,
+     "decision": "opposite direction"
+    },
+    "HP6a": {
+     "p": 0.056,
+     "p_holm": 0.28,
+     "decision": "not supported"
+    },
+    "HP6b": {
+     "p": 0.036,
+     "p_holm": 0.21599999999999997,
+     "decision": "not supported"
+    },
+    "HP7": {
+     "p": 0.875,
+     "p_holm": 1.0,
+     "decision": "not supported"
+    }
+   }
+  },
+  "HP7_hard_labels": {
+   "results": {
+    "HP1": {
+     "p": 1.0,
+     "p_holm": 1.0,
+     "decision": "opposite direction"
+    },
+    "HP2": {
+     "p": 0.0001826562934625815,
+     "p_holm": 0.001461250347700652,
+     "decision": "supported"
+    },
+    "HP3": {
+     "p": 0.512,
+     "p_holm": 1.0,
+     "decision": "not supported"
+    },
+    "HP4": {
+     "p": 0.000764842925534331,
+     "p_holm": 0.0053539004787403165,
+     "decision": "supported"
+    },
+    "HP5": {
+     "p": 1.0,
+     "p_holm": 1.0,
+     "decision": "opposite direction"
+    },
+    "HP6a": {
+     "p": 0.056,
+     "p_holm": 0.28,
+     "decision": "not supported"
+    },
+    "HP6b": {
+     "p": 0.036,
+     "p_holm": 0.21599999999999997,
+     "decision": "not supported"
+    },
+    "HP7": {
+     "p": 0.8908,
+     "p_holm": 1.0,
+     "decision": "not supported"
+    }
+   }
+  },
+  "HP7_G_hat": {
+   "results": {
+    "HP1": {
+     "p": 1.0,
+     "p_holm": 1.0,
+     "decision": "opposite direction"
+    },
+    "HP2": {
+     "p": 0.0001826562934625815,
+     "p_holm": 0.001461250347700652,
+     "decision": "supported"
+    },
+    "HP3": {
+     "p": 0.512,
+     "p_holm": 1.0,
+     "decision": "not supported"
+    },
+    "HP4": {
+     "p": 0.000764842925534331,
+     "p_holm": 0.0053539004787403165,
+     "decision": "supported"
+    },
+    "HP5": {
+     "p": 1.0,
+     "p_holm": 1.0,
+     "decision": "opposite direction"
+    },
+    "HP6a": {
+     "p": 0.056,
+     "p_holm": 0.28,
+     "decision": "not supported"
+    },
+    "HP6b": {
+     "p": 0.036,
+     "p_holm": 0.21599999999999997,
+     "decision": "not supported"
+    },
+    "HP7": {
+     "p": 0.8768,
+     "p_holm": 1.0,
+     "decision": "not supported"
+    }
+   }
+  }
+ }
+}

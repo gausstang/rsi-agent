@@ -1,0 +1,296 @@
+nohup: ignoring input
+[19:06:27] loading proposer (8B) and executor (4B) on one GPU
+(MainProcess pid=9199) INFO 10-11 19:06:36 [api_utils.py:286] non-default args: {'dtype': 'bfloat16', 'max_model_len': 16384, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.3, 'disable_log_stats': True, 'model': '/root/autodl-tmp/models/Qwen3-8B'}
+(MainProcess pid=9199) INFO 10-11 19:06:36 [model.py:699] Resolved architecture: Qwen3ForCausalLM
+(MainProcess pid=9199) INFO 10-11 19:06:36 [model.py:2109] Using max model len 16384
+(MainProcess pid=9199) INFO 10-11 19:06:36 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=9199) INFO 10-11 19:06:36 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=9252) INFO 10-11 19:06:39 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='/root/autodl-tmp/models/Qwen3-8B', speculative_config=None, tokenizer='/root/autodl-tmp/models/Qwen3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/root/autodl-tmp/models/Qwen3-8B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+[W1011 19:06:40.382226151 Context.cpp:597] Warning: torch.backends.cuda.preferred_blas_library is an experimental feature. If you see any error or unexpected behavior when this flag is set please file an issue on GitHub. (function operator())
+(EngineCore pid=9252) INFO 10-11 19:06:40 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_88528e0521524eeea1736570635a1da5 backend=nccl
+(EngineCore pid=9252) INFO 10-11 19:06:41 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=9252) INFO 10-11 19:06:41 [gpu_worker.py:479] Using V2 Model Runner
+(EngineCore pid=9252) INFO 10-11 19:06:41 [model_runner.py:375] Loading model from scratch...
+(EngineCore pid=9252) INFO 10-11 19:06:42 [cuda.py:526] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=9252) INFO 10-11 19:06:42 [flash_attn.py:1167] Using FlashAttention version 3
+(EngineCore pid=9252) INFO 10-11 19:06:43 [weight_utils.py:1063] Filesystem type for checkpoints: XFS. Checkpoint size: 15.26 GiB. Available RAM: 91.46 GiB.
+(EngineCore pid=9252) INFO 10-11 19:06:43 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:00<00:02,  1.34it/s]
+Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:01<00:02,  1.18it/s]
+Loading safetensors checkpoint shards:  60% Completed | 3/5 [00:02<00:01,  1.17it/s]
+Loading safetensors checkpoint shards:  80% Completed | 4/5 [00:03<00:00,  1.26it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:03<00:00,  1.61it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:03<00:00,  1.41it/s]
+
+(EngineCore pid=9252) INFO 10-11 19:06:46 [default_loader.py:484] Loading weights took 3.58 seconds
+(EngineCore pid=9252) INFO 10-11 19:06:47 [model_runner.py:407] Model loading took 15.27 GiB memory and 5.658548 seconds
+(EngineCore pid=9252) INFO 10-11 19:06:47 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=9252) WARNING 10-11 19:06:47 [torch_utils.py:274] OMP_NUM_THREADS=20 is set; leaving Torch threads at 20 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=9252) INFO 10-11 19:06:47 [utils.py:343] Using LBNHC KV cache layout.
+/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2590: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function at 'batch_invariant.py:290'. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS=+dynamo for a DEBUG stack trace.
+
+This call originates from:
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/vllm/model_executor/determinism/batch_invariant.py", line 290, in matmul_persistent
+    NUM_SMS = num_compute_units(a.device.index)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  torch._dynamo.utils.warn_once(msg)
+(EngineCore pid=9252) INFO 10-11 19:06:59 [backends.py:1090] Using cache directory: /root/autodl-tmp/cache/vllm/torch_compile_cache/bcf1bf2f19/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=9252) INFO 10-11 19:06:59 [backends.py:1151] Dynamo bytecode transform time: 11.89 s
+(EngineCore pid=9252) INFO 10-11 19:07:02 [backends.py:290] Directly load the compiled graph(s) for compile range (1, 16384) from the cache, took 2.337 s
+(EngineCore pid=9252) INFO 10-11 19:07:06 [monitor.py:53] torch.compile and initial profiling/warmup run together took 19.28 s in total
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:03, 13.21it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:03, 13.72it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:03, 13.48it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:00<00:03, 13.17it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:00<00:02, 14.04it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:00<00:02, 14.49it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:00<00:02, 14.57it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:01<00:02, 14.43it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:01<00:02, 14.93it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:01<00:02, 12.49it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:01<00:02, 13.47it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:01<00:01, 14.17it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:01<00:01, 14.65it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:01<00:01, 14.90it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:02<00:01, 14.95it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:02<00:01, 14.89it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:02<00:01, 15.67it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:02<00:00, 16.21it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:02<00:00, 16.60it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:02<00:00, 16.69it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:02<00:00, 16.68it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:02<00:00, 16.56it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:03<00:00, 16.37it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:03<00:00, 12.87it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:03<00:00, 13.39it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 14.55it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 21.87it/s]
+(EngineCore pid=9252) INFO 10-11 19:07:12 [model_runner.py:1087] Graph capturing finished in 4 secs, took 0.31 GiB
+(EngineCore pid=9252) INFO 10-11 19:07:13 [gpu_worker.py:692] Available KV cache memory: 5.66 GiB
+(EngineCore pid=9252) INFO 10-11 19:07:13 [gpu_worker.py:707] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.3000 is equivalent to --gpu-memory-utilization=0.2949 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.3051. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=9252) INFO 10-11 19:07:13 [kv_cache_utils.py:2464] GPU KV cache size: 41,232 tokens, Maximum concurrency for 16,384 tokens per request: 2.52x
+(EngineCore pid=9252) INFO 10-11 19:07:13 [kernel_warmup.py:172] JIT kernel warmup starting.
+(EngineCore pid=9252) INFO 10-11 19:07:13 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=9252) WARNING 10-11 19:07:13 [sampling_params.py:544] Random sampling without an explicit seed may not be batch invariant. Set seed in SamplingParams or use temperature=0.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:03, 12.37it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:04, 10.87it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:04, 11.13it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:00<00:03, 11.83it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:00<00:03, 13.16it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:00<00:02, 14.03it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:01<00:02, 14.39it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:01<00:02, 14.46it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:01<00:02, 15.33it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:01<00:01, 16.00it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:01<00:01, 16.44it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:01<00:01, 16.47it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:01<00:01, 16.38it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:01<00:01, 16.20it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:02<00:01, 15.89it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:02<00:01, 15.63it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:02<00:01, 16.32it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:02<00:00, 16.83it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:02<00:01, 12.88it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:02<00:00, 13.86it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:02<00:00, 14.68it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:02<00:00, 15.20it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:03<00:00, 15.49it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:03<00:00, 15.58it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:03<00:00, 15.60it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 14.83it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▌         | 3/51 [00:00<00:02, 22.07it/s]Capturing CUDA graphs (FULL):  12%|█▏        | 6/51 [00:00<00:02, 20.80it/s]Capturing CUDA graphs (FULL):  18%|█▊        | 9/51 [00:00<00:02, 20.81it/s]Capturing CUDA graphs (FULL):  24%|██▎       | 12/51 [00:00<00:01, 22.60it/s]Capturing CUDA graphs (FULL):  29%|██▉       | 15/51 [00:00<00:01, 22.85it/s]Capturing CUDA graphs (FULL):  35%|███▌      | 18/51 [00:00<00:01, 24.10it/s]Capturing CUDA graphs (FULL):  43%|████▎     | 22/51 [00:00<00:01, 26.00it/s]Capturing CUDA graphs (FULL):  49%|████▉     | 25/51 [00:01<00:00, 26.65it/s]Capturing CUDA graphs (FULL):  55%|█████▍    | 28/51 [00:01<00:00, 26.52it/s]Capturing CUDA graphs (FULL):  61%|██████    | 31/51 [00:01<00:00, 26.19it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 35/51 [00:01<00:00, 28.00it/s]Capturing CUDA graphs (FULL):  76%|███████▋  | 39/51 [00:01<00:00, 29.62it/s]Capturing CUDA graphs (FULL):  84%|████████▍ | 43/51 [00:01<00:00, 30.26it/s]Capturing CUDA graphs (FULL):  92%|█████████▏| 47/51 [00:01<00:00, 29.79it/s]Capturing CUDA graphs (FULL):  98%|█████████▊| 50/51 [00:01<00:00, 28.78it/s]Capturing CUDA graphs (FULL): 100%|██████████| 51/51 [00:01<00:00, 26.44it/s]
+(EngineCore pid=9252) INFO 10-11 19:07:20 [model_runner.py:1087] Graph capturing finished in 6 secs, took 0.16 GiB
+(EngineCore pid=9252) INFO 10-11 19:07:20 [gpu_worker.py:892] CUDA graph pool memory: 0.16 GiB (actual), 0.41 GiB (estimated), difference: 0.24 GiB (150.6%).
+(EngineCore pid=9252) INFO 10-11 19:07:20 [gpu_worker.py:955] Free memory on device (78.73/79.18 GiB) on startup. Desired GPU memory utilization is (0.3, 23.75 GiB). Actual usage is 16.06 GiB for consumed memory (weights + non-torch), 2.03 GiB for peak activation, and 0.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=5750688461` (5.36 GiB) to fit into requested memory, or `--kv-cache-memory=64783302144` (60.33 GiB) to fully utilize gpu memory. Current kv cache memory in use is 5.66 GiB.
+(EngineCore pid=9252) INFO 10-11 19:07:21 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=9252) INFO 10-11 19:07:21 [core.py:373] init engine (profile, create kv cache, warmup model) took 34.54 s (compilation: 19.28 s)
+(EngineCore pid=9252) INFO 10-11 19:07:21 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=9199) INFO 10-11 19:07:22 [hf.py:646] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=9199) INFO 10-11 19:07:23 [api_utils.py:286] non-default args: {'dtype': 'bfloat16', 'max_model_len': 32768, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.55, 'disable_log_stats': True, 'model': '/root/autodl-tmp/models/Qwen3-4B'}
+(MainProcess pid=9199) INFO 10-11 19:07:23 [model.py:699] Resolved architecture: Qwen3ForCausalLM
+(MainProcess pid=9199) INFO 10-11 19:07:23 [model.py:2109] Using max model len 32768
+(MainProcess pid=9199) INFO 10-11 19:07:23 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=9520) INFO 10-11 19:07:26 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='/root/autodl-tmp/models/Qwen3-4B', speculative_config=None, tokenizer='/root/autodl-tmp/models/Qwen3-4B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/root/autodl-tmp/models/Qwen3-4B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+[W1011 19:07:27.688320606 Context.cpp:597] Warning: torch.backends.cuda.preferred_blas_library is an experimental feature. If you see any error or unexpected behavior when this flag is set please file an issue on GitHub. (function operator())
+(EngineCore pid=9520) INFO 10-11 19:07:27 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_7414c87eafdc49f08835342324a7bc7f backend=nccl
+(EngineCore pid=9520) INFO 10-11 19:07:27 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=9520) INFO 10-11 19:07:27 [gpu_worker.py:479] Using V2 Model Runner
+(EngineCore pid=9520) INFO 10-11 19:07:28 [model_runner.py:375] Loading model from scratch...
+(EngineCore pid=9520) INFO 10-11 19:07:29 [cuda.py:526] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=9520) INFO 10-11 19:07:29 [flash_attn.py:1167] Using FlashAttention version 3
+(EngineCore pid=9520) INFO 10-11 19:07:29 [weight_utils.py:1063] Filesystem type for checkpoints: XFS. Checkpoint size: 7.49 GiB. Available RAM: 88.95 GiB.
+(EngineCore pid=9520) INFO 10-11 19:07:29 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  33% Completed | 1/3 [00:00<00:01,  1.47it/s]
+Loading safetensors checkpoint shards:  67% Completed | 2/3 [00:01<00:00,  1.38it/s]
+Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:01<00:00,  1.98it/s]
+
+(EngineCore pid=9520) INFO 10-11 19:07:31 [default_loader.py:484] Loading weights took 1.52 seconds
+(EngineCore pid=9520) INFO 10-11 19:07:31 [model_runner.py:407] Model loading took 7.56 GiB memory and 3.600117 seconds
+(EngineCore pid=9520) INFO 10-11 19:07:31 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=9520) WARNING 10-11 19:07:31 [torch_utils.py:274] OMP_NUM_THREADS=20 is set; leaving Torch threads at 20 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=9520) INFO 10-11 19:07:31 [utils.py:343] Using LBNHC KV cache layout.
+/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2590: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function at 'batch_invariant.py:290'. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS=+dynamo for a DEBUG stack trace.
+
+This call originates from:
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/vllm/model_executor/determinism/batch_invariant.py", line 290, in matmul_persistent
+    NUM_SMS = num_compute_units(a.device.index)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  torch._dynamo.utils.warn_once(msg)
+(EngineCore pid=9520) INFO 10-11 19:07:44 [backends.py:1090] Using cache directory: /root/autodl-tmp/cache/vllm/torch_compile_cache/b4d7442ac7/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=9520) INFO 10-11 19:07:44 [backends.py:1151] Dynamo bytecode transform time: 12.18 s
+(EngineCore pid=9520) INFO 10-11 19:07:46 [backends.py:290] Directly load the compiled graph(s) for compile range (1, 16384) from the cache, took 2.412 s
+(EngineCore pid=9520) INFO 10-11 19:07:51 [monitor.py:53] torch.compile and initial profiling/warmup run together took 19.45 s in total
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:03, 13.65it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:03, 14.80it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:03, 14.93it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:00<00:02, 14.97it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:00<00:03, 13.44it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:00<00:02, 14.18it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:00<00:02, 14.71it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:01<00:02, 15.18it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:01<00:02, 15.75it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:01<00:01, 16.21it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:01<00:01, 16.60it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:01<00:01, 14.60it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:01<00:01, 15.37it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:01<00:01, 15.57it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:01<00:01, 15.69it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:02<00:01, 15.99it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:02<00:01, 16.47it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:02<00:00, 16.85it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:02<00:00, 17.12it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:02<00:00, 17.13it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:02<00:00, 17.00it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:02<00:00, 16.91it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:02<00:00, 16.48it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:03<00:00, 16.49it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:03<00:00, 16.29it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 15.84it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 26.69it/s]
+(EngineCore pid=9520) INFO 10-11 19:07:57 [model_runner.py:1087] Graph capturing finished in 4 secs, took 0.30 GiB
+(EngineCore pid=9520) INFO 10-11 19:07:57 [gpu_worker.py:692] Available KV cache memory: 33.56 GiB
+(EngineCore pid=9520) INFO 10-11 19:07:57 [gpu_worker.py:707] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.5500 is equivalent to --gpu-memory-utilization=0.5450 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.5550. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=9520) INFO 10-11 19:07:57 [kv_cache_utils.py:2464] GPU KV cache size: 244,384 tokens, Maximum concurrency for 32,768 tokens per request: 7.46x
+(EngineCore pid=9520) INFO 10-11 19:07:57 [kernel_warmup.py:172] JIT kernel warmup starting.
+(EngineCore pid=9520) INFO 10-11 19:07:57 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=9520) WARNING 10-11 19:07:58 [sampling_params.py:544] Random sampling without an explicit seed may not be batch invariant. Set seed in SamplingParams or use temperature=0.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:03, 14.25it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:03, 13.16it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:03, 14.56it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:00<00:02, 15.13it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:00<00:02, 15.90it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:00<00:02, 16.51it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:00<00:02, 13.39it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:01<00:02, 14.10it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:01<00:02, 15.37it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:01<00:01, 16.31it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:01<00:01, 16.60it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:01<00:01, 16.67it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:01<00:01, 16.71it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:01<00:01, 16.67it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:01<00:01, 16.63it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:02<00:01, 16.56it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:02<00:00, 17.06it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:02<00:00, 17.28it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:02<00:00, 17.73it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:02<00:00, 17.79it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:02<00:00, 17.72it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:02<00:00, 17.67it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:02<00:00, 17.50it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:02<00:00, 17.33it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:03<00:00, 17.15it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 16.39it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▌         | 3/51 [00:00<00:01, 28.49it/s]Capturing CUDA graphs (FULL):  12%|█▏        | 6/51 [00:00<00:01, 27.85it/s]Capturing CUDA graphs (FULL):  18%|█▊        | 9/51 [00:00<00:01, 27.94it/s]Capturing CUDA graphs (FULL):  25%|██▌       | 13/51 [00:00<00:01, 29.62it/s]Capturing CUDA graphs (FULL):  31%|███▏      | 16/51 [00:00<00:01, 29.66it/s]Capturing CUDA graphs (FULL):  39%|███▉      | 20/51 [00:00<00:00, 31.87it/s]Capturing CUDA graphs (FULL):  47%|████▋     | 24/51 [00:00<00:00, 33.10it/s]Capturing CUDA graphs (FULL):  55%|█████▍    | 28/51 [00:00<00:00, 32.96it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 32/51 [00:01<00:00, 32.54it/s]Capturing CUDA graphs (FULL):  71%|███████   | 36/51 [00:01<00:00, 34.08it/s]Capturing CUDA graphs (FULL):  78%|███████▊  | 40/51 [00:01<00:00, 35.48it/s]Capturing CUDA graphs (FULL):  86%|████████▋ | 44/51 [00:01<00:00, 35.66it/s]Capturing CUDA graphs (FULL):  94%|█████████▍| 48/51 [00:01<00:00, 35.41it/s]Capturing CUDA graphs (FULL): 100%|██████████| 51/51 [00:01<00:00, 33.08it/s]
+(EngineCore pid=9520) INFO 10-11 19:08:04 [model_runner.py:1087] Graph capturing finished in 6 secs, took 0.15 GiB
+(EngineCore pid=9520) INFO 10-11 19:08:04 [gpu_worker.py:892] CUDA graph pool memory: 0.15 GiB (actual), 0.39 GiB (estimated), difference: 0.24 GiB (157.7%).
+(EngineCore pid=9520) INFO 10-11 19:08:04 [gpu_worker.py:955] Free memory on device (56.17/79.18 GiB) on startup. Desired GPU memory utilization is (0.55, 43.55 GiB). Actual usage is 8.35 GiB for consumed memory (weights + non-torch), 1.64 GiB for peak activation, and 0.15 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=35715058381` (33.26 GiB) to fit into requested memory, or `--kv-cache-memory=49262673408` (45.88 GiB) to fully utilize gpu memory. Current kv cache memory in use is 33.56 GiB.
+(EngineCore pid=9520) INFO 10-11 19:08:05 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=9520) INFO 10-11 19:08:05 [core.py:373] init engine (profile, create kv cache, warmup model) took 33.84 s (compilation: 19.45 s)
+(EngineCore pid=9520) INFO 10-11 19:08:05 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+[19:08:06] round 1/40: sampling failures on L_fb (50 items)
+[19:08:14] round 1/40: proposing 4 candidates (8 failures shown)
+(EngineCore pid=9252) WARNING 10-11 19:08:15 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=9252) WARNING 10-11 19:08:15 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_step_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=9252) WARNING 10-11 19:08:15 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_mask_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=9252) WARNING 10-11 19:08:15 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[19:09:09] round 1/40: evaluating parent + 4 candidates on 200 dev items
+[19:10:32] round 1/40: parent 0.495 | valid 4/4 | gains [0.05, -0.025, 0.015, -0.01] | accepted r1_c0 | t prop 54s eval 83s fail 9s
+[19:10:32] round 2/40: sampling failures on L_fb (50 items)
+[19:10:47] round 2/40: proposing 4 candidates (8 failures shown)
+[19:11:11] round 2/40: evaluating parent + 3 candidates on 200 dev items
+[19:12:41] round 2/40: parent 0.555 | valid 4/4 | gains [-0.015, -0.07, 0.01, -0.07] | accepted - | t prop 24s eval 89s fail 15s
+[19:12:41] round 3/40: sampling failures on L_fb (50 items)
+[19:12:57] round 3/40: proposing 4 candidates (8 failures shown)
+[19:13:20] round 3/40: evaluating parent + 4 candidates on 200 dev items
+[19:14:52] round 3/40: parent 0.445 | valid 4/4 | gains [0.005, 0.0, 0.0, 0.0] | accepted - | t prop 22s eval 92s fail 16s
+[19:14:52] round 4/40: sampling failures on L_fb (50 items)
+[19:15:28] round 4/40: proposing 4 candidates (8 failures shown)
+[19:15:55] round 4/40: evaluating parent + 4 candidates on 200 dev items
+[19:17:25] round 4/40: parent 0.525 | valid 4/4 | gains [0.015, -0.055, 0.0, -0.05] | accepted - | t prop 27s eval 90s fail 36s
+[19:17:25] round 5/40: sampling failures on L_fb (50 items)
+[19:17:44] round 5/40: proposing 4 candidates (8 failures shown)
+[19:18:16] round 5/40: evaluating parent + 3 candidates on 200 dev items
+[19:19:46] round 5/40: parent 0.570 | valid 4/4 | gains [-0.025, -0.045, -0.04, -0.045] | accepted - | t prop 32s eval 90s fail 19s
+[19:19:46] round 6/40: sampling failures on L_fb (50 items)
+[19:19:56] round 6/40: proposing 4 candidates (8 failures shown)
+[19:20:22] round 6/40: evaluating parent + 4 candidates on 200 dev items
+[19:22:07] round 6/40: parent 0.545 | valid 4/4 | gains [-0.035, -0.065, 0.0, -0.045] | accepted - | t prop 26s eval 105s fail 10s
+[19:22:07] round 7/40: sampling failures on L_fb (50 items)
+[19:22:12] round 7/40: proposing 4 candidates (8 failures shown)
+[19:22:35] round 7/40: evaluating parent + 3 candidates on 200 dev items
+[19:23:47] round 7/40: parent 0.515 | valid 4/4 | gains [-0.045, -0.005, -0.005, -0.005] | accepted - | t prop 23s eval 72s fail 6s
+[19:23:47] round 8/40: sampling failures on L_fb (50 items)
+[19:23:54] round 8/40: proposing 4 candidates (8 failures shown)
+[19:24:18] round 8/40: evaluating parent + 4 candidates on 200 dev items
+[19:26:22] round 8/40: parent 0.515 | valid 4/4 | gains [-0.02, -0.035, 0.005, -0.04] | accepted - | t prop 24s eval 123s fail 7s
+[19:26:22] round 9/40: sampling failures on L_fb (50 items)
+[19:26:30] round 9/40: proposing 4 candidates (8 failures shown)
+[19:26:59] round 9/40: evaluating parent + 3 candidates on 200 dev items
+[19:28:10] round 9/40: parent 0.445 | valid 4/4 | gains [0.0, -0.01, -0.025, -0.01] | accepted - | t prop 29s eval 70s fail 9s
+[19:28:10] round 10/40: sampling failures on L_fb (50 items)
+[19:28:31] round 10/40: proposing 4 candidates (8 failures shown)
+[19:28:56] round 10/40: evaluating parent + 3 candidates on 200 dev items
+[19:30:37] round 10/40: parent 0.450 | valid 4/4 | gains [-0.01, -0.03, 0.0, -0.03] | accepted - | t prop 25s eval 101s fail 21s
+[19:30:37] block 1 end: evaluating parent on V
+[19:33:19] block 1 end: V pass@1 0.502 | accepted in block 1
+[19:33:19] round 11/40: sampling failures on L_fb (50 items)
+[19:33:32] round 11/40: proposing 4 candidates (8 failures shown)
+[19:33:56] round 11/40: evaluating parent + 3 candidates on 200 dev items
+[19:35:50] round 11/40: parent 0.430 | valid 4/4 | gains [0.0, 0.01, -0.005, 0.01] | accepted - | t prop 23s eval 114s fail 13s
+[19:35:50] round 12/40: sampling failures on L_fb (50 items)
+[19:36:15] round 12/40: proposing 4 candidates (8 failures shown)
+[19:36:38] round 12/40: evaluating parent + 4 candidates on 200 dev items
+[19:38:10] round 12/40: parent 0.460 | valid 4/4 | gains [0.015, 0.0, 0.015, -0.005] | accepted - | t prop 24s eval 92s fail 25s
+[19:38:10] round 13/40: sampling failures on L_fb (50 items)
+[19:38:21] round 13/40: proposing 4 candidates (8 failures shown)
+[19:38:46] round 13/40: evaluating parent + 3 candidates on 200 dev items
+[19:40:00] round 13/40: parent 0.500 | valid 4/4 | gains [0.015, -0.025, 0.02, -0.025] | accepted - | t prop 25s eval 74s fail 11s
+[19:40:00] round 14/40: sampling failures on L_fb (50 items)
+[19:40:10] round 14/40: proposing 4 candidates (8 failures shown)
+[19:40:36] round 14/40: evaluating parent + 4 candidates on 200 dev items
+[19:41:53] round 14/40: parent 0.525 | valid 4/4 | gains [-0.025, -0.035, -0.02, -0.01] | accepted - | t prop 26s eval 77s fail 10s
+[19:41:53] round 15/40: sampling failures on L_fb (50 items)
+[19:42:01] round 15/40: proposing 4 candidates (8 failures shown)
+[19:42:32] round 15/40: evaluating parent + 4 candidates on 200 dev items
+[19:44:17] round 15/40: parent 0.495 | valid 4/4 | gains [-0.035, -0.025, -0.03, -0.045] | accepted - | t prop 31s eval 104s fail 8s
+[19:44:17] round 16/40: sampling failures on L_fb (50 items)
+[19:44:52] round 16/40: proposing 4 candidates (8 failures shown)
+[19:45:18] round 16/40: evaluating parent + 3 candidates on 200 dev items
+[19:46:52] round 16/40: parent 0.580 | valid 4/4 | gains [0.005, -0.05, -0.005, -0.05] | accepted - | t prop 26s eval 94s fail 35s
+[19:46:52] round 17/40: sampling failures on L_fb (50 items)
+[19:47:00] round 17/40: proposing 4 candidates (8 failures shown)
+[19:47:29] round 17/40: evaluating parent + 4 candidates on 200 dev items
+[19:49:19] round 17/40: parent 0.530 | valid 4/4 | gains [0.0, -0.02, 0.015, 0.0] | accepted - | t prop 29s eval 110s fail 8s
+[19:49:19] round 18/40: sampling failures on L_fb (50 items)
+[19:49:25] round 18/40: proposing 4 candidates (8 failures shown)
+[19:49:50] round 18/40: evaluating parent + 4 candidates on 200 dev items
+[19:51:05] round 18/40: parent 0.575 | valid 4/4 | gains [-0.01, -0.05, -0.035, -0.035] | accepted - | t prop 25s eval 74s fail 6s
+[19:51:05] round 19/40: sampling failures on L_fb (50 items)
+[19:51:22] round 19/40: proposing 4 candidates (8 failures shown)
+[19:51:59] round 19/40: evaluating parent + 4 candidates on 200 dev items
+[19:53:08] round 19/40: parent 0.515 | valid 4/4 | gains [0.0, -0.015, 0.04, 0.005] | accepted - | t prop 37s eval 69s fail 17s
+[19:53:08] round 20/40: sampling failures on L_fb (50 items)
+[19:53:16] round 20/40: proposing 4 candidates (8 failures shown)
+[19:53:49] round 20/40: evaluating parent + 3 candidates on 200 dev items
+[19:54:44] round 20/40: parent 0.555 | valid 4/4 | gains [-0.015, -0.065, -0.01, -0.065] | accepted - | t prop 33s eval 54s fail 8s
+[19:54:44] block 2 end: evaluating parent on V
+[19:55:35] block 2 end: V pass@1 0.502 | accepted in block 0
+[19:55:35] round 21/40: sampling failures on L_fb (50 items)
+[19:55:46] round 21/40: proposing 4 candidates (8 failures shown)
+[19:56:11] round 21/40: evaluating parent + 4 candidates on 200 dev items
+[19:57:56] round 21/40: parent 0.520 | valid 4/4 | gains [-0.01, -0.015, -0.01, -0.035] | accepted - | t prop 26s eval 105s fail 11s
+[19:57:56] round 22/40: sampling failures on L_fb (50 items)
+[19:58:03] round 22/40: proposing 4 candidates (8 failures shown)
+[19:58:30] round 22/40: evaluating parent + 4 candidates on 200 dev items
+[19:59:23] round 22/40: parent 0.465 | valid 4/4 | gains [0.005, -0.02, -0.01, -0.02] | accepted - | t prop 27s eval 53s fail 7s
+[19:59:23] round 23/40: sampling failures on L_fb (50 items)
+[19:59:32] round 23/40: proposing 4 candidates (8 failures shown)
+[20:00:02] round 23/40: evaluating parent + 4 candidates on 200 dev items
+[20:01:49] round 23/40: parent 0.520 | valid 4/4 | gains [-0.005, -0.07, -0.02, -0.07] | accepted - | t prop 30s eval 107s fail 9s
+[20:01:49] round 24/40: sampling failures on L_fb (50 items)
+[20:01:56] round 24/40: proposing 4 candidates (8 failures shown)
+[20:02:16] round 24/40: evaluating parent + 4 candidates on 200 dev items
+[20:03:34] round 24/40: parent 0.500 | valid 4/4 | gains [-0.015, -0.055, 0.005, -0.02] | accepted - | t prop 20s eval 78s fail 7s
+[20:03:34] round 25/40: sampling failures on L_fb (50 items)
+[20:03:40] round 25/40: proposing 4 candidates (8 failures shown)
+[20:04:05] round 25/40: evaluating parent + 4 candidates on 200 dev items
+[20:05:23] round 25/40: parent 0.435 | valid 4/4 | gains [-0.015, -0.01, -0.03, -0.005] | accepted - | t prop 25s eval 79s fail 6s
+[20:05:23] round 26/40: sampling failures on L_fb (50 items)
+[20:05:33] round 26/40: proposing 4 candidates (8 failures shown)
+[20:06:07] round 26/40: evaluating parent + 3 candidates on 200 dev items
+[20:07:15] round 26/40: parent 0.515 | valid 4/4 | gains [-0.02, -0.03, 0.01, -0.03] | accepted - | t prop 34s eval 68s fail 9s
+[20:07:15] round 27/40: sampling failures on L_fb (50 items)
+[20:07:37] round 27/40: proposing 4 candidates (8 failures shown)
+[20:08:05] round 27/40: evaluating parent + 3 candidates on 200 dev items
+[20:09:47] round 27/40: parent 0.475 | valid 4/4 | gains [-0.005, -0.04, 0.005, -0.04] | accepted - | t prop 29s eval 101s fail 21s
+[20:09:47] round 28/40: sampling failures on L_fb (50 items)
+[20:09:55] round 28/40: proposing 4 candidates (8 failures shown)
+[20:10:15] round 28/40: evaluating parent + 4 candidates on 200 dev items
+[20:11:47] round 28/40: parent 0.525 | valid 4/4 | gains [-0.04, 0.005, 0.005, -0.005] | accepted - | t prop 20s eval 92s fail 8s
+[20:11:47] round 29/40: sampling failures on L_fb (50 items)
+[20:11:53] round 29/40: proposing 4 candidates (8 failures shown)
+[20:12:33] round 29/40: evaluating parent + 4 candidates on 200 dev items
+[20:13:53] round 29/40: parent 0.545 | valid 4/4 | gains [-0.03, -0.045, -0.025, -0.045] | accepted - | t prop 40s eval 80s fail 6s
+[20:13:53] round 30/40: sampling failures on L_fb (50 items)
+[20:13:58] round 30/40: proposing 4 candidates (8 failures shown)
+[20:14:26] round 30/40: evaluating parent + 3 candidates on 200 dev items
+[20:15:41] round 30/40: parent 0.540 | valid 4/4 | gains [0.0, -0.035, -0.01, -0.035] | accepted - | t prop 28s eval 74s fail 5s
+[20:15:41] block 3 end: evaluating parent on V
+[20:16:32] block 3 end: V pass@1 0.502 | accepted in block 0
+[20:16:32] round 31/40: sampling failures on L_fb (50 items)
+[20:16:44] round 31/40: proposing 4 candidates (8 failures shown)
+[20:17:21] round 31/40: evaluating parent + 4 candidates on 200 dev items
+[20:18:52] round 31/40: parent 0.520 | valid 4/4 | gains [-0.015, -0.04, -0.01, -0.055] | accepted - | t prop 37s eval 91s fail 12s
+[20:18:52] round 32/40: sampling failures on L_fb (50 items)
+[20:18:59] round 32/40: proposing 4 candidates (8 failures shown)
+[20:19:31] round 32/40: evaluating parent + 3 candidates on 200 dev items
+[20:20:08] round 32/40: parent 0.565 | valid 4/4 | gains [-0.045, -0.06, -0.01, -0.06] | accepted - | t prop 32s eval 37s fail 6s
+[20:20:08] round 33/40: sampling failures on L_fb (50 items)
+[20:20:15] round 33/40: proposing 4 candidates (8 failures shown)
+[20:21:17] round 33/40: evaluating parent + 3 candidates on 200 dev items
+[20:22:57] round 33/40: parent 0.480 | valid 4/4 | gains [-0.005, -0.065, -0.015, -0.065] | accepted - | t prop 62s eval 100s fail 7s
+[20:22:57] round 34/40: sampling failures on L_fb (50 items)
+[20:23:04] round 34/40: proposing 4 candidates (8 failures shown)
+[20:23:47] round 34/40: evaluating parent + 4 candidates on 200 dev items
+[20:25:35] round 34/40: parent 0.485 | valid 4/4 | gains [0.005, -0.035, 0.0, 0.0] | accepted - | t prop 43s eval 108s fail 7s
+[20:25:35] round 35/40: sampling failures on L_fb (50 items)
+[20:25:45] round 35/40: proposing 4 candidates (8 failures shown)
+[20:26:10] round 35/40: evaluating parent + 4 candidates on 200 dev items
+[20:28:06] round 35/40: parent 0.525 | valid 4/4 | gains [-0.02, -0.035, 0.005, -0.035] | accepted - | t prop 25s eval 115s fail 10s
+[20:28:06] round 36/40: sampling failures on L_fb (50 items)
+[20:28:10] round 36/40: proposing 4 candidates (8 failures shown)
+[20:28:44] round 36/40: evaluating parent + 4 candidates on 200 dev items
+[20:30:31] round 36/40: parent 0.525 | valid 4/4 | gains [0.0, -0.06, 0.03, -0.04] | accepted - | t prop 34s eval 107s fail 5s
+[20:30:31] round 37/40: sampling failures on L_fb (50 items)
+[20:30:50] round 37/40: proposing 4 candidates (8 failures shown)
+[20:31:15] round 37/40: evaluating parent + 4 candidates on 200 dev items
+[20:32:14] round 37/40: parent 0.550 | valid 4/4 | gains [-0.025, -0.03, -0.005, -0.03] | accepted - | t prop 25s eval 59s fail 19s
+[20:32:14] round 38/40: sampling failures on L_fb (50 items)
+[20:32:18] round 38/40: proposing 4 candidates (8 failures shown)
+[20:32:55] round 38/40: evaluating parent + 3 candidates on 200 dev items
+[20:34:06] round 38/40: parent 0.590 | valid 4/4 | gains [0.0, -0.045, -0.03, -0.045] | accepted - | t prop 36s eval 71s fail 5s
+[20:34:06] round 39/40: sampling failures on L_fb (50 items)
+[20:34:13] round 39/40: proposing 4 candidates (8 failures shown)
+[20:34:36] round 39/40: evaluating parent + 4 candidates on 200 dev items
+[20:36:36] round 39/40: parent 0.455 | valid 4/4 | gains [0.01, -0.025, 0.035, -0.025] | accepted - | t prop 23s eval 120s fail 7s
+[20:36:36] round 40/40: sampling failures on L_fb (50 items)
+[20:36:41] round 40/40: proposing 4 candidates (8 failures shown)
+[20:37:07] round 40/40: evaluating parent + 4 candidates on 200 dev items
+[20:38:56] round 40/40: parent 0.540 | valid 4/4 | gains [0.025, -0.015, 0.005, -0.03] | accepted - | t prop 26s eval 109s fail 5s
+[20:38:56] block 4 end: evaluating parent on V
+[20:39:47] block 4 end: V pass@1 0.502 | accepted in block 0
+[20:39:47] done: 40 rounds; final harness r1_c0 (2e8c1e7d8636538d); SQL cache hits 32030, misses 17303
+(MainProcess pid=9199) INFO 10-11 20:39:47 [utils.py:638] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=9252) INFO 10-11 20:39:47 [core.py:1409] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=9252) INFO 10-11 20:39:47 [core.py:1558] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=9252) INFO 10-11 20:39:47 [core.py:1589] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=9252) INFO 10-11 20:39:47 [core.py:1422] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=9199) INFO 10-11 20:39:49 [utils.py:638] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=9520) INFO 10-11 20:39:49 [core.py:1409] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=9520) INFO 10-11 20:39:49 [core.py:1558] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=9520) INFO 10-11 20:39:49 [core.py:1589] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=9520) INFO 10-11 20:39:49 [core.py:1422] [shutdown] EngineCore: exiting busy loop

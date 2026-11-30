@@ -1,0 +1,8 @@
+=== HS8 BEGIN ===
+40 runs, 120 prediction instances, 720 sampled candidates, 2000 bootstrap draws
+baseline (always stagnate) accuracy 0.658
+frozen  : accuracy 0.658 (minus baseline +0.000 [+0.000, +0.000]) | Kendall tau +0.000 [+0.000, +0.000] -> FAILS
+rolling : accuracy 0.658 (minus baseline +0.000 [+0.000, +0.000]) | Kendall tau +0.020 [-0.264, +0.274] -> FAILS
+rolling - frozen accuracy on blocks 3-4: +0.000 [+0.000, +0.000]
+sensitivity (point): {'normal|delta0=0.005': (0.658, 0.658, 0.02), 'normal|delta0=0.01': (0.658, 0.658, 0.02), 'normal|delta0=0.02': (0.658, 0.658, 0.02), 't4|delta0=0.005': (0.658, 0.658, 0.017), 't4|delta0=0.01': (0.658, 0.658, 0.02), 't4|delta0=0.02': (0.658, 0.658, 0.024)}
+=== HS8 END ===

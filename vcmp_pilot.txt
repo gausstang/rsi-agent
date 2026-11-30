@@ -1,0 +1,12 @@
+
+=== VCMP BEGIN ===
+123 pairs; truth on O (delta0 0.01); exec verifiers averaged over 200 fresh draws
+verifier   | improve/degrade/uncertain | alpha  | beta   | q+    | q-    | G1 (x100) | alpha+beta | dir.err | cost s
+exec_m50   |    0/  52/  71       | nan  | 0.010  | 0.000 | 0.423 |   -0.0100 | nan      | 0.000   | 2.39
+exec_m200  |    0/  52/  71       | nan  | 0.005  | 0.000 | 0.423 |   -0.0042 | nan      | 0.000   | 9.54
+exec_m800  |    0/  52/  71       | nan  | 0.000  | 0.000 | 0.423 |   -0.0001 | nan      | 0.000   | 38.16
+audit_1bit |    0/  52/  71       | nan  | 0.000  | 0.000 | 0.423 |   +0.0000 | nan      | nan   | 19.08
+self_test  |    0/  52/  71       | nan  | 0.014  | 0.000 | 0.423 |   -0.0126 | nan      | 0.038   | 22.78
+judge      |    0/  52/  71       | nan  | 1.000  | 0.000 | 0.423 |   -1.0476 | nan      | 1.000   | 0.06
+HP7 predictions archived in runs/tier1_pilot/hp7_predictions.json (fix before M-judge and M-m50 start)
+=== VCMP END ===

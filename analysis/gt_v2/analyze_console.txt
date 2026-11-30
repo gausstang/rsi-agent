@@ -1,0 +1,19 @@
+[gt_sensitivity v2] CPU cores available 18; SQL workers 16; limits: predicted SQL 30 s, gold 300 s
+=== GT SENSITIVITY BEGIN ===
+1534 questions; suspicious 2; share of execution-correct answers failing a row subset: S0 0.0889, M 0.0949, M-noP 0.0967, M-noE 0.0891, M-h 0.0905, M-E 0.0943, F-closed 0.1041, M-judge 0.1129, M-m50 0.0916
+[registered] S0 0.4400 M 0.4767 F-closed 0.4024
+   HP2 M - F-closed +0.0755 [+0.0506,+0.1004] p=0.00018 -> holds
+   HP4 executor +0.0399 [+0.0244,+0.0554] | proposer -0.0026 TOST90 [-0.0077,+0.0025] | interaction -0.0080 | omnibus p=0.00076 -> holds; proposer within +-1 pp: yes
+[strict (row subsets)] S0 0.4009 M 0.4316 F-closed 0.3605
+   HP2 M - F-closed +0.0718 [+0.0483,+0.0952] p=0.00017 -> holds
+   HP4 executor +0.0335 [+0.0192,+0.0478] | proposer -0.0016 TOST90 [-0.0074,+0.0042] | interaction -0.0068 | omnibus p=0.00150 -> holds; proposer within +-1 pp: yes
+[excluding suspicious] S0 0.4399 M 0.4764 F-closed 0.4018
+   HP2 M - F-closed +0.0757 [+0.0511,+0.1004] p=0.00017 -> holds
+   HP4 executor +0.0397 [+0.0242,+0.0551] | proposer -0.0026 TOST90 [-0.0077,+0.0024] | interaction -0.0080 | omnibus p=0.00077 -> holds; proposer within +-1 pp: yes
+[strict and excluding suspicious] S0 0.4008 M 0.4311 F-closed 0.3599
+   HP2 M - F-closed +0.0720 [+0.0488,+0.0953] p=0.00016 -> holds
+   HP4 executor +0.0332 [+0.0190,+0.0475] | proposer -0.0016 TOST90 [-0.0074,+0.0041] | interaction -0.0069 | omnibus p=0.00153 -> holds; proposer within +-1 pp: yes
+[strict, copy timeouts also counted (sensitivity)] S0 0.4009 M 0.4316 F-closed 0.3605
+   HP2 M - F-closed +0.0718 [+0.0483,+0.0952] p=0.00017 -> holds
+   HP4 executor +0.0335 [+0.0192,+0.0478] | proposer -0.0016 TOST90 [-0.0074,+0.0042] | interaction -0.0068 | omnibus p=0.00150 -> holds; proposer within +-1 pp: yes
+=== GT SENSITIVITY END ===

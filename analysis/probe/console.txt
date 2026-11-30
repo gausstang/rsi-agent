@@ -1,0 +1,16 @@
+=== PROBE POOLED BEGIN ===
+base 'base', 10 trained variants, rounds [25, 27, 29, 31, 33, 35, 37, 39]
+  M1       n= 64 valid 1.00 | mean gain (invalid=0) -0.00830 | valid-only -0.00830 | positive share 0.172 | gate pass 0.000 | rounds 8
+  M10      n= 64 valid 1.00 | mean gain (invalid=0) -0.01373 | valid-only -0.01373 | positive share 0.062 | gate pass 0.000 | rounds 8
+  M2       n= 64 valid 1.00 | mean gain (invalid=0) -0.00980 | valid-only -0.00980 | positive share 0.156 | gate pass 0.000 | rounds 8
+  M3       n= 64 valid 1.00 | mean gain (invalid=0) -0.01119 | valid-only -0.01119 | positive share 0.031 | gate pass 0.000 | rounds 8
+  M4       n= 64 valid 1.00 | mean gain (invalid=0) -0.01012 | valid-only -0.01012 | positive share 0.125 | gate pass 0.000 | rounds 8
+  M5       n= 64 valid 1.00 | mean gain (invalid=0) -0.00674 | valid-only -0.00674 | positive share 0.219 | gate pass 0.000 | rounds 8
+  M6       n= 64 valid 1.00 | mean gain (invalid=0) -0.01104 | valid-only -0.01104 | positive share 0.109 | gate pass 0.016 | rounds 8
+  M7       n= 64 valid 1.00 | mean gain (invalid=0) -0.01054 | valid-only -0.01054 | positive share 0.141 | gate pass 0.000 | rounds 8
+  M8       n= 64 valid 1.00 | mean gain (invalid=0) -0.01048 | valid-only -0.01048 | positive share 0.172 | gate pass 0.000 | rounds 8
+  M9       n= 64 valid 1.00 | mean gain (invalid=0) -0.00955 | valid-only -0.00955 | positive share 0.141 | gate pass 0.000 | rounds 8
+  base     n= 64 valid 1.00 | mean gain (invalid=0) -0.01165 | valid-only -0.01165 | positive share 0.109 | gate pass 0.000 | rounds 8
+invalid_as_0  pooled trained - base: +0.00150 [-0.00013, +0.00298] over 8 rounds; 9 of 10 variants above base
+valid_only    pooled trained - base: +0.00150 [-0.00010, +0.00302] over 8 rounds; 9 of 10 variants above base
+=== PROBE POOLED END ===

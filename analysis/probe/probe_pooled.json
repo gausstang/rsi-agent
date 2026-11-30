@@ -1,0 +1,291 @@
+{
+ "probe": "runs/probe",
+ "base": "base",
+ "trained": [
+  "M1",
+  "M10",
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "M6",
+  "M7",
+  "M8",
+  "M9"
+ ],
+ "rounds": [
+  25,
+  27,
+  29,
+  31,
+  33,
+  35,
+  37,
+  39
+ ],
+ "duplicate_base_copies_ignored": [],
+ "boot": 10000,
+ "seed": 20261116,
+ "per_variant": {
+  "M1": {
+   "candidates": 64,
+   "valid_share": 1.0,
+   "mean_gain_invalid0": -0.008296874999999999,
+   "mean_gain_valid": -0.008296874999999999,
+   "positive_share_of_valid": 0.171875,
+   "gate_pass_share": 0.0,
+   "rounds": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ]
+  },
+  "M10": {
+   "candidates": 64,
+   "valid_share": 1.0,
+   "mean_gain_invalid0": -0.013734374999999998,
+   "mean_gain_valid": -0.013734374999999998,
+   "positive_share_of_valid": 0.0625,
+   "gate_pass_share": 0.0,
+   "rounds": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ]
+  },
+  "M2": {
+   "candidates": 64,
+   "valid_share": 1.0,
+   "mean_gain_invalid0": -0.0098046875,
+   "mean_gain_valid": -0.0098046875,
+   "positive_share_of_valid": 0.15625,
+   "gate_pass_share": 0.0,
+   "rounds": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ]
+  },
+  "M3": {
+   "candidates": 64,
+   "valid_share": 1.0,
+   "mean_gain_invalid0": -0.0111875,
+   "mean_gain_valid": -0.0111875,
+   "positive_share_of_valid": 0.03125,
+   "gate_pass_share": 0.0,
+   "rounds": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ]
+  },
+  "M4": {
+   "candidates": 64,
+   "valid_share": 1.0,
+   "mean_gain_invalid0": -0.010124999999999999,
+   "mean_gain_valid": -0.010124999999999999,
+   "positive_share_of_valid": 0.125,
+   "gate_pass_share": 0.0,
+   "rounds": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ]
+  },
+  "M5": {
+   "candidates": 64,
+   "valid_share": 1.0,
+   "mean_gain_invalid0": -0.0067421875,
+   "mean_gain_valid": -0.0067421875,
+   "positive_share_of_valid": 0.21875,
+   "gate_pass_share": 0.0,
+   "rounds": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ]
+  },
+  "M6": {
+   "candidates": 64,
+   "valid_share": 1.0,
+   "mean_gain_invalid0": -0.011039062499999999,
+   "mean_gain_valid": -0.011039062499999999,
+   "positive_share_of_valid": 0.109375,
+   "gate_pass_share": 0.015625,
+   "rounds": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ]
+  },
+  "M7": {
+   "candidates": 64,
+   "valid_share": 1.0,
+   "mean_gain_invalid0": -0.0105390625,
+   "mean_gain_valid": -0.0105390625,
+   "positive_share_of_valid": 0.140625,
+   "gate_pass_share": 0.0,
+   "rounds": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ]
+  },
+  "M8": {
+   "candidates": 64,
+   "valid_share": 1.0,
+   "mean_gain_invalid0": -0.010476562500000001,
+   "mean_gain_valid": -0.010476562500000001,
+   "positive_share_of_valid": 0.171875,
+   "gate_pass_share": 0.0,
+   "rounds": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ]
+  },
+  "M9": {
+   "candidates": 64,
+   "valid_share": 1.0,
+   "mean_gain_invalid0": -0.009546875,
+   "mean_gain_valid": -0.009546875,
+   "positive_share_of_valid": 0.140625,
+   "gate_pass_share": 0.0,
+   "rounds": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ]
+  },
+  "base": {
+   "candidates": 64,
+   "valid_share": 1.0,
+   "mean_gain_invalid0": -0.0116484375,
+   "mean_gain_valid": -0.0116484375,
+   "positive_share_of_valid": 0.109375,
+   "gate_pass_share": 0.0,
+   "rounds": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39
+   ]
+  }
+ },
+ "invalid_as_0": {
+  "pooled_mean_diff": 0.0014992187500000001,
+  "ci95": [
+   -0.0001304687499999994,
+   0.002982031250000001
+  ],
+  "rounds_used": 8,
+  "per_round_pooled_diff": [
+   -0.002899999999999999,
+   0.0044375,
+   0.00015624999999999868,
+   0.004556250000000002,
+   0.0021062500000000014,
+   0.0009187499999999988,
+   0.0004187499999999996,
+   0.002300000000000001
+  ],
+  "per_variant_mean_diff": {
+   "M1": 0.0033515624999999995,
+   "M10": -0.0020859375,
+   "M2": 0.0018437499999999995,
+   "M3": 0.0004609375,
+   "M4": 0.0015234375,
+   "M5": 0.004906249999999999,
+   "M6": 0.0006093749999999999,
+   "M7": 0.0011093749999999997,
+   "M8": 0.001171875,
+   "M9": 0.0021015625000000006
+  },
+  "variants_above_base": 9
+ },
+ "valid_only": {
+  "pooled_mean_diff": 0.0014992187500000001,
+  "ci95": [
+   -9.767578124999935e-05,
+   0.0030157226562499994
+  ],
+  "rounds_used": 8,
+  "per_round_pooled_diff": [
+   -0.002899999999999999,
+   0.0044375,
+   0.00015624999999999868,
+   0.004556250000000002,
+   0.0021062500000000014,
+   0.0009187499999999988,
+   0.0004187499999999996,
+   0.002300000000000001
+  ],
+  "per_variant_mean_diff": {
+   "M1": 0.0033515624999999995,
+   "M10": -0.0020859375,
+   "M2": 0.0018437499999999995,
+   "M3": 0.0004609375,
+   "M4": 0.0015234375,
+   "M5": 0.004906249999999999,
+   "M6": 0.0006093749999999999,
+   "M7": 0.0011093749999999997,
+   "M8": 0.001171875,
+   "M9": 0.0021015625000000006
+  },
+  "variants_above_base": 9
+ }
+}

@@ -1,0 +1,46 @@
+=== CHECK (i) BEGIN: 8 questions whose recomputed gold result differs from gold_index.jsonl ===
+
+dev1106_106 [financial] rows: index 1, now 1 | LIMIT True, ORDER BY True | 3 fresh runs: 1 distinct result(s); any equal to index: False
+  SQL: WITH TransactionStats AS ( SELECT T4.account_id, T4.trans_id, T4.amount, T4.type, T4.date, T4.balance, RANK() OVER (PARTITION BY T4.account_id ORDER BY T4.amount DESC) as amount_rank FROM trans AS T4 ), ClientCards AS ( SELECT T2.client_id, T3.account_id, T1.card_id, T1.issued, T1.type as card_type, T5.gender, T5.birth_date, (strftime('%Y', 'now') - strftime('%Y', T5.birth_date)) - (strftime('%m-%
+  first rows now: [(1202, 197, 'junior', 'F', 46, 'Pardubice', 'east Bohemia', 291346, 87400, 'VYDAJ', '1998-12-15', 22169, 'High Value', 'No Loan', None, 30855, 'MN')]
+  over 67 units: execution-correct 0, strict-correct 0; copy outcomes of correct answers {}
+
+dev1106_121 [financial] rows: index 55, now 55 | LIMIT False, ORDER BY True | 3 fresh runs: 1 distinct result(s); any equal to index: False
+  SQL: WITH AccountsInPrachatice AS ( SELECT a.account_id, a.date, a.district_id FROM account AS a INNER JOIN district AS d ON a.district_id = d.district_id WHERE d.A2 = 'Prachatice' ), ClientsWithPrachaticeAccounts AS ( SELECT c.client_id, c.gender, c.birth_date, d.disp_id, d.account_id FROM client AS c INNER JOIN disp AS d ON c.client_id = d.client_id INNER JOIN AccountsInPrachatice AS a ON d.account_i
+  first rows now: [(1862, '1995-04-15', 'Prachatice', 'south Bohemia', 'F', 76, 275, 1937054, 1375122, 561932, 120872, 1, 396120, 'No Default', 'High Activity', 1), (2982, '1996-06-04', 'Prachatice', 'south Bohemia', 'M', 88, 303, 1686907, 1219683, 467224, 138939, 1, 41256, 'No Default', 'High Activity', 2), (2762, '1993-03-20', 'Prachatice', 'south Bohemia', 'M', 59, 634, 3724568, 3301789, 422779, 166548, 1, 111384, 'No Default', 'High Activity', 3)]
+  over 67 units: execution-correct 0, strict-correct 0; copy outcomes of correct answers {}
+
+dev1106_127 [financial] rows: index 4167, now 4167 | LIMIT False, ORDER BY True | 3 fresh runs: 1 distinct result(s); any equal to index: False
+  SQL: WITH MonthlyAccounts AS ( SELECT account_id, district_id, date AS account_open_date FROM account WHERE frequency = 'POPLATEK MESICNE' ), AccountTransactions AS ( SELECT ma.account_id, COUNT(t.trans_id) AS transaction_count, SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END) AS total_income, SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END) AS total_expense, MAX(t.balance) AS max_bala
+  first rows now: [(8261, 'Rakovnik', 'central Bohemia', '1993-05-12', 2, 43.9, 675, 1652549, 1471716, 180833, 68181, 500, 1, 87840, 24.0, 1, 0, 5, 0, 1, 469), (3834, 'Brno - mesto', 'south Moravia', '1993-01-19', 2, 83.4, 665, 1123741, 1093104, 30637, 54322, 700, 1, 23052, 12.0, 1, 0, 5, 0, 2, 2680), (96, 'Frydek - Mistek', 'north Moravia', '1993-02-18', 2, 57.1, 661, 3417355, 2819637, 597718, 156580, 1100, 0, None, None, 0, 0, 5, 1, 3, 19)]
+  over 67 units: execution-correct 0, strict-correct 0; copy outcomes of correct answers {}
+
+dev1106_139 [financial] rows: index 2, now 2 | LIMIT False, ORDER BY True | 3 fresh runs: 1 distinct result(s); any equal to index: False
+  SQL: WITH gold_owner_cards AS ( SELECT c.card_id, c.disp_id, c.type AS card_type, c.issued, d.account_id, d.client_id, d.type AS disp_type FROM card AS c INNER JOIN disp AS d ON c.disp_id = d.disp_id WHERE c.type = 'gold' AND d.type = 'OWNER' ), client_demographics AS ( SELECT cl.client_id, cl.gender, strftime('%Y', 'now') - strftime('%Y', cl.birth_date) - (strftime('%m-%d', 'now') < strftime('%m-%d', 
+  first rows now: [(53, 72.24528301886792, 53, 0, 9645.830188679245, 278.8679245283019, 1405279.641509434, 1226014.716981132, 8, 8, 88, 60.23), (35, 70.11428571428571, 0, 35, 9455.171428571428, 313.14285714285717, 1322732.5428571429, 1165949.657142857, 8, 8, 88, 39.77)]
+  over 67 units: execution-correct 0, strict-correct 0; copy outcomes of correct answers {}
+
+dev1106_143 [financial] rows: index 88, now 88 | LIMIT False, ORDER BY True | 3 fresh runs: 1 distinct result(s); any equal to index: False
+  SQL: WITH GoldCardAccounts AS ( SELECT T2.account_id, COUNT(T1.card_id) AS gold_card_count FROM disp AS T2 INNER JOIN card AS T1 ON T1.disp_id = T2.disp_id WHERE T1.type = 'gold' GROUP BY T2.account_id ), AccountDetails AS ( SELECT a.account_id, a.district_id, d.A2 AS district_name, d.A3 AS region, a.frequency, a.date AS account_opening_date, JULIANDAY('now') - JULIANDAY(a.date) AS account_age_days FRO
+  first rows now: [(7859, 1, 'Usti nad Orlici', 'east Bohemia', 'POPLATEK MESICNE', '1995-03-14', 31.68, 260, 1792178, 1425520, 366658, 146958, 76453.66923076923, 1, 72120, 72120, 0, 'Good Standing', 1), (4361, 1, 'Jesenik', 'north Moravia', 'POPLATEK MESICNE', '1996-03-11', 30.69, 208, 1716662, 1373891, 342771, 150627, 76110.125, 1, 90156, 90156, 0, 'Good Standing', 2), (8856, 1, 'Cesky Krumlov', 'south Bohemia', 'POPLATEK MESICNE', '1994-12-18', 31.92, 393, 2156333, 1931275, 225058, 192663, 75910.59033078881, 0, 0, 0, 0, 'No Loans', 3)]
+  over 67 units: execution-correct 0, strict-correct 0; copy outcomes of correct answers {}
+
+dev1106_158 [financial] rows: index 1, now 1 | LIMIT False, ORDER BY True | 3 fresh runs: 1 distinct result(s); any equal to index: False
+  SQL: WITH OrderInfo AS ( SELECT T1.order_id, T1.account_id, T1.amount AS order_amount, T1.k_symbol AS order_purpose, T2.district_id, T2.date AS account_creation_date FROM `order` AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE T1.order_id = 33333 ), DistrictDetails AS ( SELECT d.district_id, d.A2 AS district_name, d.A3 AS region, d.A4 AS inhabitants, d.A11 AS avg_salary, d.A12 AS 
+  first rows now: [(64, 'Zlin', 'south Moravia', '197099', 9624, 1.6, 16, '1995-01-25', 11620.0, 235, 303814, 270624, 33190, '1998-12-31', 1, 'F', 'No', 0, 'N/A', 3877.0, 'SIPO')]
+  over 67 units: execution-correct 0, strict-correct 0; copy outcomes of correct answers {}
+
+dev1106_178 [financial] rows: index 1, now 1 | LIMIT True, ORDER BY True | 3 fresh runs: 2 distinct result(s); any equal to index: False
+  SQL: SELECT cl.client_id, cl.gender, DATE(cl.birth_date) AS birth_date, cd.type AS card_type, DATE(cd.issued) AS card_issued_date, CASE WHEN cd.type = 'gold' THEN 'Premium Customer' WHEN cd.type = 'classic' THEN 'Regular Customer' ELSE 'Other Customer Type' END AS customer_status, (SELECT COUNT(*) FROM disp WHERE client_id = 9) AS total_accounts_owned, (julianday('now') - julianday(cd.issued))/365.25 A
+  first rows now: [(9, 'M', '1935-10-16', 'gold', '1998-10-16', 'Premium Customer', 1, 28.089056653579384)]
+  over 67 units: execution-correct 0, strict-correct 0; copy outcomes of correct answers {}
+
+dev1106_1118 [european_football_2] rows: index 8647, now 8697 | LIMIT False, ORDER BY False | 3 fresh runs: 1 distinct result(s); any equal to index: False
+  SQL: SELECT player_name FROM Player WHERE CAST((JULIANDAY('now') - JULIANDAY(birthday)) AS REAL) / 365 >= 35
+  first rows now: [('Aaron Cresswell',), ('Aaron Doran',), ('Aaron Galindo',)]
+  over 67 units: execution-correct 0, strict-correct 0; copy outcomes of correct answers {}
+
+[registered, without these 8 questions] HP2 +0.0759 [+0.0508,+0.1009] p=0.00018 -> holds | HP4 executor +0.0401, proposer -0.0026 TOST90 [-0.0078,+0.0025], omnibus p=0.00076 -> holds
+
+[strict, without these 8 questions] HP2 +0.0722 [+0.0486,+0.0957] p=0.00017 -> holds | HP4 executor +0.0337, proposer -0.0016 TOST90 [-0.0074,+0.0042], omnibus p=0.00150 -> holds
+=== CHECK (i) END ===

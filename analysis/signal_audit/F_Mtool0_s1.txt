@@ -1,0 +1,20 @@
+
+=== SIGNAL AUDIT BEGIN ===
+run runs/F_Mtool0_s1 | dev records 52600 | rounds 40 | tool enabled: False
+1. parent-wrong items: candidate state distribution (all candidates)
+   parent L1s (n=155): L1s 65%, L1m 5%, L1o 5%, L2 6%, L3 14%, L0 5%
+   parent L1m (n=1546): L1s 2%, L1m 57%, L1o 1%, L2 6%, L3 18%, L0 14%
+   parent L1o (n=431): L1s 0%, L1m 6%, L1o 52%, L2 3%, L3 32%, L0 7%
+   parent L2  (n=2981): L1s 1%, L1m 4%, L1o 0%, L2 76%, L3 11%, L0 7%
+   parent L3  (n=15529): L1s 0%, L1m 4%, L1o 1%, L2 2%, L3 84%, L0 9%
+   ordering check, P(some candidate in the round solves it | parent state): L1s 14.8% (n=27), L1m 35.2% (n=284), L1o 21.1% (n=76), L2 16.8% (n=537), L3 22.4% (n=2799)
+   persistently wrong items: 16837 candidate answers, 2003 (11.9%) change failure state without becoming correct
+2. value-lookup audit skipped (tool disabled or no value-dependent items)
+3. item-level flows (inflow / outflow / net):
+   dev_accepted   24     r24_c0:   14 /    3 / +11 of 200
+   V_block         1       0->1:    0 /    0 / +0 of 1000
+   V_block         2       1->2:    0 /    0 / +0 of 1000
+   V_block         3       2->3:   62 /   66 / -4 of 1000
+   V_block         4       3->4:   62 /   51 / +11 of 1000
+CSV written to analysis/signal_audit/F_Mtool0_s1
+=== SIGNAL AUDIT END ===

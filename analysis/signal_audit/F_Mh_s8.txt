@@ -1,0 +1,21 @@
+
+=== SIGNAL AUDIT BEGIN ===
+run runs/F_Mh_s8 | dev records 54800 | rounds 40 | tool enabled: True
+1. parent-wrong items: candidate state distribution (all candidates)
+   parent L1s (n=502): L1s 56%, L1m 12%, L1o 2%, L2 1%, L3 17%, L0 12%
+   parent L1m (n=2232): L1s 1%, L1m 61%, L1o 1%, NA 0%, L2 4%, L3 21%, L0 13%
+   parent L1o (n=253): L1m 3%, L1o 67%, L2 0%, L3 21%, L0 9%
+   parent NA  (n=19): NA 63%, L0 37%
+   parent L2  (n=2909): L1s 1%, L1m 5%, L1o 0%, L2 75%, L3 12%, L0 7%
+   parent L3  (n=16350): L1s 0%, L1m 5%, L1o 1%, NA 0%, L2 2%, L3 84%, L0 8%
+   ordering check, P(some candidate in the round solves it | parent state): L1s 24.1% (n=87), L1m 30.1% (n=382), L1o 26.2% (n=42), NA 100.0% (n=3), L2 20.4% (n=496), L3 20.2% (n=2800)
+   persistently wrong items: 20309 candidate answers, 2496 (12.3%) change failure state without becoming correct
+2. value-dependent items (gold SQL has a string literal): lookup-missed 0.0%, observed-unused 0.0%, solved 51.4%, trigger-blind 48.5%, used-but-wrong 0.1% (n=41183)
+3. item-level flows (inflow / outflow / net):
+   dev_accepted   28     r28_c0:   13 /    4 / +9 of 200
+   V_block         1       0->1:    0 /    0 / +0 of 1000
+   V_block         2       1->2:    0 /    0 / +0 of 1000
+   V_block         3       2->3:   38 /   40 / -2 of 1000
+   V_block         4       3->4:    0 /    0 / +0 of 1000
+CSV written to analysis/signal_audit/F_Mh_s8
+=== SIGNAL AUDIT END ===

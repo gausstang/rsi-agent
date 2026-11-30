@@ -1,0 +1,18 @@
+=== PRIMARY BEGIN ===
+zero bin: {'n_T': 1534, 'n_zero': 646, 'n_A': 206, 'n_B': 440}; relevance {'median': 0.5, 'n_pairs': 5168, 'quartiles': [0.4, 0.5, 0.5075757575757576], 'identifier_component_nonzero_share_at_max': 0.42840557275541796, 'n_below_median': 2359, 'n_runs': 8, 'n_zero_bin': 646}
+SFT matching (all boundaries): {'F_ME_s1': {'solved': 493, 'unmatched_blocks': 0, 'sft_jobs': 3}, 'F_ME_s2': {'solved': 421, 'unmatched_blocks': 2, 'sft_jobs': 3}, 'F_ME_s3': {'solved': 455, 'unmatched_blocks': 0, 'sft_jobs': 3}, 'F_ME_s4': {'solved': 376, 'unmatched_blocks': 0, 'sft_jobs': 3}, 'F_ME_s5': {'solved': 448, 'unmatched_blocks': 0, 'sft_jobs': 3}, 'F_ME_s6': {'solved': 509, 'unmatched_blocks': 0, 'sft_jobs': 3}, 'F_ME_s7': {'solved': 412, 'unmatched_blocks': 0, 'sft_jobs': 3}, 'F_ME_s8': {'solved': 453, 'unmatched_blocks': 0, 'sft_jobs': 3}}
+HP1   p=1.0000 holm=1.0000 -> opposite direction
+HP2   p=0.0002 holm=0.0015 -> supported | estimate +0.07546
+HP3   p=0.5120 holm=1.0000 -> not supported
+HP4   p=0.0008 holm=0.0054 -> supported
+HP5   p=1.0000 holm=1.0000 -> opposite direction
+HP6a  p=0.0560 holm=0.2800 -> not supported | estimate +0.00544
+HP6b  p=0.0360 holm=0.2160 -> not supported | estimate +0.00237
+HP7   p=0.8750 holm=1.0000 -> not supported | estimate +0.00002
+HP4 negligible (TOST, t-based): ['proposer']
+sensitivity bootstrap_for_seed_level_tests: HP1 opposite direction (holm 1.0000); HP2 supported (holm 0.0000); HP3 not supported (holm 1.0000); HP4 supported (holm 0.0000); HP5 opposite direction (holm 1.0000); HP6a not supported (holm 0.2800); HP6b not supported (holm 0.2160); HP7 not supported (holm 1.0000)
+sensitivity two_way_bootstrap: HP1 opposite direction (holm 1.0000); HP2 supported (holm 0.0015); HP3 not supported (holm 1.0000); HP4 supported (holm 0.0054); HP5 opposite direction (holm 1.0000); HP6a not supported (holm 0.2800); HP6b not supported (holm 0.2160); HP7 not supported (holm 1.0000)
+sensitivity accepted_boundaries_only: HP1 opposite direction (holm 1.0000); HP2 supported (holm 0.0015); HP3 not supported (holm 1.0000); HP4 supported (holm 0.0054); HP5 opposite direction (holm 1.0000); HP6a not supported (holm 0.2800); HP6b not supported (holm 0.2160); HP7 not supported (holm 1.0000)
+sensitivity HP7_hard_labels: HP1 opposite direction (holm 1.0000); HP2 supported (holm 0.0015); HP3 not supported (holm 1.0000); HP4 supported (holm 0.0054); HP5 opposite direction (holm 1.0000); HP6a not supported (holm 0.2800); HP6b not supported (holm 0.2160); HP7 not supported (holm 1.0000)
+sensitivity HP7_G_hat: HP1 opposite direction (holm 1.0000); HP2 supported (holm 0.0015); HP3 not supported (holm 1.0000); HP4 supported (holm 0.0054); HP5 opposite direction (holm 1.0000); HP6a not supported (holm 0.2800); HP6b not supported (holm 0.2160); HP7 not supported (holm 1.0000)
+=== PRIMARY END ===

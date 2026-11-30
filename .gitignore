@@ -1,0 +1,30 @@
+# Large or derived outputs: archived in the Zenodo dataset record, not in Git
+runs/
+logs/
+*.tar.gz
+*.zip
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.jsonl.gz
+*.csv.gz
+# Database files and rebuilt database copies (BIRD-derived)
+*.sqlite
+*.sqlite3
+*.db
+# Third-party data and models: obtain from their sources
+bird/
+models/
+splits/
+# Environment and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Secrets: never commit
+.env
+*.key
+.netrc

@@ -1,0 +1,11 @@
+split,class,count
+D,lookup-missed,9
+D,observed-unused,7
+D,solved,20843
+D,trigger-blind,18398
+D,used-but-wrong,18
+V,lookup-missed,7
+V,observed-unused,1
+V,solved,1834
+V,trigger-blind,1646
+V,used-but-wrong,12

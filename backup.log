@@ -1,0 +1,11 @@
+nohup: ignoring input
+[11-13 14:33] backup started
+38G	runs
+8.0K	archive
+5.1M	logs
+manifest lines: 3110
+compressor: gzip
+[11-13 14:33] packing
+a10b084450b39eb0192bb18798bf5eb21c80b4370c4980095640c48126850810  results_2026-11-13.tar.gz
+-rw-r--r-- 1 root root 34G Nov 13 15:09 results_2026-11-13.tar.gz
+[11-13 15:11] backup finished

@@ -1,0 +1,22 @@
+
+=== USTEP BEGIN ===
+8 states, 192 next-step proposals; truth on O; empirical Bayes prior mean -0.0219, sd 0.0106
+proposer 4B: level | valid | hard improve | P(improve): level mean, A(f) vs none [95% CI over states] | mean true gain: level mean, A(f) vs none [95% CI over states]
+   none       | 0.88  | 0.000        | +0.0019, (reference) | -0.0164, (reference)
+   bit        | 0.75  | 0.000        | +0.0000, -0.0019 [-0.0053, -0.0001] | -0.0159, +0.0005 [-0.0057, +0.0066]
+   score      | 1.00  | 0.000        | +0.0003, -0.0016 [-0.0044, -0.0001] | -0.0256, -0.0092 [-0.0136, -0.0043]
+   log        | 0.94  | 0.000        | +0.0007, -0.0012 [-0.0049, +0.0014] | -0.0170, -0.0006 [-0.0069, +0.0062]
+   log_reader | 0.81  | 0.000        | +0.0024, +0.0005 [-0.0051, +0.0068] | -0.0175, -0.0011 [-0.0088, +0.0066]
+   oracle     | 1.00  | 0.000        | +0.0011, -0.0008 [-0.0038, +0.0013] | -0.0137, +0.0027 [-0.0036, +0.0089]
+   [P(improve)] D_recog = A(log_reader) - A(log): +0.0017 [-0.0018, +0.0070] | beyond-log = A(oracle) - A(log_reader): -0.0012 [-0.0067, +0.0020] | A*(oracle): -0.0008 [-0.0040, +0.0012]  -> A* not above 0: the gap is in generation, D_recog is not read as a recognition gap
+   [mean true gain] D_recog = A(log_reader) - A(log): -0.0005 [-0.0109, +0.0102] | beyond-log = A(oracle) - A(log_reader): +0.0038 [-0.0062, +0.0132] | A*(oracle): +0.0027 [-0.0035, +0.0095]  -> A* not above 0: the gap is in generation, D_recog is not read as a recognition gap
+proposer 8B: level | valid | hard improve | P(improve): level mean, A(f) vs none [95% CI over states] | mean true gain: level mean, A(f) vs none [95% CI over states]
+   none       | 1.00  | 0.000        | +0.0000, (reference) | -0.0285, (reference)
+   bit        | 1.00  | 0.000        | +0.0000, +0.0000 [-0.0000, +0.0000] | -0.0288, -0.0003 [-0.0033, +0.0033]
+   score      | 1.00  | 0.000        | +0.0000, +0.0000 [-0.0000, +0.0000] | -0.0255, +0.0030 [-0.0007, +0.0069]
+   log        | 1.00  | 0.000        | +0.0000, +0.0000 [+0.0000, +0.0000] | -0.0233, +0.0051 [+0.0003, +0.0106]
+   log_reader | 0.94  | 0.000        | +0.0000, +0.0000 [+0.0000, +0.0000] | -0.0229, +0.0055 [+0.0008, +0.0099]
+   oracle     | 1.00  | 0.000        | +0.0000, +0.0000 [+0.0000, +0.0000] | -0.0271, +0.0013 [-0.0032, +0.0064]
+   [P(improve)] D_recog = A(log_reader) - A(log): -0.0000 [-0.0000, +0.0000] | beyond-log = A(oracle) - A(log_reader): -0.0000 [-0.0000, -0.0000] | A*(oracle): +0.0000 [+0.0000, +0.0000]
+   [mean true gain] D_recog = A(log_reader) - A(log): +0.0004 [-0.0055, +0.0060] | beyond-log = A(oracle) - A(log_reader): -0.0042 [-0.0080, -0.0012] | A*(oracle): +0.0013 [-0.0031, +0.0066]  -> A* not above 0: the gap is in generation, D_recog is not read as a recognition gap
+=== USTEP END ===

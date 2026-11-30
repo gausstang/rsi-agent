@@ -1,0 +1,55 @@
+
+=== SIGNAL AUDIT BEGIN ===
+run runs/F_Mjudge_s4 | dev records 33200 | rounds 40 | tool enabled: True
+1. parent-wrong items: candidate state distribution (all candidates)
+   parent L1s (n=94): L1s 73%, L1m 6%, L2 1%, L3 14%, L0 5%
+   parent L1m (n=1680): L1s 0%, L1m 74%, L1o 0%, L2 3%, L3 12%, L0 10%
+   parent L1o (n=166): L1m 4%, L1o 67%, L2 2%, L3 25%, L0 3%
+   parent NA  (n=6): NA 50%, L0 50%
+   parent L2  (n=1637): L1s 0%, L1m 5%, L1o 0%, L2 84%, L3 7%, L0 4%
+   parent L3  (n=8525): L1s 0%, L1m 3%, L1o 0%, L2 1%, L3 89%, L0 6%
+   ordering check, P(some candidate in the round solves it | parent state): L1s 14.8% (n=27), L1m 15.4% (n=573), L1o 3.4% (n=59), NA 100.0% (n=1), L2 7.1% (n=490), L3 9.6% (n=2675)
+   persistently wrong items: 9597 candidate answers, 829 (8.6%) change failure state without becoming correct
+2. value-dependent items (gold SQL has a string literal): lookup-missed 0.0%, solved 52.3%, trigger-blind 47.7%, used-but-wrong 0.0% (n=26255)
+3. item-level flows (inflow / outflow / net):
+   dev_accepted    1      r1_c0:   10 /    5 / +5 of 200
+   dev_accepted    2      r2_c0:    4 /    3 / +1 of 200
+   dev_accepted    3      r3_c0:    5 /    5 / +0 of 200
+   dev_accepted    4      r4_c4:    2 /    2 / +0 of 200
+   dev_accepted    5      r5_c0:    2 /    4 / -2 of 200
+   dev_accepted    6      r6_c0:    3 /    3 / +0 of 200
+   dev_accepted    7      r7_c4:    5 /    3 / +2 of 200
+   dev_accepted    8      r8_c1:    6 /   18 / -12 of 200
+   dev_accepted    9      r9_c0:    5 /    5 / +0 of 200
+   dev_accepted   10     r10_c4:    4 /    0 / +4 of 200
+   dev_accepted   11     r11_c4:    4 /    4 / +0 of 200
+   dev_accepted   12     r12_c3:    7 /    8 / -1 of 200
+   dev_accepted   13     r13_c0:   14 /    5 / +9 of 200
+   dev_accepted   14     r14_c1:    7 /    5 / +2 of 200
+   dev_accepted   15     r15_c1:   10 /    4 / +6 of 200
+   dev_accepted   16     r16_c0:    1 /    2 / -1 of 200
+   dev_accepted   17     r17_c0:    1 /    1 / +0 of 200
+   dev_accepted   18     r18_c4:    2 /    7 / -5 of 200
+   dev_accepted   19     r19_c0:    4 /    3 / +1 of 200
+   dev_accepted   20     r20_c0:    6 /    3 / +3 of 200
+   dev_accepted   21     r21_c0:    2 /    1 / +1 of 200
+   dev_accepted   22     r22_c2:    0 /    0 / +0 of 200
+   dev_accepted   23     r23_c7:    7 /    4 / +3 of 200
+   dev_accepted   24     r24_c0:    1 /    5 / -4 of 200
+   dev_accepted   25     r25_c0:    7 /    2 / +5 of 200
+   dev_accepted   26     r26_c0:    5 /    3 / +2 of 200
+   dev_accepted   27     r27_c0:    5 /    2 / +3 of 200
+   dev_accepted   29     r29_c0:    3 /    3 / +0 of 200
+   dev_accepted   30     r30_c0:    4 /    3 / +1 of 200
+   dev_accepted   31     r31_c0:    2 /    2 / +0 of 200
+   dev_accepted   32     r32_c0:    3 /    4 / -1 of 200
+   dev_accepted   33     r33_c0:    1 /    6 / -5 of 200
+   dev_accepted   34     r34_c3:    2 /    1 / +1 of 200
+   dev_accepted   35     r35_c7:    1 /    5 / -4 of 200
+   dev_accepted   40     r40_c0:    2 /    1 / +1 of 200
+   V_block         1       0->1:   44 /   67 / -23 of 1000
+   V_block         2       1->2:  104 /   55 / +49 of 1000
+   V_block         3       2->3:   15 /   23 / -8 of 1000
+   V_block         4       3->4:   30 /   28 / +2 of 1000
+CSV written to analysis/signal_audit/F_Mjudge_s4
+=== SIGNAL AUDIT END ===

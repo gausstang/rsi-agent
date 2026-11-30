@@ -1,0 +1,29 @@
+
+=== VCMP BEGIN ===
+951 pairs; truth on O (delta0 0.01); exec verifiers averaged over 200 draws; empirical Bayes prior on true gains: mean -0.0109, sd 0.0134; expected improvements 48.9, degradations 459.5
+critical false-acceptance rate, verifier-independent bound beta*_0 = 0.0755 (E[gain | improvement] 1.53 pp, E[loss | degradation] 2.15 pp); regime threshold |G1| > 0.050 pp
+SOFT (empirical Bayes, every pair weighted):
+verifier             | accept | alpha  | beta   | beta*(alpha) | q+     | q-     | G1 (x100) | regime    | alpha+beta | dir.err | cost s
+exec_m50             | 0.017  | 0.943  | 0.010  | 0.00499      | 0.0514 | 0.4832 |   -0.0044 | stagnate  | 0.953      | 0.009   | 2.14
+exec_m200            | 0.038  | 0.805  | 0.011  | 0.02067      | 0.0514 | 0.4832 |   +0.0076 | stagnate  | 0.816      | 0.009   | 8.57
+exec_m800            | 0.057  | 0.554  | 0.007  | 0.05487      | 0.0514 | 0.4832 |   +0.0326 | stagnate  | 0.561      | 0.009   | 34.26
+audit_1bit           | 0.028  | 0.779  | 0.004  | 0.02462      | 0.0514 | 0.4832 |   +0.0155 | stagnate  | 0.783      | nan   | 17.13
+self_test            | 0.034  | 0.906  | 0.022  | 0.00870      | 0.0514 | 0.4832 |   -0.0116 | stagnate  | 0.928      | 0.064   | 23.03
+judge                | 1.000  | 0.000  | 1.000  | 0.07550      | 0.0514 | 0.4832 |   -0.9624 | degrade   | 1.000      | 0.893   | 0.05
+judge_neutral        | 0.730  | 0.055  | 0.809  | 0.07183      | 0.0514 | 0.4832 |   -0.7632 | degrade   | 0.865      | 0.752   | 0.04
+judge_neutral_think  | 0.709  | 0.029  | 0.757  | 0.07360      | 0.0514 | 0.4832 |   -0.7133 | degrade   | 0.786      | 0.777   | 0.22
+judge_think          | 0.950  | 0.002  | 0.928  | 0.07591      | 0.0514 | 0.4832 |   -0.8815 | degrade   | 0.930      | 0.847   | 0.3
+HARD classes (improve/degrade/uncertain), for comparison:
+exec_m50             |  45/375/531 | alpha 0.932 | beta 0.008 | G1 x100 -0.0014
+exec_m200            |  45/375/531 | alpha 0.756 | beta 0.005 | G1 x100 +0.0187
+exec_m800            |  45/375/531 | alpha 0.428 | beta 0.001 | G1 x100 +0.0537
+audit_1bit           |  45/375/531 | alpha 0.711 | beta 0.000 | G1 x100 +0.0275
+self_test            |  45/375/531 | alpha 0.885 | beta 0.017 | G1 x100 -0.0043
+judge                |  45/375/531 | alpha 0.000 | beta 1.000 | G1 x100 -0.9504
+judge_neutral        |  45/375/531 | alpha 0.022 | beta 0.840 | G1 x100 -0.7645
+judge_neutral_think  |  45/375/531 | alpha 0.000 | beta 0.787 | G1 x100 -0.7189
+judge_think          |  45/375/531 | alpha 0.000 | beta 0.920 | G1 x100 -0.8609
+harmful-edit control judge_harmful: ACCEPT 0 of 480
+harmful-edit control judge_neutral_harmful: ACCEPT 0 of 480
+HP7 predictions archived in runs/tier1/hp7_predictions.json (fix before M-judge and M-m50 start)
+=== VCMP END ===

@@ -1,0 +1,5 @@
+=== POSITIVE CONTROL BEGIN ===
+S0 / vals: restore gain on D' +0.0050 [-0.0162, +0.0262] -> not used
+S0 / tool: restore gain on D' -0.0070 [-0.0271, +0.0131] -> not used
+0 of 2 pairs passed calibration
+=== POSITIVE CONTROL END ===

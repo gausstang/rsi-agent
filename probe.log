@@ -1,0 +1,21 @@
+nohup: ignoring input
+variants: base= M1=runs/F_M_s1/adapters/proposer/block3 M2=runs/F_M_s2/adapters/proposer/block3 M3=runs/F_M_s3/adapters/proposer/block3 M4=runs/F_M_s4/adapters/proposer/block3 M5=runs/F_M_s5/adapters/proposer/block3 M6=runs/F_M_s6/adapters/proposer/block3 M7=runs/F_M_s7/adapters/proposer/block3 M8=runs/F_M_s8/adapters/proposer/block3 M9=runs/F_M_s9/adapters/proposer/block3 M10=runs/F_M_s10/adapters/proposer/block3
+[skip] base
+[skip] M1
+[skip] M2
+[skip] M3
+[11-10 08:09] start M4
+[11-10 09:40] done M4
+[11-10 09:40] start M5
+[11-10 11:00] done M5
+[11-10 11:00] start M6
+[11-10 12:33] done M6
+[11-10 12:33] start M7
+[11-10 14:01] done M7
+[11-10 14:01] start M8
+[11-10 15:24] done M8
+[11-10 15:24] start M9
+[11-10 16:56] done M9
+[11-10 16:56] start M10
+[11-10 18:18] done M10
+probe finished

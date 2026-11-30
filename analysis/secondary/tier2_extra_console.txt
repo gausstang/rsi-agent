@@ -1,0 +1,11 @@
+=== TIER2 EXTRA BEGIN ===
+HS9 14B - 8B at oracle, true_gain: +0.0047 [+0.0008, +0.0084] over 40 states
+HS9 14B - 8B at oracle, p_improve: +0.0152 [+0.0030, +0.0296] over 40 states
+HS9 supported: True
+shuffled - log, 8B|true_gain: -0.0006 [-0.0024, +0.0014] over 40 states
+shuffled - log, 4B|true_gain: -0.0018 [-0.0042, +0.0004] over 40 states
+shuffled - log, 8B|p_improve: +0.0021 [-0.0005, +0.0053] over 40 states
+shuffled - log, 4B|p_improve: -0.0096 [-0.0221, +0.0015] over 40 states
+recognition 8B: accuracy 0.500 [0.350, 0.650] (chance 0.25; majority class B 0.850; ties 3) -> supported; recognised|oracle-effective: {'False|False': 18, 'False|True': 2, 'True|False': 19, 'True|True': 1}
+recognition 4B: accuracy 0.800 [0.675, 0.925] (chance 0.25; majority class B 0.850; ties 3) -> supported; recognised|oracle-effective: {'False|False': 5, 'False|True': 3, 'True|False': 25, 'True|True': 7}
+=== TIER2 EXTRA END ===

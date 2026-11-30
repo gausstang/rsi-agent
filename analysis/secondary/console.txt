@@ -1,0 +1,62 @@
+/root/autodl-tmp/agent_rsi/secondary_analyze.py:293: RuntimeWarning: Mean of empty slice
+  "adherence_mean": {k: {m: float(np.nanmean([x["adherence"][k][m] for x in rows4])) for m in ("triggered", "adopted", "adopted_given_triggered")}
+=== SECONDARY BEGIN ===
+HS1   p=0.0000 q_BH=0.0001 -> supported | rule: any (Bonferroni)
+HS3   p=1.0000 q_BH=1.0000 -> not supported | rule: all (TOST equivalence)
+HS4   p=0.4917 q_BH=0.7376 -> not supported | rule: interaction (two-sided)
+HS5   p=0.1516 q_BH=0.2729 -> not supported | rule: any (Bonferroni), two-sided
+HS6   p=0.0000 q_BH=0.0002 -> supported | estimate +0.03594 | rule: one-sided t
+HS7   p=0.0020 q_BH=0.0060 -> supported | rule: 8B accuracy > 0.25
+HS8   p=1.0000 q_BH=1.0000 -> not supported | rule: rolling: accuracy - baseline > 0 AND tau > 0
+HS9   p=0.0280 q_BH=0.0630 -> supported | rule: any (Bonferroni)
+HS10  p=1.0000 q_BH=1.0000 -> not supported | rule: any of 9 (Bonferroni), two-sided
+HS4 mediation: does not support mediation
+  HS1 M         J_D - J_D' +0.0102 [-0.0014,+0.0217] p=0.0775 n=10
+  HS1 M-noP     J_D - J_D' +0.0124 [+0.0042,+0.0205] p=0.0074 n=10
+  HS1 M-noE     J_D - J_D' +0.0188 [+0.0152,+0.0225] p=0.0000 n=10
+  HS1 M-h       J_D - J_D' +0.0182 [+0.0145,+0.0219] p=0.0000 n=10
+  HS1 M-E       J_D - J_D' +0.0049 [-0.0022,+0.0121] p=0.1478 n=8
+  HS1 F-closed  J_D - J_D' +0.0102 [-0.0009,+0.0212] p=0.0657 n=8
+  HS1 M-tool0   J_D - J_D' +0.0210 [+0.0030,+0.0390] p=0.0376 n=3
+  HS1 M-judge   J_D - J_D' +0.0142 [-0.0133,+0.0417] p=0.2245 n=5
+  HS1 M-m50     J_D - J_D' +0.0079 [-0.0038,+0.0196] p=0.1345 n=5
+  HS3 M    pass@32 - S0 +0.1229 [+0.1035,+0.1423] TOST p=1.0000 diff p=0.0000
+  HS3 M-E  pass@32 - S0 +0.1469 [+0.1353,+0.1586] TOST p=1.0000 diff p=0.0000
+  HS4 interaction                        +0.0033 [-0.0072,+0.0138] p=0.4917
+  HS4 harness_effect_trained_executor    +0.0024 [-0.0045,+0.0093] p=0.4487
+  HS4 harness_effect_base_executor       -0.0009 [-0.0048,+0.0030] p=0.6096
+  HS4 disable_minus_final                +0.0162 [+0.0068,+0.0257] p=0.0037
+  HS4 force_minus_final                  -0.0092 [-0.0275,+0.0091] p=0.2847
+  HS4 adherence: {"final": {"triggered": 0.0028683181225554106, "adopted": 0.0012385919165580181, "adopted_given_triggered": 0.5261904761904762}, "force": {"triggered": 0.04413298565840939, "adopted": 0.011082138200782268, "adopted_given_triggered": 0.4033493397358943}, "disable": {"triggered": 0.0, "adopted": 0.0, "adopted_given_triggered": NaN}}
+  HS5 p_improve                -0.01081 [-0.02495,+0.00225] p=0.1034
+  HS5 true_gain                -0.00368 [-0.00795,+0.00030] p=0.0758
+  HS9 true_gain                +0.00467 [+0.00093,+0.00846] p=0.0140
+  HS9 p_improve                +0.01521 [+0.00271,+0.03023] p=0.0144
+  HS10 q_plus|proposer          +0.02516 [-0.05021,+0.11439] p=0.5510
+  HS10 q_plus|executor          -0.02065 [-0.11245,+0.09467] p=0.6210
+  HS10 q_plus|interaction       +0.00678 [-0.06289,+0.08271] p=0.9260
+  HS10 beta|proposer            +0.00197 [-0.03166,+0.04333] p=0.9240
+  HS10 beta|executor            +0.01704 [-0.00120,+0.06030] p=0.3060
+  HS10 beta|interaction         +0.00130 [-0.03233,+0.04322] p=0.8370
+  HS10 G_hat|proposer           -0.00033 [-0.00123,+0.00028] p=0.4410
+  HS10 G_hat|executor           +0.00015 [-0.00049,+0.00105] p=0.8120
+  HS10 G_hat|interaction        -0.00042 [-0.00128,+0.00018] p=0.2520
+  HS7 8B accuracy 0.500 [0.350,0.650] p=0.0020 (exact 0.0011); majority 0.850
+  HS7 4B accuracy 0.800 [0.675,0.925] p=0.0000 (exact 0.0000); majority 0.850
+  HS8 pooled: {'base_acc': (0.6583, [0.5583, 0.7583]), 'frozen_acc': (0.6583, [0.5583, 0.7583]), 'frozen_tau': (0.0, [0.0, 0.0]), 'frozen_minus_base': (0.0, [0.0, 0.0]), 'rolling_acc': (0.6583, [0.5583, 0.7583]), 'rolling_tau': (0.0203, [-0.269, 0.2653]), 'rolling_minus_base': (0.0, [0.0, 0.0]), 'late_rolling_minus_frozen': (0.0, [0.0, 0.0])}
+  HS8 readout harness_channel (M-h, M-noE) | Delta V: rolling acc-base +0.000 [0.0, 0.0], tau +0.003 [-0.176, 0.158], n_inst 60
+  HS8 readout mixed (M, M-noP) | Delta V: rolling acc-base +0.000 [0.0, 0.0], tau +0.029 [-0.212, 0.254], n_inst 60
+  HS8 readout all four | Delta V_h: rolling acc-base +0.000 [0.0, 0.0], tau -0.024 [-0.244, 0.207], n_inst 120
+  HS8 readout harness_channel (M-h, M-noE) | Delta V_h: rolling acc-base +0.000 [0.0, 0.0], tau +0.003 [-0.171, 0.161], n_inst 60
+  HS8 readout mixed (M, M-noP) | Delta V_h: rolling acc-base +0.000 [0.0, 0.0], tau -0.035 [-0.278, 0.198], n_inst 60
+  references vs M: {'S0': (0.44, 0.0367, [0.019, 0.0544]), 'TTS@32 (S0 vote)': (0.4628, 0.0139, [-0.0038, 0.0316]), 'R14': (0.5287, -0.052, [-0.0696, -0.0343]), 'R14_matched': (0.5267, -0.05, [-0.0677, -0.0323]), 'TTS_total (N=138)': (0.4596, 0.0171, [-0.0005, 0.0348])}
+  V M         all {'n': 10, 'share_below_peak': 0.3, 'mean_drawdown': 0.0040000000000000036, 'n_drawdown_gt_0.5pp': 2} | updated {'n': 10, 'share_below_peak': 0.3, 'mean_drawdown': 0.0040000000000000036, 'n_drawdown_gt_0.5pp': 2}
+  V M-noP     all {'n': 10, 'share_below_peak': 0.2, 'mean_drawdown': 0.001100000000000001, 'n_drawdown_gt_0.5pp': 1} | updated {'n': 10, 'share_below_peak': 0.2, 'mean_drawdown': 0.001100000000000001, 'n_drawdown_gt_0.5pp': 1}
+  V M-noE     all {'n': 10, 'share_below_peak': 0.3, 'mean_drawdown': 0.0028000000000000026, 'n_drawdown_gt_0.5pp': 3} | updated {'n': 3, 'share_below_peak': 1.0, 'mean_drawdown': 0.009333333333333341, 'n_drawdown_gt_0.5pp': 3}
+  V M-h       all {'n': 10, 'share_below_peak': 0.3, 'mean_drawdown': 0.0014000000000000013, 'n_drawdown_gt_0.5pp': 2} | updated {'n': 4, 'share_below_peak': 0.75, 'mean_drawdown': 0.003500000000000003, 'n_drawdown_gt_0.5pp': 2}
+  V M-E       all {'n': 8, 'share_below_peak': 0.0, 'mean_drawdown': 0.0, 'n_drawdown_gt_0.5pp': 0} | updated {'n': 8, 'share_below_peak': 0.0, 'mean_drawdown': 0.0, 'n_drawdown_gt_0.5pp': 0}
+  V F-closed  all {'n': 8, 'share_below_peak': 1.0, 'mean_drawdown': 0.04674999999999999, 'n_drawdown_gt_0.5pp': 8} | updated {'n': 8, 'share_below_peak': 1.0, 'mean_drawdown': 0.04674999999999999, 'n_drawdown_gt_0.5pp': 8}
+  V M-tool0   all {'n': 3, 'share_below_peak': 0.3333333333333333, 'mean_drawdown': 0.0013333333333333346, 'n_drawdown_gt_0.5pp': 0} | updated {'n': 3, 'share_below_peak': 0.3333333333333333, 'mean_drawdown': 0.0013333333333333346, 'n_drawdown_gt_0.5pp': 0}
+  V M-judge   all {'n': 5, 'share_below_peak': 0.8, 'mean_drawdown': 0.008600000000000007, 'n_drawdown_gt_0.5pp': 3} | updated {'n': 5, 'share_below_peak': 0.8, 'mean_drawdown': 0.008600000000000007, 'n_drawdown_gt_0.5pp': 3}
+  V M-m50     all {'n': 5, 'share_below_peak': 0.2, 'mean_drawdown': 0.0006000000000000005, 'n_drawdown_gt_0.5pp': 0} | updated {'n': 5, 'share_below_peak': 0.2, 'mean_drawdown': 0.0006000000000000005, 'n_drawdown_gt_0.5pp': 0}
+=== SECONDARY END ===

@@ -1,0 +1,6 @@
+kind,round_or_block,id,items,inflow,outflow,net
+dev_accepted,15,r15_c4,200,15,2,13
+V_block,1,0->1,1000,0,0,0
+V_block,2,1->2,1000,75,42,33
+V_block,3,2->3,1000,0,0,0
+V_block,4,3->4,1000,0,0,0

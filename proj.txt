@@ -1,0 +1,193 @@
+
+=== round 1 ===
+r1_c0: valid=True gain=-0.055 p=0.985275 wins/losses=10/21 accepted=0 | think 707 tok, answer 53 tok
+   rationale: These examples address percentage calculations with joins and subqueries, fixing failures in aggregation logic and table relationships.
+   notes: ['projected examples: +2/-0 -> +1']
+   changed examples (649 chars): ["train_8930"]
+r1_c1: valid=True gain=0.01 p=0.41941 wins/losses=13/11 accepted=0 | think 614 tok, answer 153 tok
+   rationale: Addresses column existence verification and join condition accuracy, fixing errors caused by incorrect schema assumptions and improper table relationships.
+   notes: ['projected examples: +4/-0 -> +1']
+   changed instructions (442 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (499 chars): ["train_917"]
+r1_c2: valid=True gain=-0.025 p=0.885239 wins/losses=10/15 accepted=0 | think 395 tok, answer 70 tok
+   rationale: Adding examples with correct table joins and column references will help the agent avoid errors like missing columns and improper joins seen in failures.
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (499 chars): ["train_917"]
+r1_c3: valid=True gain=-0.01 p=0.738266 wins/losses=10/12 accepted=0 | think 824 tok, answer 77 tok
+   rationale: These examples demonstrate correct table joins, subquery usage, and aggregate function handling, which address failures due to incorrect joins, table references...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (415 chars): ["train_2544"]
+
+=== round 2 ===
+r2_c0: valid=True gain=-0.04 p=0.968043 wins/losses=8/16 accepted=0 | think 1343 tok, answer 53 tok
+   rationale: These examples address percentage calculations with joins and ambiguous column resolution, fixing failures in aggregation logic and table relationships.
+   notes: ['projected examples: +2/-0 -> +1']
+   changed examples (555 chars): ["train_229"]
+r2_c1: valid=True gain=-0.045 p=0.973881 wins/losses=9/18 accepted=0 | think 452 tok, answer 128 tok
+   rationale: Addresses ambiguous column errors and incorrect joins by enforcing column qualification and adding examples that demonstrate proper table relationships and aggr...
+   notes: ['projected examples: +2/-0 -> +1']
+   changed instructions (390 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (555 chars): ["train_229"]
+r2_c2: valid=True gain=-0.04 p=0.968043 wins/losses=8/16 accepted=0 | think 678 tok, answer 75 tok
+   rationale: These examples address ambiguous column references, exact value matching, and proper join structures, fixing errors from column qualification, value lookup, and...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (555 chars): ["train_229"]
+r2_c3: valid=True gain=-0.065 p=0.999255 wins/losses=4/17 accepted=0 | think 337 tok, answer 221 tok
+   rationale: 
+   notes: ['projected examples: +4/-0 -> +1', 'projected fields: kept examples, instructions; reverted workflow, sample_values_per_col']
+   changed instructions (490 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (555 chars): ["train_229"]
+
+=== round 3 ===
+r3_c0: valid=True gain=-0.01 p=0.772751 wins/losses=7/9 accepted=0 | think 691 tok, answer 79 tok
+   rationale: These examples address percentage calculations, subqueries, proper joins, and range conditions, which fix failures in aggregation logic, table relationships, an...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (478 chars): ["train_2505"]
+r3_c1: valid=True gain=-0.01 p=0.772751 wins/losses=7/9 accepted=0 | think 691 tok, answer 76 tok
+   rationale: These examples address percentage calculations, proper table joins, and value filtering, fixing failures due to incorrect aggregate functions, table relationshi...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (478 chars): ["train_2505"]
+r3_c2: valid=True gain=0.0 p=0.592735 wins/losses=9/9 accepted=0 | think 436 tok, answer 169 tok
+   rationale: Addresses aggregate function misuse, ambiguous column references, and incorrect joins by adding examples with percentage calculations, proper table qualificatio...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed instructions (466 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (478 chars): ["train_2505"]
+r3_c3: valid=True gain=-0.01 p=0.772751 wins/losses=7/9 accepted=0 | think 417 tok, answer 80 tok
+   rationale: These examples address percentage calculations, proper joins with conditions, and aggregate function usage, fixing failures due to incorrect aggregation logic, ...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (478 chars): ["train_2505"]
+
+=== round 4 ===
+r4_c0: valid=True gain=-0.045 p=0.978357 wins/losses=8/17 accepted=0 | think 465 tok, answer 98 tok
+   rationale: These examples address common failures by demonstrating correct table joins, proper use of aggregate functions with DISTINCT/ORDER BY/LIMIT, exact value matchin...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (432 chars): ["train_8597"]
+r4_c1: valid=True gain=-0.03 p=0.915681 wins/losses=10/16 accepted=0 | think 605 tok, answer 185 tok
+   rationale: Addresses join ambiguity, aggregation errors, and subquery misuse by enforcing column qualification, explicit aggregate functions, and subquery structure, fixin...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed instructions (527 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (432 chars): ["train_8597"]
+r4_c2: valid=True gain=-0.045 p=0.978357 wins/losses=8/17 accepted=0 | think 934 tok, answer 85 tok
+   rationale: These examples address common failures by demonstrating proper table joins, subquery usage, exact value matching, and aggregate function application, which fix ...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (432 chars): ["train_8597"]
+r4_c3: valid=True gain=-0.045 p=0.978357 wins/losses=8/17 accepted=0 | think 468 tok, answer 76 tok
+   rationale: Addresses failures due to incorrect aggregation (COUNT(*) vs COUNT(DISTINCT)), improper join conditions, and subquery usage for max/min values.
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (432 chars): ["train_8597"]
+
+=== round 5 ===
+r5_c0: valid=True gain=-0.055 p=0.996401 wins/losses=5/16 accepted=0 | think 928 tok, answer 74 tok
+   rationale: These examples address aggregation logic, subquery usage, date formatting, and column qualification, fixing failures in average calculations, table relationship...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (485 chars): ["train_279"]
+r5_c1: valid=True gain=-0.055 p=0.996401 wins/losses=5/16 accepted=0 | think 979 tok, answer 78 tok
+   rationale: These examples address subquery usage, percentage calculations, aggregate functions with division, and column qualification, fixing failures in aggregation logi...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (485 chars): ["train_279"]
+r5_c2: valid=True gain=-0.055 p=0.985275 wins/losses=10/21 accepted=0 | think 493 tok, answer 77 tok
+   rationale: These examples address subquery usage, proper joins, aggregate functions, and table relationships, fixing failures in complex queries involving subqueries, join...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (527 chars): ["train_4696"]
+r5_c3: valid=True gain=-0.06 p=0.996695 wins/losses=6/18 accepted=0 | think 1275 tok, answer 82 tok
+   rationale: These examples address column name resolution, exact value matching, date formatting, and aggregation logic, which fix failures due to incorrect joins, value lo...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (400 chars): ["train_2825"]
+
+=== round 6 ===
+r6_c0: valid=True gain=-0.065 p=0.999636 wins/losses=3/16 accepted=0 | think 269 tok, answer 181 tok
+   rationale: Addresses column qualification ambiguity, aggregation errors, and subquery misuse by enforcing explicit column qualification, proper aggregate functions, and va...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed instructions (496 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (330 chars): ["train_208"]
+r6_c1: valid=True gain=-0.055 p=0.996401 wins/losses=5/16 accepted=0 | think 565 tok, answer 173 tok
+   rationale: Addresses failures due to incorrect aggregate functions (COUNT(*) vs COUNT(DISTINCT)), improper subquery handling, and column qualification by providing example...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed instructions (455 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (330 chars): ["train_208"]
+r6_c2: valid=True gain=-0.045 p=0.986698 wins/losses=6/15 accepted=0 | think 729 tok, answer 78 tok
+   rationale: These examples address aggregate function misuse, proper join structures, subquery validation, and column qualification, fixing failures in aggregation logic, t...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (330 chars): ["train_208"]
+r6_c3: valid=True gain=-0.04 p=0.979305 wins/losses=6/14 accepted=0 | think 397 tok, answer 185 tok
+   rationale: Addresses join ambiguity, aggregation errors, and subquery misuse by enforcing column qualification, explicit aggregate functions, and subquery structure, fixin...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed instructions (568 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (330 chars): ["train_208"]
+
+=== round 7 ===
+r7_c0: valid=True gain=-0.045 p=0.969286 wins/losses=10/19 accepted=0 | think 602 tok, answer 158 tok
+   rationale: Addresses join ambiguity, reserved keyword conflicts, and subquery validation by enforcing explicit column qualification, aliasing, and examples with proper sub...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed instructions (393 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (573 chars): ["train_1098"]
+r7_c1: valid=True gain=-0.03 p=0.907533 wins/losses=11/17 accepted=0 | think 607 tok, answer 160 tok
+   rationale: Addresses syntax errors with reserved keywords, aggregation precision issues (COUNT vs COUNT(DISTINCT)), and subquery structures that caused previous failures.
+   notes: ['projected examples: +3/-0 -> +1']
+   changed instructions (460 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (573 chars): ["train_1098"]
+r7_c2: valid=True gain=0.01 p=0.411901 wins/losses=11/9 accepted=0 | think 695 tok, answer 64 tok
+   rationale: Addresses failures due to incorrect subquery usage, percentage calculations, and reserved keyword handling by providing examples with proper subquery nesting, c...
+   notes: ['projected examples: +2/-0 -> +1']
+   changed examples (344 chars): ["train_897"]
+r7_c3: valid=True gain=-0.045 p=0.973881 wins/losses=9/18 accepted=0 | think 1242 tok, answer 73 tok
+   rationale: These examples address CASE statement grouping, subquery usage for max values, and percentage calculations, fixing failures in age range mapping, subquery order...
+   notes: ['projected examples: +3/-0 -> +1']
+   changed examples (584 chars): ["train_7486"]
+
+=== round 8 ===
+r8_c0: valid=True gain=0.02 p=0.240341 wins/losses=11/7 accepted=0 | think 1465 tok, answer 82 tok
+   rationale: These examples address aggregate function misuse, conditional aggregation, subquery structures, and proper join conditions, fixing failures in grouping logic, p...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (270 chars): ["train_7232"]
+r8_c1: valid=True gain=0.02 p=0.240341 wins/losses=11/7 accepted=0 | think 402 tok, answer 74 tok
+   rationale: These examples address aggregation logic, subquery usage, and precise column qualification, fixing failures in grouping, percentage calculations, and conditiona...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (270 chars): ["train_7232"]
+r8_c2: valid=True gain=-0.035 p=0.960823 wins/losses=7/14 accepted=0 | think 671 tok, answer 88 tok
+   rationale: These examples address aggregate function usage, subquery nesting, complex joins, and conditional aggregation, which directly fix failures in handling MAX/MIN, ...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (398 chars): ["train_4256"]
+r8_c3: valid=True gain=0.02 p=0.240341 wins/losses=11/7 accepted=0 | think 736 tok, answer 78 tok
+   rationale: These examples address aggregation logic, percentage calculations, average computations, and proper joins, fixing failures in aggregation misuse, table relation...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (270 chars): ["train_7232"]
+
+=== round 9 ===
+r9_c0: valid=True gain=0.03 p=0.202516 wins/losses=21/15 accepted=0 | think 596 tok, answer 184 tok
+   rationale: Fixes failures caused by nested aggregate functions, join ambiguities, and improper value filtering by enforcing explicit column qualification, correct aggregat...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed instructions (542 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (602 chars): ["train_163"]
+r9_c1: valid=True gain=0.01 p=0.437315 wins/losses=21/19 accepted=0 | think 778 tok, answer 165 tok
+   rationale: Addresses aggregate function misuse, join ambiguity, and column qualification by enforcing explicit JOIN syntax, avoiding nested aggregates, and aligning with e...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed instructions (448 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (602 chars): ["train_163"]
+r9_c2: valid=True gain=-0.015 p=0.756575 wins/losses=15/18 accepted=0 | think 439 tok, answer 93 tok
+   rationale: These examples address aggregate function misuse (AVG/COUNT nesting), subquery structures for filtering, percentage calculations, and proper JOINs for multi-tab...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (602 chars): ["train_163"]
+r9_c3: valid=True gain=0.04 p=0.121492 wins/losses=22/14 accepted=0 | think 774 tok, answer 205 tok
+   rationale: Addresses nested aggregate function misuse, subquery structure errors, and column qualification issues by emphasizing explicit JOIN conditions, proper aggregate...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed instructions (599 chars): You are an expert SQLite analyst. Write one SQLite query that answers the question using the database schema above. Use the evidence to map terms in the questio...
+   changed examples (602 chars): ["train_163"]
+
+=== round 10 ===
+r10_c0: valid=True gain=-0.025 p=0.89498 wins/losses=9/14 accepted=0 | think 437 tok, answer 74 tok
+   rationale: These examples address join conditions, aggregation logic, and subquery usage, fixing failures in table relationships, grouping, and filtering.
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (460 chars): ["train_2546"]
+r10_c1: valid=True gain=-0.025 p=0.89498 wins/losses=9/14 accepted=0 | think 578 tok, answer 78 tok
+   rationale: Addresses table join ambiguity, filter condition misplacement, and aggregate function misuse by emphasizing explicit JOIN syntax, correct table qualification, a...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (460 chars): ["train_2546"]
+r10_c2: valid=True gain=-0.025 p=0.89498 wins/losses=9/14 accepted=0 | think 744 tok, answer 89 tok
+   rationale: These examples address table joins, aggregation logic, and data formatting (e.g., COUNT(DISTINCT), CAST/REPLACE), fixing failures in join conditions, aggregate ...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (460 chars): ["train_2546"]
+r10_c3: valid=True gain=-0.025 p=0.89498 wins/losses=9/14 accepted=0 | think 751 tok, answer 85 tok
+   rationale: Addresses failures due to incorrect joins, aggregate function misuse, and column alignment by emphasizing explicit JOIN syntax, proper subquery nesting, and cor...
+   notes: ['projected examples: +4/-0 -> +1']
+   changed examples (460 chars): ["train_2546"]

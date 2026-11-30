@@ -1,0 +1,47 @@
+
+=== SIGNAL AUDIT BEGIN ===
+run runs/F_Fclosed_s3 | dev records 0 | rounds 33 | tool enabled: True
+1. parent-wrong items: candidate state distribution (all candidates)
+   ordering check, P(some candidate in the round solves it | parent state): 
+   persistently wrong items: 0 candidate answers, 0 (0.0%) change failure state without becoming correct
+2. value-dependent items (gold SQL has a string literal): lookup-missed 0.1%, solved 50.5%, trigger-blind 49.4%, used-but-wrong 0.1% (n=3500)
+3. item-level flows (inflow / outflow / net):
+   dev_accepted    1      r1_c2:    0 /    0 / +0 of 0
+   dev_accepted    2      r2_c0:    0 /    0 / +0 of 0
+   dev_accepted    3      r3_c5:    0 /    0 / +0 of 0
+   dev_accepted    4      r4_c5:    0 /    0 / +0 of 0
+   dev_accepted    5      r5_c4:    0 /    0 / +0 of 0
+   dev_accepted    6      r6_c3:    0 /    0 / +0 of 0
+   dev_accepted    7      r7_c1:    0 /    0 / +0 of 0
+   dev_accepted    8      r8_c0:    0 /    0 / +0 of 0
+   dev_accepted    9      r9_c4:    0 /    0 / +0 of 0
+   dev_accepted   10     r10_c2:    0 /    0 / +0 of 0
+   dev_accepted   11     r11_c0:    0 /    0 / +0 of 0
+   dev_accepted   12     r12_c4:    0 /    0 / +0 of 0
+   dev_accepted   13     r13_c0:    0 /    0 / +0 of 0
+   dev_accepted   14     r14_c2:    0 /    0 / +0 of 0
+   dev_accepted   15     r15_c4:    0 /    0 / +0 of 0
+   dev_accepted   16     r16_c0:    0 /    0 / +0 of 0
+   dev_accepted   17     r17_c4:    0 /    0 / +0 of 0
+   dev_accepted   18     r18_c0:    0 /    0 / +0 of 0
+   dev_accepted   19     r19_c0:    0 /    0 / +0 of 0
+   dev_accepted   20     r20_c2:    0 /    0 / +0 of 0
+   dev_accepted   21     r21_c0:    0 /    0 / +0 of 0
+   dev_accepted   22     r22_c0:    0 /    0 / +0 of 0
+   dev_accepted   23     r23_c0:    0 /    0 / +0 of 0
+   dev_accepted   26     r26_c7:    0 /    0 / +0 of 0
+   dev_accepted   27     r27_c0:    0 /    0 / +0 of 0
+   dev_accepted   28     r28_c0:    0 /    0 / +0 of 0
+   dev_accepted   29     r29_c5:    0 /    0 / +0 of 0
+   dev_accepted   30     r30_c5:    0 /    0 / +0 of 0
+   dev_accepted   31     r31_c1:    0 /    0 / +0 of 0
+   dev_accepted   32     r32_c4:    0 /    0 / +0 of 0
+   dev_accepted   33     r33_c7:    0 /    0 / +0 of 0
+   dev_accepted   35     r35_c4:    0 /    0 / +0 of 0
+   dev_accepted   40     r40_c2:    0 /    0 / +0 of 0
+   V_block         1       0->1:   65 /   81 / -16 of 1000
+   V_block         2       1->2:   32 /   38 / -6 of 1000
+   V_block         3       2->3:   58 /   37 / +21 of 1000
+   V_block         4       3->4:   36 /   49 / -13 of 1000
+CSV written to analysis/signal_audit/F_Fclosed_s3
+=== SIGNAL AUDIT END ===

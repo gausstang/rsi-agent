@@ -1,0 +1,2 @@
+[gt_sensitivity v2] CPU cores available 18; SQL workers 16; limits: predicted SQL 30 s, gold 300 s
+=== GT SHEET: 105 items written to analysis/gt_v2/manual_sheet.csv (105 sampled answers; 0 without SQL counted as not correct and not shown); do not open manual_sheet_key.json before grading ===

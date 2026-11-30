@@ -1,0 +1,5 @@
+kind,round_or_block,id,items,inflow,outflow,net
+V_block,1,0->1,1000,0,0,0
+V_block,2,1->2,1000,0,0,0
+V_block,3,2->3,1000,55,58,-3
+V_block,4,3->4,1000,79,37,42

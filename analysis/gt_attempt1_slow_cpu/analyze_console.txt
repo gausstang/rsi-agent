@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/agent_rsi/gt_sensitivity.py", line 316, in <module>
+    main()
+  File "/root/autodl-tmp/agent_rsi/gt_sensitivity.py", line 312, in main
+    {"build": build, "regrade": regrade, "sheet": sheet, "analyze": analyze}[a.cmd](a)
+  File "/root/autodl-tmp/agent_rsi/gt_sensitivity.py", line 232, in analyze
+    S = json.load(gzip.open(os.path.join(a.out, "strict.json.gz"), "rt", encoding="utf-8"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/gzip.py", line 61, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/gzip.py", line 192, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'analysis/gt/strict.json.gz'
