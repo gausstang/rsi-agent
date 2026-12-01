@@ -1,0 +1,94 @@
+S0 T pass@1 = 0.4400
+
+A. Proposer training exposure (conditions with train_proposer; 3 block boundaries per run)
+cond      runs  updates/run runs w/ 0 runs w/ 3  pairs at last boundary (min/median/max)
+M           10         2.70         0         7             34 / 55 / 87
+M-noE       10         2.70         0         7             45 / 61 / 97
+M-tool0      3         2.00         0         1             36 / 39 / 80
+M-judge      5         2.00         1         3             11 / 18 / 21
+M-m50        5         2.20         0         1             26 / 31 / 42
+
+B. Per-seed endpoints, seeds 1-8 (T pass@1, percentage points relative to S0)
+seed       M  F-closed     M-E    M-S0    F-S0     M-F  M-(M-E)
+   1   48.96     40.09   47.85   +4.95   -3.91   +8.87    +1.11
+   2   42.83     39.90   48.63   -1.17   -4.11   +2.93    -5.80
+   3   46.61     42.24   49.35   +2.61   -1.76   +4.37    -2.74
+   4   48.89     40.48   45.24   +4.89   -3.52   +8.41    +3.65
+   5   48.70     40.09   49.87   +4.69   -3.91   +8.60    -1.17
+   6   45.63     38.72   47.91   +1.63   -5.28   +6.91    -2.28
+   7   48.37     40.81   48.17   +4.37   -3.19   +7.56    +0.20
+   8   52.28     39.57   47.65   +8.28   -4.43  +12.71    +4.63
+mean   47.78     40.24   48.09   +3.78   -3.76   +7.55
+
+C. Per run: condition, seed, T pass@1, learning cost, harness acceptances, executor and proposer updates
+M         s1   T= 48.96 cost= 3.623 GPU-h acc= 2/40 exec trained/replaced=3/2 DPO updates=3 pairs=[26, 39, 57]
+M         s2   T= 42.83 cost= 3.056 GPU-h acc= 0/40 exec trained/replaced=3/1 DPO updates=3 pairs=[25, 46, 64]
+M         s3   T= 46.61 cost= 3.167 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=2 pairs=[11, 39, 59]
+M         s4   T= 48.89 cost= 3.119 GPU-h acc= 2/40 exec trained/replaced=3/2 DPO updates=3 pairs=[23, 42, 45]
+M         s5   T= 48.70 cost= 3.051 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=3 pairs=[32, 45, 63]
+M         s6   T= 45.63 cost= 3.128 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=3 pairs=[21, 56, 87]
+M         s7   T= 48.37 cost= 3.116 GPU-h acc= 2/40 exec trained/replaced=3/2 DPO updates=3 pairs=[24, 45, 52]
+M         s8   T= 52.28 cost= 3.404 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=2 pairs=[11, 28, 53]
+M         s9   T= 47.20 cost= 3.235 GPU-h acc= 1/40 exec trained/replaced=3/3 DPO updates=3 pairs=[29, 40, 47]
+M         s10  T= 47.26 cost= 3.103 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=2 pairs=[7, 22, 34]
+M-noP     s1   T= 50.26 cost= 3.299 GPU-h acc= 2/40 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-noP     s2   T= 44.98 cost= 2.807 GPU-h acc= 1/40 exec trained/replaced=3/1 DPO updates=0 pairs=[]
+M-noP     s3   T= 46.61 cost= 2.973 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-noP     s4   T= 46.81 cost= 3.028 GPU-h acc= 2/40 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-noP     s5   T= 48.70 cost= 2.942 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-noP     s6   T= 48.50 cost= 3.051 GPU-h acc= 1/40 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-noP     s7   T= 48.44 cost= 2.894 GPU-h acc= 1/40 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-noP     s8   T= 52.28 cost= 3.193 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-noP     s9   T= 47.00 cost= 2.788 GPU-h acc= 1/40 exec trained/replaced=3/1 DPO updates=0 pairs=[]
+M-noP     s10  T= 49.74 cost= 3.042 GPU-h acc= 1/40 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-noE     s1   T= 44.00 cost= 1.987 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=3 pairs=[26, 33, 58]
+M-noE     s2   T= 44.00 cost= 2.034 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=3 pairs=[25, 46, 64]
+M-noE     s3   T= 44.00 cost= 1.879 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=2 pairs=[11, 33, 53]
+M-noE     s4   T= 44.00 cost= 2.014 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=3 pairs=[23, 50, 78]
+M-noE     s5   T= 44.00 cost= 1.980 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=3 pairs=[32, 43, 54]
+M-noE     s6   T= 43.35 cost= 2.157 GPU-h acc= 1/40 exec trained/replaced=0/0 DPO updates=3 pairs=[20, 57, 97]
+M-noE     s7   T= 44.65 cost= 1.984 GPU-h acc= 4/40 exec trained/replaced=0/0 DPO updates=3 pairs=[24, 49, 66]
+M-noE     s8   T= 44.00 cost= 1.828 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=2 pairs=[11, 28, 47]
+M-noE     s9   T= 44.00 cost= 2.089 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=3 pairs=[29, 53, 79]
+M-noE     s10  T= 44.78 cost= 1.908 GPU-h acc= 2/40 exec trained/replaced=0/0 DPO updates=2 pairs=[7, 31, 45]
+M-h       s1   T= 43.02 cost= 1.809 GPU-h acc= 1/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+M-h       s2   T= 44.00 cost= 1.771 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+M-h       s3   T= 44.00 cost= 1.737 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+M-h       s4   T= 43.42 cost= 1.750 GPU-h acc= 1/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+M-h       s5   T= 44.00 cost= 1.782 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+M-h       s6   T= 44.00 cost= 1.717 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+M-h       s7   T= 44.00 cost= 1.710 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+M-h       s8   T= 44.20 cost= 1.677 GPU-h acc= 1/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+M-h       s9   T= 44.00 cost= 1.785 GPU-h acc= 0/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+M-h       s10  T= 44.78 cost= 1.772 GPU-h acc= 2/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+M-E       s1   T= 47.85 cost= 1.277 GPU-h acc= 0/ 0 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-E       s2   T= 48.63 cost= 1.238 GPU-h acc= 0/ 0 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-E       s3   T= 49.35 cost= 1.200 GPU-h acc= 0/ 0 exec trained/replaced=3/3 DPO updates=0 pairs=[]
+M-E       s4   T= 45.24 cost= 0.993 GPU-h acc= 0/ 0 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-E       s5   T= 49.87 cost= 1.110 GPU-h acc= 0/ 0 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-E       s6   T= 47.91 cost= 1.285 GPU-h acc= 0/ 0 exec trained/replaced=3/3 DPO updates=0 pairs=[]
+M-E       s7   T= 48.17 cost= 1.106 GPU-h acc= 0/ 0 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+M-E       s8   T= 47.65 cost= 1.203 GPU-h acc= 0/ 0 exec trained/replaced=3/2 DPO updates=0 pairs=[]
+F-closed  s1   T= 40.09 cost= 0.743 GPU-h acc=37/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+F-closed  s2   T= 39.90 cost= 0.725 GPU-h acc=35/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+F-closed  s3   T= 42.24 cost= 0.755 GPU-h acc=33/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+F-closed  s4   T= 40.48 cost= 0.719 GPU-h acc=32/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+F-closed  s5   T= 40.09 cost= 0.730 GPU-h acc=28/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+F-closed  s6   T= 38.72 cost= 0.802 GPU-h acc=24/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+F-closed  s7   T= 40.81 cost= 0.730 GPU-h acc=27/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+F-closed  s8   T= 39.57 cost= 0.705 GPU-h acc=32/40 exec trained/replaced=0/0 DPO updates=0 pairs=[]
+M-tool0   s1   T= 46.81 cost= 3.082 GPU-h acc= 1/40 exec trained/replaced=3/2 DPO updates=2 pairs=[9, 21, 39]
+M-tool0   s2   T= 49.74 cost= 2.962 GPU-h acc= 1/40 exec trained/replaced=3/3 DPO updates=1 pairs=[8, 12, 36]
+M-tool0   s3   T= 48.96 cost= 3.367 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=3 pairs=[34, 59, 80]
+M-judge   s1   T= 49.22 cost= 3.976 GPU-h acc=33/40 exec trained/replaced=3/3 DPO updates=3 pairs=[17, 19, 19]
+M-judge   s2   T= 44.26 cost= 3.429 GPU-h acc=40/40 exec trained/replaced=3/2 DPO updates=3 pairs=[16, 20, 21]
+M-judge   s3   T= 44.98 cost= 3.944 GPU-h acc=38/40 exec trained/replaced=3/2 DPO updates=1 pairs=[7, 14, 18]
+M-judge   s4   T= 44.59 cost= 3.033 GPU-h acc=35/40 exec trained/replaced=3/1 DPO updates=0 pairs=[7, 11, 11]
+M-judge   s5   T= 44.13 cost= 3.250 GPU-h acc=32/40 exec trained/replaced=3/2 DPO updates=3 pairs=[16, 16, 17]
+M-m50     s1   T= 49.61 cost= 2.491 GPU-h acc= 1/40 exec trained/replaced=3/3 DPO updates=2 pairs=[11, 22, 31]
+M-m50     s2   T= 45.11 cost= 2.085 GPU-h acc= 1/40 exec trained/replaced=3/1 DPO updates=3 pairs=[20, 28, 42]
+M-m50     s3   T= 46.61 cost= 2.185 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=2 pairs=[14, 23, 28]
+M-m50     s4   T= 45.24 cost= 2.090 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=2 pairs=[8, 17, 26]
+M-m50     s5   T= 48.70 cost= 2.194 GPU-h acc= 0/40 exec trained/replaced=3/2 DPO updates=2 pairs=[13, 25, 36]
+
+SELF-CHECKS: all passed

@@ -1,0 +1,2833 @@
+{
+ "exploratory": true,
+ "post_hoc": true,
+ "written": "2026-12-01",
+ "script_sha256": "af360f0a8fe6a23e03ee54fd8adda5f4a877b90d0759f45f2bfa660a132ee009",
+ "primary_analyze_sha256": "c53af4fcb22fac27db4042e6588821498e93592c628ecd745bd7529bacda588a",
+ "secondary_analyze_sha256": "a697983d3fb2e3d7852fd4429c1b715bcd99d0cfa1fe02da964b268cf370b6e6",
+ "S0_T_pass1": 0.44002607561929596,
+ "proposer_exposure": {
+  "M": {
+   "runs": 10,
+   "updates_per_run": [
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    2
+   ],
+   "mean_updates": 2.7,
+   "runs_zero_updates": 0,
+   "runs_three_updates": 7,
+   "pairs_at_last_boundary": [
+    57,
+    64,
+    59,
+    45,
+    63,
+    87,
+    52,
+    53,
+    47,
+    34
+   ]
+  },
+  "M-noE": {
+   "runs": 10,
+   "updates_per_run": [
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    2
+   ],
+   "mean_updates": 2.7,
+   "runs_zero_updates": 0,
+   "runs_three_updates": 7,
+   "pairs_at_last_boundary": [
+    58,
+    64,
+    53,
+    78,
+    54,
+    97,
+    66,
+    47,
+    79,
+    45
+   ]
+  },
+  "M-tool0": {
+   "runs": 3,
+   "updates_per_run": [
+    2,
+    1,
+    3
+   ],
+   "mean_updates": 2.0,
+   "runs_zero_updates": 0,
+   "runs_three_updates": 1,
+   "pairs_at_last_boundary": [
+    39,
+    36,
+    80
+   ]
+  },
+  "M-judge": {
+   "runs": 5,
+   "updates_per_run": [
+    3,
+    3,
+    1,
+    0,
+    3
+   ],
+   "mean_updates": 2.0,
+   "runs_zero_updates": 1,
+   "runs_three_updates": 3,
+   "pairs_at_last_boundary": [
+    19,
+    21,
+    18,
+    11,
+    17
+   ]
+  },
+  "M-m50": {
+   "runs": 5,
+   "updates_per_run": [
+    2,
+    3,
+    2,
+    2,
+    2
+   ],
+   "mean_updates": 2.2,
+   "runs_zero_updates": 0,
+   "runs_three_updates": 1,
+   "pairs_at_last_boundary": [
+    31,
+    42,
+    28,
+    26,
+    36
+   ]
+  }
+ },
+ "per_seed_1_8": [
+  {
+   "seed": 1,
+   "M": 0.4895697522816167,
+   "F-closed": 0.40091264667535853,
+   "M-E": 0.4784876140808344
+  },
+  {
+   "seed": 2,
+   "M": 0.4282920469361147,
+   "F-closed": 0.39895697522816165,
+   "M-E": 0.4863102998696219
+  },
+  {
+   "seed": 3,
+   "M": 0.4661016949152542,
+   "F-closed": 0.42242503259452413,
+   "M-E": 0.4934810951760104
+  },
+  {
+   "seed": 4,
+   "M": 0.48891786179921776,
+   "F-closed": 0.4048239895697523,
+   "M-E": 0.45241199478487615
+  },
+  {
+   "seed": 5,
+   "M": 0.4869621903520209,
+   "F-closed": 0.40091264667535853,
+   "M-E": 0.49869621903520206
+  },
+  {
+   "seed": 6,
+   "M": 0.45632333767926986,
+   "F-closed": 0.38722294654498046,
+   "M-E": 0.4791395045632334
+  },
+  {
+   "seed": 7,
+   "M": 0.48370273794002605,
+   "F-closed": 0.40808344198174706,
+   "M-E": 0.4817470664928292
+  },
+  {
+   "seed": 8,
+   "M": 0.5228161668839635,
+   "F-closed": 0.3956975228161669,
+   "M-E": 0.4765319426336376
+  }
+ ],
+ "runs": [
+  {
+   "run": "F_M_s1",
+   "condition": "M",
+   "seed": 1,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    26,
+    39,
+    57
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6487,
+     0.5265
+    ],
+    [
+     0.751,
+     0.1157
+    ],
+    [
+     0.6075,
+     0.1112
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    26,
+    13,
+    18,
+    46
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    159,
+    209,
+    229
+   ],
+   "harness_acceptances": 2,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.6231,
+   "cond_label": "M",
+   "seed_from_dir": 1,
+   "T_pass1": 0.4895697522816167
+  },
+  {
+   "run": "F_M_s2",
+   "condition": "M",
+   "seed": 2,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    25,
+    46,
+    64
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6117,
+     0.4052
+    ],
+    [
+     0.7124,
+     0.0584
+    ],
+    [
+     0.4418,
+     0.0022
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    25,
+    21,
+    18,
+    20
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 1,
+   "executor_items_by_boundary": [
+    154,
+    158,
+    165
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.0563,
+   "cond_label": "M",
+   "seed_from_dir": 2,
+   "T_pass1": 0.4282920469361147
+  },
+  {
+   "run": "F_M_s3",
+   "condition": "M",
+   "seed": 3,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 2,
+   "proposer_skipped": 1,
+   "proposer_pairs_by_boundary": [
+    11,
+    39,
+    59
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7316,
+     0.2397
+    ],
+    [
+     0.5655,
+     0.0005
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    11,
+    28,
+    20,
+    28
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    157,
+    157,
+    242
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.1666,
+   "cond_label": "M",
+   "seed_from_dir": 3,
+   "T_pass1": 0.4661016949152542
+  },
+  {
+   "run": "F_M_s4",
+   "condition": "M",
+   "seed": 4,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    23,
+    42,
+    45
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6657,
+     0.4799
+    ],
+    [
+     0.6251,
+     0.1424
+    ],
+    [
+     0.6202,
+     0.0012
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    23,
+    19,
+    3,
+    19
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    155,
+    152,
+    222
+   ],
+   "harness_acceptances": 2,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.1191,
+   "cond_label": "M",
+   "seed_from_dir": 4,
+   "T_pass1": 0.48891786179921776
+  },
+  {
+   "run": "F_M_s5",
+   "condition": "M",
+   "seed": 5,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    32,
+    45,
+    63
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6416,
+     0.3386
+    ],
+    [
+     0.7575,
+     0.4728
+    ],
+    [
+     0.4165,
+     0.2257
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    32,
+    13,
+    18,
+    20
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    157,
+    208,
+    193
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.0509,
+   "cond_label": "M",
+   "seed_from_dir": 5,
+   "T_pass1": 0.4869621903520209
+  },
+  {
+   "run": "F_M_s6",
+   "condition": "M",
+   "seed": 6,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    21,
+    56,
+    87
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7871,
+     0.6669
+    ],
+    [
+     0.6708,
+     0.01
+    ],
+    [
+     0.6037,
+     0.3403
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    21,
+    35,
+    31,
+    20
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    158,
+    228,
+    240
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.1284,
+   "cond_label": "M",
+   "seed_from_dir": 6,
+   "T_pass1": 0.45632333767926986
+  },
+  {
+   "run": "F_M_s7",
+   "condition": "M",
+   "seed": 7,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    24,
+    45,
+    52
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7036,
+     0.6243
+    ],
+    [
+     0.6793,
+     0.3313
+    ],
+    [
+     0.6951,
+     0.4115
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    24,
+    21,
+    7,
+    2
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    166,
+    173,
+    253
+   ],
+   "harness_acceptances": 2,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.1161,
+   "cond_label": "M",
+   "seed_from_dir": 7,
+   "T_pass1": 0.48370273794002605
+  },
+  {
+   "run": "F_M_s8",
+   "condition": "M",
+   "seed": 8,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 2,
+   "proposer_skipped": 1,
+   "proposer_pairs_by_boundary": [
+    11,
+    28,
+    53
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.8294,
+     0.5504
+    ],
+    [
+     0.6304,
+     0.0556
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    11,
+    17,
+    25,
+    8
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    160,
+    153,
+    330
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.4039,
+   "cond_label": "M",
+   "seed_from_dir": 8,
+   "T_pass1": 0.5228161668839635
+  },
+  {
+   "run": "F_M_s9",
+   "condition": "M",
+   "seed": 9,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    29,
+    40,
+    47
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7052,
+     0.4414
+    ],
+    [
+     0.6479,
+     0.0307
+    ],
+    [
+     0.6481,
+     0.2998
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    29,
+    11,
+    7,
+    9
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 3,
+   "executor_items_by_boundary": [
+    155,
+    227,
+    221
+   ],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.2352,
+   "cond_label": "M",
+   "seed_from_dir": 9,
+   "T_pass1": 0.47196870925684486
+  },
+  {
+   "run": "F_M_s10",
+   "condition": "M",
+   "seed": 10,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 2,
+   "proposer_skipped": 1,
+   "proposer_pairs_by_boundary": [
+    7,
+    22,
+    34
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7021,
+     0.644
+    ],
+    [
+     0.6367,
+     0.3111
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    7,
+    15,
+    12,
+    8
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    160,
+    206,
+    218
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.1027,
+   "cond_label": "M",
+   "seed_from_dir": 10,
+   "T_pass1": 0.4726205997392438
+  },
+  {
+   "run": "F_MnoP_s1",
+   "condition": "M-noP",
+   "seed": 1,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    26,
+    19,
+    22,
+    3
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    159,
+    209,
+    212
+   ],
+   "harness_acceptances": 2,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.2993,
+   "cond_label": "M-noP",
+   "seed_from_dir": 1,
+   "T_pass1": 0.5026075619295959
+  },
+  {
+   "run": "F_MnoP_s2",
+   "condition": "M-noP",
+   "seed": 2,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    25,
+    31,
+    12,
+    19
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 1,
+   "executor_items_by_boundary": [
+    154,
+    158,
+    165
+   ],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.8068,
+   "cond_label": "M-noP",
+   "seed_from_dir": 2,
+   "T_pass1": 0.4498044328552803
+  },
+  {
+   "run": "F_MnoP_s3",
+   "condition": "M-noP",
+   "seed": 3,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    11,
+    28,
+    18,
+    16
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    157,
+    157,
+    242
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.9734,
+   "cond_label": "M-noP",
+   "seed_from_dir": 3,
+   "T_pass1": 0.4661016949152542
+  },
+  {
+   "run": "F_MnoP_s4",
+   "condition": "M-noP",
+   "seed": 4,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    23,
+    16,
+    17,
+    6
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    155,
+    152,
+    242
+   ],
+   "harness_acceptances": 2,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.0284,
+   "cond_label": "M-noP",
+   "seed_from_dir": 4,
+   "T_pass1": 0.4680573663624511
+  },
+  {
+   "run": "F_MnoP_s5",
+   "condition": "M-noP",
+   "seed": 5,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    32,
+    7,
+    19,
+    19
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    157,
+    208,
+    193
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.942,
+   "cond_label": "M-noP",
+   "seed_from_dir": 5,
+   "T_pass1": 0.4869621903520209
+  },
+  {
+   "run": "F_MnoP_s6",
+   "condition": "M-noP",
+   "seed": 6,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    20,
+    45,
+    42,
+    4
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    158,
+    227,
+    267
+   ],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.0512,
+   "cond_label": "M-noP",
+   "seed_from_dir": 6,
+   "T_pass1": 0.485006518904824
+  },
+  {
+   "run": "F_MnoP_s7",
+   "condition": "M-noP",
+   "seed": 7,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    22,
+    16,
+    34,
+    14
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    166,
+    146,
+    219
+   ],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.8936,
+   "cond_label": "M-noP",
+   "seed_from_dir": 7,
+   "T_pass1": 0.48435462842242505
+  },
+  {
+   "run": "F_MnoP_s8",
+   "condition": "M-noP",
+   "seed": 8,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    11,
+    17,
+    10,
+    15
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    160,
+    153,
+    330
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.1931,
+   "cond_label": "M-noP",
+   "seed_from_dir": 8,
+   "T_pass1": 0.5228161668839635
+  },
+  {
+   "run": "F_MnoP_s9",
+   "condition": "M-noP",
+   "seed": 9,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    29,
+    14,
+    38,
+    25
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 1,
+   "executor_items_by_boundary": [
+    155,
+    212,
+    202
+   ],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.7876,
+   "cond_label": "M-noP",
+   "seed_from_dir": 9,
+   "T_pass1": 0.470013037809648
+  },
+  {
+   "run": "F_MnoP_s10",
+   "condition": "M-noP",
+   "seed": 10,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    7,
+    15,
+    10,
+    8
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    160,
+    205,
+    217
+   ],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.042,
+   "cond_label": "M-noP",
+   "seed_from_dir": 10,
+   "T_pass1": 0.4973924380704042
+  },
+  {
+   "run": "F_MnoE_s1",
+   "condition": "M-noE",
+   "seed": 1,
+   "train_proposer": true,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    26,
+    33,
+    58
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6487,
+     0.5265
+    ],
+    [
+     0.7064,
+     0.145
+    ],
+    [
+     0.5756,
+     0.3408
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    26,
+    7,
+    25,
+    13
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.9873,
+   "cond_label": "M-noE",
+   "seed_from_dir": 1,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_MnoE_s2",
+   "condition": "M-noE",
+   "seed": 2,
+   "train_proposer": true,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    25,
+    46,
+    64
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6117,
+     0.4052
+    ],
+    [
+     0.7124,
+     0.0584
+    ],
+    [
+     0.4418,
+     0.0022
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    25,
+    21,
+    18,
+    18
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.0345,
+   "cond_label": "M-noE",
+   "seed_from_dir": 2,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_MnoE_s3",
+   "condition": "M-noE",
+   "seed": 3,
+   "train_proposer": true,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 2,
+   "proposer_skipped": 1,
+   "proposer_pairs_by_boundary": [
+    11,
+    33,
+    53
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7647,
+     0.3522
+    ],
+    [
+     0.6887,
+     0.1828
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    11,
+    22,
+    20,
+    44
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.8791,
+   "cond_label": "M-noE",
+   "seed_from_dir": 3,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_MnoE_s4",
+   "condition": "M-noE",
+   "seed": 4,
+   "train_proposer": true,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    23,
+    50,
+    78
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6657,
+     0.4799
+    ],
+    [
+     0.7124,
+     0.037
+    ],
+    [
+     0.5559,
+     0.0668
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    23,
+    27,
+    28,
+    16
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.0144,
+   "cond_label": "M-noE",
+   "seed_from_dir": 4,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_MnoE_s5",
+   "condition": "M-noE",
+   "seed": 5,
+   "train_proposer": true,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    32,
+    43,
+    54
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6416,
+     0.3386
+    ],
+    [
+     0.6675,
+     0.4113
+    ],
+    [
+     0.4798,
+     0.0002
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    32,
+    11,
+    11,
+    21
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.9804,
+   "cond_label": "M-noE",
+   "seed_from_dir": 5,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_MnoE_s6",
+   "condition": "M-noE",
+   "seed": 6,
+   "train_proposer": true,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    20,
+    57,
+    97
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7221,
+     0.4941
+    ],
+    [
+     0.7126,
+     0.6021
+    ],
+    [
+     0.5011,
+     0.2062
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    20,
+    37,
+    40,
+    19
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.1571,
+   "cond_label": "M-noE",
+   "seed_from_dir": 6,
+   "T_pass1": 0.4335071707953064
+  },
+  {
+   "run": "F_MnoE_s7",
+   "condition": "M-noE",
+   "seed": 7,
+   "train_proposer": true,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    24,
+    49,
+    66
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7036,
+     0.6243
+    ],
+    [
+     0.6631,
+     0.2291
+    ],
+    [
+     0.6036,
+     0.5972
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    24,
+    25,
+    17,
+    19
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 4,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.9843,
+   "cond_label": "M-noE",
+   "seed_from_dir": 7,
+   "T_pass1": 0.44654498044328556
+  },
+  {
+   "run": "F_MnoE_s8",
+   "condition": "M-noE",
+   "seed": 8,
+   "train_proposer": true,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 2,
+   "proposer_skipped": 1,
+   "proposer_pairs_by_boundary": [
+    11,
+    28,
+    47
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.8294,
+     0.5504
+    ],
+    [
+     0.6556,
+     0.0849
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    11,
+    17,
+    19,
+    24
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.8276,
+   "cond_label": "M-noE",
+   "seed_from_dir": 8,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_MnoE_s9",
+   "condition": "M-noE",
+   "seed": 9,
+   "train_proposer": true,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    29,
+    53,
+    79
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7052,
+     0.4414
+    ],
+    [
+     0.6631,
+     0.0061
+    ],
+    [
+     0.5715,
+     0.0219
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    29,
+    24,
+    26,
+    9
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.0888,
+   "cond_label": "M-noE",
+   "seed_from_dir": 9,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_MnoE_s10",
+   "condition": "M-noE",
+   "seed": 10,
+   "train_proposer": true,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 2,
+   "proposer_skipped": 1,
+   "proposer_pairs_by_boundary": [
+    7,
+    31,
+    45
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6648,
+     0.4634
+    ],
+    [
+     0.6872,
+     0.0208
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    7,
+    24,
+    14,
+    9
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 2,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.9079,
+   "cond_label": "M-noE",
+   "seed_from_dir": 10,
+   "T_pass1": 0.44784876140808344
+  },
+  {
+   "run": "F_Mh_s1",
+   "condition": "M-h",
+   "seed": 1,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    25,
+    20,
+    14,
+    9
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.8094,
+   "cond_label": "M-h",
+   "seed_from_dir": 1,
+   "T_pass1": 0.4302477183833116
+  },
+  {
+   "run": "F_Mh_s2",
+   "condition": "M-h",
+   "seed": 2,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    25,
+    31,
+    13,
+    27
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.771,
+   "cond_label": "M-h",
+   "seed_from_dir": 2,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_Mh_s3",
+   "condition": "M-h",
+   "seed": 3,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    11,
+    22,
+    22,
+    34
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.7367,
+   "cond_label": "M-h",
+   "seed_from_dir": 3,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_Mh_s4",
+   "condition": "M-h",
+   "seed": 4,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    23,
+    28,
+    28,
+    20
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.7501,
+   "cond_label": "M-h",
+   "seed_from_dir": 4,
+   "T_pass1": 0.43415906127770537
+  },
+  {
+   "run": "F_Mh_s5",
+   "condition": "M-h",
+   "seed": 5,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    33,
+    27,
+    20,
+    34
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.7821,
+   "cond_label": "M-h",
+   "seed_from_dir": 5,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_Mh_s6",
+   "condition": "M-h",
+   "seed": 6,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    20,
+    26,
+    32,
+    18
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.7173,
+   "cond_label": "M-h",
+   "seed_from_dir": 6,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_Mh_s7",
+   "condition": "M-h",
+   "seed": 7,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    24,
+    14,
+    40,
+    36
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.7105,
+   "cond_label": "M-h",
+   "seed_from_dir": 7,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_Mh_s8",
+   "condition": "M-h",
+   "seed": 8,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    12,
+    14,
+    19,
+    18
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.6775,
+   "cond_label": "M-h",
+   "seed_from_dir": 8,
+   "T_pass1": 0.44198174706649285
+  },
+  {
+   "run": "F_Mh_s9",
+   "condition": "M-h",
+   "seed": 9,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    29,
+    16,
+    20,
+    9
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.785,
+   "cond_label": "M-h",
+   "seed_from_dir": 9,
+   "T_pass1": 0.44002607561929596
+  },
+  {
+   "run": "F_Mh_s10",
+   "condition": "M-h",
+   "seed": 10,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    7,
+    24,
+    14,
+    6
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 2,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 1.7721,
+   "cond_label": "M-h",
+   "seed_from_dir": 10,
+   "T_pass1": 0.44784876140808344
+  },
+  {
+   "run": "F_ME_s1",
+   "condition": "M-E",
+   "seed": 1,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    159,
+    216,
+    209
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 0,
+   "learn_cost_gpu_h": 1.2767,
+   "cond_label": "M-E",
+   "seed_from_dir": 1,
+   "T_pass1": 0.4784876140808344
+  },
+  {
+   "run": "F_ME_s2",
+   "condition": "M-E",
+   "seed": 2,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    155,
+    159,
+    282
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 0,
+   "learn_cost_gpu_h": 1.2384,
+   "cond_label": "M-E",
+   "seed_from_dir": 2,
+   "T_pass1": 0.4863102998696219
+  },
+  {
+   "run": "F_ME_s3",
+   "condition": "M-E",
+   "seed": 3,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 3,
+   "executor_items_by_boundary": [
+    157,
+    202,
+    202
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 0,
+   "learn_cost_gpu_h": 1.2001,
+   "cond_label": "M-E",
+   "seed_from_dir": 3,
+   "T_pass1": 0.4934810951760104
+  },
+  {
+   "run": "F_ME_s4",
+   "condition": "M-E",
+   "seed": 4,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    155,
+    152,
+    229
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 0,
+   "learn_cost_gpu_h": 0.9925,
+   "cond_label": "M-E",
+   "seed_from_dir": 4,
+   "T_pass1": 0.45241199478487615
+  },
+  {
+   "run": "F_ME_s5",
+   "condition": "M-E",
+   "seed": 5,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    157,
+    209,
+    184
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 0,
+   "learn_cost_gpu_h": 1.1102,
+   "cond_label": "M-E",
+   "seed_from_dir": 5,
+   "T_pass1": 0.49869621903520206
+  },
+  {
+   "run": "F_ME_s6",
+   "condition": "M-E",
+   "seed": 6,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 3,
+   "executor_items_by_boundary": [
+    159,
+    231,
+    240
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 0,
+   "learn_cost_gpu_h": 1.2849,
+   "cond_label": "M-E",
+   "seed_from_dir": 6,
+   "T_pass1": 0.4791395045632334
+  },
+  {
+   "run": "F_ME_s7",
+   "condition": "M-E",
+   "seed": 7,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    166,
+    160,
+    268
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 0,
+   "learn_cost_gpu_h": 1.1056,
+   "cond_label": "M-E",
+   "seed_from_dir": 7,
+   "T_pass1": 0.4817470664928292
+  },
+  {
+   "run": "F_ME_s8",
+   "condition": "M-E",
+   "seed": 8,
+   "train_proposer": false,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    160,
+    153,
+    331
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 0,
+   "learn_cost_gpu_h": 1.2027,
+   "cond_label": "M-E",
+   "seed_from_dir": 8,
+   "T_pass1": 0.4765319426336376
+  },
+  {
+   "run": "F_Fclosed_s1",
+   "condition": "F-closed",
+   "seed": 1,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 37,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 0.7431,
+   "cond_label": "F-closed",
+   "seed_from_dir": 1,
+   "T_pass1": 0.40091264667535853
+  },
+  {
+   "run": "F_Fclosed_s2",
+   "condition": "F-closed",
+   "seed": 2,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 35,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 0.7254,
+   "cond_label": "F-closed",
+   "seed_from_dir": 2,
+   "T_pass1": 0.39895697522816165
+  },
+  {
+   "run": "F_Fclosed_s3",
+   "condition": "F-closed",
+   "seed": 3,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 33,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 0.7552,
+   "cond_label": "F-closed",
+   "seed_from_dir": 3,
+   "T_pass1": 0.42242503259452413
+  },
+  {
+   "run": "F_Fclosed_s4",
+   "condition": "F-closed",
+   "seed": 4,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 32,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 0.7185,
+   "cond_label": "F-closed",
+   "seed_from_dir": 4,
+   "T_pass1": 0.4048239895697523
+  },
+  {
+   "run": "F_Fclosed_s5",
+   "condition": "F-closed",
+   "seed": 5,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 28,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 0.7299,
+   "cond_label": "F-closed",
+   "seed_from_dir": 5,
+   "T_pass1": 0.40091264667535853
+  },
+  {
+   "run": "F_Fclosed_s6",
+   "condition": "F-closed",
+   "seed": 6,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 24,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 0.8025,
+   "cond_label": "F-closed",
+   "seed_from_dir": 6,
+   "T_pass1": 0.38722294654498046
+  },
+  {
+   "run": "F_Fclosed_s7",
+   "condition": "F-closed",
+   "seed": 7,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 27,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 0.7301,
+   "cond_label": "F-closed",
+   "seed_from_dir": 7,
+   "T_pass1": 0.40808344198174706
+  },
+  {
+   "run": "F_Fclosed_s8",
+   "condition": "F-closed",
+   "seed": 8,
+   "train_proposer": false,
+   "train_executor": false,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 0,
+   "proposer_updates": 0,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 0,
+   "executor_trained": 0,
+   "executor_replaced": 0,
+   "executor_items_by_boundary": [],
+   "harness_acceptances": 32,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 0.705,
+   "cond_label": "F-closed",
+   "seed_from_dir": 8,
+   "T_pass1": 0.3956975228161669
+  },
+  {
+   "run": "F_Mtool0_s1",
+   "condition": "M+C-tool0",
+   "seed": 1,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 2,
+   "proposer_skipped": 1,
+   "proposer_pairs_by_boundary": [
+    9,
+    21,
+    39
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6741,
+     0.624
+    ],
+    [
+     0.5479,
+     0.0766
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    9,
+    12,
+    18,
+    16
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    117,
+    114,
+    229
+   ],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.0818,
+   "cond_label": "M-tool0",
+   "seed_from_dir": 1,
+   "T_pass1": 0.4680573663624511
+  },
+  {
+   "run": "F_Mtool0_s2",
+   "condition": "M+C-tool0",
+   "seed": 2,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 1,
+   "proposer_skipped": 2,
+   "proposer_pairs_by_boundary": [
+    8,
+    12,
+    36
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6208,
+     0.4206
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    8,
+    4,
+    24,
+    16
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 3,
+   "executor_items_by_boundary": [
+    119,
+    207,
+    214
+   ],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.962,
+   "cond_label": "M-tool0",
+   "seed_from_dir": 2,
+   "T_pass1": 0.4973924380704042
+  },
+  {
+   "run": "F_Mtool0_s3",
+   "condition": "M+C-tool0",
+   "seed": 3,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    34,
+    59,
+    80
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6445,
+     0.4661
+    ],
+    [
+     0.7176,
+     0.6358
+    ],
+    [
+     0.5777,
+     0.663
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    34,
+    25,
+    21,
+    12
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    114,
+    218,
+    223
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.3672,
+   "cond_label": "M-tool0",
+   "seed_from_dir": 3,
+   "T_pass1": 0.4895697522816167
+  },
+  {
+   "run": "F_Mjudge_s1",
+   "condition": "M-judge",
+   "seed": 1,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    17,
+    19,
+    19
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.8102,
+     0.5626
+    ],
+    [
+     0.7008,
+     0.6403
+    ],
+    [
+     0.6702,
+     0.5201
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    17,
+    2,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 3,
+   "executor_items_by_boundary": [
+    157,
+    320,
+    311
+   ],
+   "harness_acceptances": 33,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.9761,
+   "cond_label": "M-judge",
+   "seed_from_dir": 1,
+   "T_pass1": 0.4921773142112125
+  },
+  {
+   "run": "F_Mjudge_s2",
+   "condition": "M-judge",
+   "seed": 2,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    16,
+    20,
+    21
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.8001,
+     0.6712
+    ],
+    [
+     0.7006,
+     0.554
+    ],
+    [
+     0.7506,
+     0.3797
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    16,
+    4,
+    1,
+    2
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    175,
+    258,
+    243
+   ],
+   "harness_acceptances": 40,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.4285,
+   "cond_label": "M-judge",
+   "seed_from_dir": 2,
+   "T_pass1": 0.4426336375488918
+  },
+  {
+   "run": "F_Mjudge_s3",
+   "condition": "M-judge",
+   "seed": 3,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 1,
+   "proposer_skipped": 2,
+   "proposer_pairs_by_boundary": [
+    7,
+    14,
+    18
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6731,
+     0.5671
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    7,
+    7,
+    4,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    162,
+    295,
+    293
+   ],
+   "harness_acceptances": 38,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.9441,
+   "cond_label": "M-judge",
+   "seed_from_dir": 3,
+   "T_pass1": 0.4498044328552803
+  },
+  {
+   "run": "F_Mjudge_s4",
+   "condition": "M-judge",
+   "seed": 4,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 0,
+   "proposer_skipped": 3,
+   "proposer_pairs_by_boundary": [
+    7,
+    11,
+    11
+   ],
+   "proposer_loss_first_last": [],
+   "reliable_pairs_by_block": [
+    7,
+    4,
+    0,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 1,
+   "executor_items_by_boundary": [
+    172,
+    224,
+    231
+   ],
+   "harness_acceptances": 35,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.0331,
+   "cond_label": "M-judge",
+   "seed_from_dir": 4,
+   "T_pass1": 0.44589308996088656
+  },
+  {
+   "run": "F_Mjudge_s5",
+   "condition": "M-judge",
+   "seed": 5,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 200,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    16,
+    16,
+    17
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7015,
+     0.5219
+    ],
+    [
+     0.6358,
+     0.427
+    ],
+    [
+     0.7362,
+     0.1333
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    16,
+    0,
+    1,
+    0
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    199,
+    262,
+    301
+   ],
+   "harness_acceptances": 32,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 3.2502,
+   "cond_label": "M-judge",
+   "seed_from_dir": 5,
+   "T_pass1": 0.44132985658409385
+  },
+  {
+   "run": "F_Mm50_s1",
+   "condition": "M",
+   "seed": 1,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 50,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 2,
+   "proposer_skipped": 1,
+   "proposer_pairs_by_boundary": [
+    11,
+    22,
+    31
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7013,
+     0.5617
+    ],
+    [
+     0.6543,
+     0.2872
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    11,
+    11,
+    9,
+    4
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 3,
+   "executor_items_by_boundary": [
+    159,
+    215,
+    222
+   ],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.4909,
+   "cond_label": "M-m50",
+   "seed_from_dir": 1,
+   "T_pass1": 0.49608865710560623
+  },
+  {
+   "run": "F_Mm50_s2",
+   "condition": "M",
+   "seed": 2,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 50,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 3,
+   "proposer_skipped": 0,
+   "proposer_pairs_by_boundary": [
+    20,
+    28,
+    42
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7002,
+     0.5261
+    ],
+    [
+     0.6356,
+     0.6325
+    ],
+    [
+     0.5821,
+     0.1368
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    20,
+    8,
+    14,
+    13
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 1,
+   "executor_items_by_boundary": [
+    154,
+    158,
+    165
+   ],
+   "harness_acceptances": 1,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.0852,
+   "cond_label": "M-m50",
+   "seed_from_dir": 2,
+   "T_pass1": 0.4511082138200782
+  },
+  {
+   "run": "F_Mm50_s3",
+   "condition": "M",
+   "seed": 3,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 50,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 2,
+   "proposer_skipped": 1,
+   "proposer_pairs_by_boundary": [
+    14,
+    23,
+    28
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7131,
+     0.6218
+    ],
+    [
+     0.6396,
+     0.408
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    14,
+    9,
+    5,
+    9
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    157,
+    157,
+    242
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.1851,
+   "cond_label": "M-m50",
+   "seed_from_dir": 3,
+   "T_pass1": 0.4661016949152542
+  },
+  {
+   "run": "F_Mm50_s4",
+   "condition": "M",
+   "seed": 4,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 50,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 2,
+   "proposer_skipped": 1,
+   "proposer_pairs_by_boundary": [
+    8,
+    17,
+    26
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.7535,
+     0.688
+    ],
+    [
+     0.6139,
+     0.3523
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    8,
+    9,
+    9,
+    16
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    155,
+    152,
+    229
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.0896,
+   "cond_label": "M-m50",
+   "seed_from_dir": 4,
+   "T_pass1": 0.45241199478487615
+  },
+  {
+   "run": "F_Mm50_s5",
+   "condition": "M",
+   "seed": 5,
+   "train_proposer": true,
+   "train_executor": true,
+   "gate_m": 50,
+   "proposer_boundaries_logged": 3,
+   "proposer_updates": 2,
+   "proposer_skipped": 1,
+   "proposer_pairs_by_boundary": [
+    13,
+    25,
+    36
+   ],
+   "proposer_loss_first_last": [
+    [
+     0.6645,
+     0.5229
+    ],
+    [
+     0.6784,
+     0.2049
+    ]
+   ],
+   "reliable_pairs_by_block": [
+    13,
+    12,
+    11,
+    7
+   ],
+   "executor_boundaries_logged": 3,
+   "executor_trained": 3,
+   "executor_replaced": 2,
+   "executor_items_by_boundary": [
+    157,
+    208,
+    193
+   ],
+   "harness_acceptances": 0,
+   "rounds_logged": 40,
+   "learn_cost_gpu_h": 2.1942,
+   "cond_label": "M-m50",
+   "seed_from_dir": 5,
+   "T_pass1": 0.4869621903520209
+  }
+ ],
+ "self_check_problems": []
+}
