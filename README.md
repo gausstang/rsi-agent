@@ -1,6 +1,6 @@
 # rsi-agent
 
-Code, preregistration and analysis scripts for the study **"Stagnation Mechanisms and Feedback Effectiveness in Agent Recursive Self-Improvement: A Preregistered Study with Small Open-Weight Language Models"** (HuanWen Tang, aSSIST University; ORCID [0009-0001-5870-4954](https://orcid.org/0009-0001-5870-4954)).
+Code, preregistration and analysis scripts for the study **"Stagnation Mechanisms and Feedback Effectiveness in Agent Recursive Self-Improvement: A Preregistered Study with Small Open-Weight Language Models"** (HuanWen Tang, aSSIST University, ORCID [0009-0001-5870-4954](https://orcid.org/0009-0001-5870-4954); Xuren Wang, Capital Normal University, ORCID [0000-0001-8460-0764](https://orcid.org/0000-0001-8460-0764)).
 
 ## What the study does
 

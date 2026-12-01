@@ -10,6 +10,11 @@ authors:
     orcid: "https://orcid.org/0009-0001-5870-4954"
     affiliation: "aSSIST University"
     email: gauss.tang@stud.assist.ac.kr
+  - family-names: Wang
+    given-names: Xuren
+    orcid: "https://orcid.org/0000-0001-8460-0764"
+    affiliation: "Capital Normal University"
+    email: wangxuren@cnu.edu.cn
 keywords:
   - recursive self-improvement
   - LLM agents
