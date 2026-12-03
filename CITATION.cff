@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Stagnation Mechanisms and Feedback Effectiveness in Agent Recursive Self-Improvement: code, preregistration and analysis scripts"
-version: "1.0.0"
+version: "1.0.1"
 license: MIT
 repository-code: "https://github.com/gausstang/rsi-agent"
 authors:

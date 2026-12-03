@@ -28,6 +28,7 @@ Seven primary hypotheses (eight tests, Holm correction) and nine secondary hypot
 - Each analysis script was frozen and hashed before the results of its test family were inspected. The registered hashes are listed in the preregistration log; compare them with `sha256sum` before reuse.
 - Later changes are recorded in dated addenda. The log states when each addendum was drafted and when it was entered.
 - This repository is the first public deposit of these documents.
+- Two exploratory analyses were added after all registered results were known, each entered in the log before it was run: E5 (`exposure_audit.py`, proposer-training exposure and per-seed table) and E6 (`bird_regrade.py`, re-grading under the comparison rule of the official BIRD evaluation script; added in release 1.0.1). Neither changes a registered decision.
 
 ## Data and outputs
 
