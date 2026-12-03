@@ -716,3 +716,16 @@ a588ea427224588cca3cd2008a6094736b5fcb9adf66907f2842c267a7611b0f  analysis/e6_bi
 417d836e344cfcb2ad327a6063af98651e0d9f006d01c206795769684c660137  analysis/e6_bird_rule_run1/e6_grades.json.gz
 e96abfb4cddef4f0a9f3c6a735bbd935a2bae9f974bff34f1bb441894d53ff3c  analysis/e6_bird_rule_run1/e6_selfcheck.json
 ```
+
+
+**Clarification of the E5 result entry (added 2026-12-03).** In the E5 result entry, "on 7 to 97 cumulative preference pairs" gives the range over all 60 block boundaries of M and M-noE, including the three skipped first boundaries in each condition, which had 7, 11 and 11 pairs (fewer than the 15 required). The DPO updates that were applied used 21 to 87 cumulative pairs in M and 20 to 97 in M-noE. Both ranges come from `analysis/exposure/per_run.csv` (SHA-256 `c47140e1b928ebba8e2d29a444e5376f7b87c195b960fdc197cb3c63abc0beb6`), which is unchanged; this note corrects only the wording of the entry. The manuscript reports the applied ranges.
+
+**Archive completeness check (2026-12-03).** Before releasing the rented GPU instance, we listed the files on it that were written after the archive snapshots. Three result files in `runs/`, which `.gitignore` excludes, were written on 2026-11-15, after `results_2026-11-13.tar.gz` was packed, and were not in `analysis_2026-11-25.tar.gz`. We committed them unchanged at their original paths in 74239cb:
+
+```
+c967d5c97b206f358b4e38184941e96082a52d3ecf1d527a70fa4920c7b84791  runs/pc/pc_results.json
+38bde8c1a1a6a9c9cf881a3226e28c30d30c85baf74ff691338d8863c0f358aa  runs/rolling/hs8_results.json
+9a7f024feb74a29cbacf84fc08511779f16ea3237b9cd4ad433a3c86ea0c551c  runs/ustep_extra/extra_results.json
+```
+
+The three files in `runs/pc2/` written after 2026-11-13 are in `analysis_2026-11-25.tar.gz`. The 33 database copies of the ground-truth sensitivity check (version 2, `analysis/gt_v2/dbs/`, 2.2 GB) are not archived: `gt_sensitivity.py` rebuilds them from BIRD, keeping each row by a fixed hash of (seed 20261116, copy, table, rowid), and `analysis/gt_v2/gt_questions.json` records the number of rows kept in every table. The outputs of the check, including `analysis/gt_v2/strict.json.gz`, are archived. No code and no registered result changed.
