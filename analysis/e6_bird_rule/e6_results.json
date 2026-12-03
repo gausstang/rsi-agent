@@ -1,0 +1,802 @@
+{
+ "script_sha256": "d135b6b0affb7352ca4d07c72a18d617af9a491fa30e3efc2a412820e10c579f",
+ "frozen_imports": {
+  "primary_analyze.py": "c53af4fcb22fac27db4042e6588821498e93592c628ecd745bd7529bacda588a",
+  "gt_sensitivity.py": "5e8eca62e6b78214581ce3a6144dfbd845637d99182aff025d7d2e258db84518",
+  "agent_rsi/common.py": "974091ca46fca1cbdda9fc1048c9b7fe9f2f952a8d02a2c6354d00f7b2555f4f",
+  "agent_rsi/sqlexec.py": "1f6240f77287a1c29faa6ec9c49fcda390251fee7a76744e4289bb3518b99d52"
+ },
+ "selfcheck": {
+  "answers": 102778,
+  "reproduced": 102774,
+  "explained": 4,
+  "unexplained": 0,
+  "official_rejects_registered_correct": 0,
+  "gold_changed": [
+   "dev1106_106",
+   "dev1106_1118",
+   "dev1106_121",
+   "dev1106_127",
+   "dev1106_139",
+   "dev1106_143",
+   "dev1106_158",
+   "dev1106_178"
+  ]
+ },
+ "thresholds": {
+  "HP2": 0.00625,
+  "HP4": 0.0071428571428571435
+ },
+ "gradings": {
+  "registered": {
+   "pass1_mean": {
+    "S0": 0.44002607561929596,
+    "M": 0.4767275097783573,
+    "M-noP": 0.48331160365058673,
+    "M-noE": 0.4408083441981748,
+    "M-h": 0.43943937418513696,
+    "M-E": 0.48085071707953064,
+    "F-closed": 0.4023794002607562,
+    "M-judge": 0.45436766623207303,
+    "M-m50": 0.4705345501955671
+   },
+   "HP2": {
+    "estimate": 0.07545632333767927,
+    "ci95": [
+     0.05056025807502322,
+     0.10035238860033531
+    ],
+    "p": 0.0001826562934625815,
+    "holds": true,
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "HP4": {
+    "components": {
+     "proposer": {
+      "estimate": -0.0026075619295958473,
+      "ci95": [
+       -0.008928452321028906,
+       0.0037133284618372114
+      ],
+      "p": 0.37506986190375846,
+      "tost_ci90": [
+       -0.007729622462342347,
+       0.0025144986031506527
+      ],
+      "equivalent_1pp": true
+     },
+     "executor": {
+      "estimate": 0.039895697522816166,
+      "ci95": [
+       0.02437291859924084,
+       0.05541847644639149
+      ],
+      "p": 0.000254947641844777,
+      "tost_ci90": [
+       0.027316992884818425,
+       0.05247440216081391
+      ],
+      "equivalent_1pp": false
+     },
+     "interaction": {
+      "estimate": -0.007953063885267281,
+      "ci95": [
+       -0.017898615183566585,
+       0.001992487413032023
+      ],
+      "p": 0.10390631743381715,
+      "tost_ci90": [
+       -0.01601232652498459,
+       0.00010619875445002855
+      ],
+      "equivalent_1pp": false
+     }
+    },
+    "p": 0.000764842925534331,
+    "holds": true,
+    "proposer_equivalent_1pp": true,
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "M_minus_ME": {
+    "estimate": -0.003014993481095178,
+    "ci95": [
+     -0.03180762966505861,
+     0.02577764270286825
+    ],
+    "p_two_sided": 0.8115426253040462,
+    "tost_ci90": [
+     -0.02608416079659288,
+     0.020054173834402524
+    ],
+    "equivalent_1pp": false,
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "M_minus_S0": {
+    "estimate": 0.03670143415906127,
+    "ci95_t": [
+     0.019007952284341493,
+     0.05439491603378105
+    ],
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "per_seed_1_8": {
+    "M": {
+     "1": 0.4895697522816167,
+     "2": 0.4282920469361147,
+     "3": 0.4661016949152542,
+     "4": 0.48891786179921776,
+     "5": 0.4869621903520209,
+     "6": 0.45632333767926986,
+     "7": 0.48370273794002605,
+     "8": 0.5228161668839635
+    },
+    "F-closed": {
+     "1": 0.40091264667535853,
+     "2": 0.39895697522816165,
+     "3": 0.42242503259452413,
+     "4": 0.4048239895697523,
+     "5": 0.40091264667535853,
+     "6": 0.38722294654498046,
+     "7": 0.40808344198174706,
+     "8": 0.3956975228161669
+    },
+    "M-E": {
+     "1": 0.4784876140808344,
+     "2": 0.4863102998696219,
+     "3": 0.4934810951760104,
+     "4": 0.45241199478487615,
+     "5": 0.49869621903520206,
+     "6": 0.4791395045632334,
+     "7": 0.4817470664928292,
+     "8": 0.4765319426336376
+    }
+   },
+   "flips_by_condition": null
+  },
+  "official rule": {
+   "pass1_mean": {
+    "S0": 0.4406779661016949,
+    "M": 0.47744458930899614,
+    "M-noP": 0.4839634941329856,
+    "M-noE": 0.4414602346805737,
+    "M-h": 0.44009126466753584,
+    "M-E": 0.48174706649282917,
+    "F-closed": 0.40319426336375486,
+    "M-judge": 0.45541069100391135,
+    "M-m50": 0.4711864406779661
+   },
+   "HP2": {
+    "estimate": 0.0753748370273794,
+    "ci95": [
+     0.050371311052871855,
+     0.10037836300188696
+    ],
+    "p": 0.00018890964564020904,
+    "holds": true,
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "HP4": {
+    "components": {
+     "proposer": {
+      "estimate": -0.0025749674054758643,
+      "ci95": [
+       -0.008942940986749439,
+       0.003793006175797711
+      ],
+      "p": 0.38418547232060335,
+      "tost_ci90": [
+       -0.00773518125737575,
+       0.0025852464464240217
+      ],
+      "equivalent_1pp": true
+     },
+     "executor": {
+      "estimate": 0.03992829204693611,
+      "ci95": [
+       0.02440354801390599,
+       0.05545303607996623
+      ],
+      "p": 0.0002536709987461002,
+      "tost_ci90": [
+       0.027347995005185477,
+       0.05250858908868675
+      ],
+      "equivalent_1pp": false
+     },
+     "interaction": {
+      "estimate": -0.007887874837027376,
+      "ci95": [
+       -0.01791966522267209,
+       0.0021439155486173388
+      ],
+      "p": 0.10899856984022649,
+      "tost_ci90": [
+       -0.016017020325254556,
+       0.00024127065119980418
+      ],
+      "equivalent_1pp": false
+     }
+    },
+    "p": 0.0007610129962383006,
+    "holds": true,
+    "proposer_equivalent_1pp": true,
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "M_minus_ME": {
+    "estimate": -0.0031779661016949137,
+    "ci95": [
+     -0.03209486038214403,
+     0.025738928178754204
+    ],
+    "p_two_sided": 0.8024400951437132,
+    "tost_ci90": [
+     -0.02634669119300094,
+     0.019990758989611113
+    ],
+    "equivalent_1pp": false,
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "M_minus_S0": {
+    "estimate": 0.03676662320730119,
+    "ci95_t": [
+     0.019047008457698245,
+     0.05448623795690413
+    ],
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "per_seed_1_8": {
+    "M": {
+     "1": 0.49022164276401564,
+     "2": 0.42894393741851367,
+     "3": 0.4667535853976532,
+     "4": 0.49022164276401564,
+     "5": 0.4876140808344198,
+     "6": 0.45697522816166886,
+     "7": 0.48435462842242505,
+     "8": 0.5234680573663625
+    },
+    "F-closed": {
+     "1": 0.4015645371577575,
+     "2": 0.39960886571056065,
+     "3": 0.423728813559322,
+     "4": 0.40547588005215124,
+     "5": 0.4015645371577575,
+     "6": 0.3878748370273794,
+     "7": 0.409387222946545,
+     "8": 0.3963494132985658
+    },
+    "M-E": {
+     "1": 0.47979139504563234,
+     "2": 0.4869621903520209,
+     "3": 0.4941329856584094,
+     "4": 0.4530638852672751,
+     "5": 0.5,
+     "6": 0.4804432855280313,
+     "7": 0.48239895697522817,
+     "8": 0.4771838331160365
+    }
+   },
+   "flips_by_condition": {
+    "S0": 1,
+    "M": 11,
+    "M-noP": 10,
+    "M-noE": 10,
+    "M-h": 10,
+    "M-E": 11,
+    "F-closed": 10,
+    "M-judge": 8,
+    "M-m50": 5
+   }
+  }
+ },
+ "examples": {
+  "S0": [
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   }
+  ],
+  "M": [
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_44",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(435.0, 'Los Angeles')"
+    ],
+    "gold": [
+     "(435, 'Los Angeles')"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   }
+  ],
+  "M-noP": [
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   }
+  ],
+  "M-noE": [
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   }
+  ],
+  "M-h": [
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   }
+  ],
+  "M-E": [
+   {
+    "qid": "dev1106_44",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(435.0, 'Los Angeles')"
+    ],
+    "gold": [
+     "(435, 'Los Angeles')"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   }
+  ],
+  "F-closed": [
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_44",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(435.0, 'Los Angeles')"
+    ],
+    "gold": [
+     "(435, 'Los Angeles')"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   }
+  ],
+  "M-judge": [
+   {
+    "qid": "dev1106_222",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(-39.0,)"
+    ],
+    "gold": [
+     "(-39,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_44",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(435.0, 'Los Angeles')"
+    ],
+    "gold": [
+     "(435, 'Los Angeles')"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   }
+  ],
+  "M-m50": [
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   },
+   {
+    "qid": "dev1106_402",
+    "kind": "integer-valued float vs integer",
+    "pred": [
+     "(0.0,)"
+    ],
+    "gold": [
+     "(0,)"
+    ]
+   }
+  ]
+ }
+}

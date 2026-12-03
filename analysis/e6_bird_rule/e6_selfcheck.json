@@ -1,0 +1,17 @@
+{
+ "answers": 102778,
+ "reproduced": 102774,
+ "explained": 4,
+ "unexplained": 0,
+ "official_rejects_registered_correct": 0,
+ "gold_changed": [
+  "dev1106_106",
+  "dev1106_1118",
+  "dev1106_121",
+  "dev1106_127",
+  "dev1106_139",
+  "dev1106_143",
+  "dev1106_158",
+  "dev1106_178"
+ ]
+}
