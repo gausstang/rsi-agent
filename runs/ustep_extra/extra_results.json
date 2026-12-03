@@ -1,0 +1,77 @@
+{
+ "hs9": {
+  "true_gain": {
+   "n": 40,
+   "mean": 0.004671875000000001,
+   "lo": 0.0008303906249999997,
+   "hi": 0.008384609374999998
+  },
+  "p_improve": {
+   "n": 40,
+   "mean": 0.0152139615210227,
+   "lo": 0.003023521830883769,
+   "hi": 0.029553742758046255
+  },
+  "supported": true
+ },
+ "shuffled": {
+  "8B|true_gain": {
+   "n": 40,
+   "mean": -0.00056875,
+   "lo": -0.002362578125,
+   "hi": 0.0014039062499999959
+  },
+  "4B|true_gain": {
+   "n": 40,
+   "mean": -0.0018406249999999998,
+   "lo": -0.004247265625,
+   "hi": 0.0004157031249999995
+  },
+  "8B|p_improve": {
+   "n": 40,
+   "mean": 0.0021007441721906184,
+   "lo": -0.0004782591399999439,
+   "hi": 0.00526879274498043
+  },
+  "4B|p_improve": {
+   "n": 40,
+   "mean": -0.009618677015412757,
+   "lo": -0.0220629718488255,
+   "hi": 0.001466389696022945
+  }
+ },
+ "recognition": {
+  "8B": {
+   "n": 40,
+   "accuracy": 0.5,
+   "lo": 0.35,
+   "hi": 0.65,
+   "majority_class": "B",
+   "majority_rate": 0.85,
+   "ties": 3,
+   "supported": true,
+   "crosstab_recognised_x_oracle_effective": {
+    "False|False": 18,
+    "False|True": 2,
+    "True|False": 19,
+    "True|True": 1
+   }
+  },
+  "4B": {
+   "n": 40,
+   "accuracy": 0.8,
+   "lo": 0.675,
+   "hi": 0.925,
+   "majority_class": "B",
+   "majority_rate": 0.85,
+   "ties": 3,
+   "supported": true,
+   "crosstab_recognised_x_oracle_effective": {
+    "False|False": 5,
+    "False|True": 3,
+    "True|False": 25,
+    "True|True": 7
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+[
+ {
+  "parent_src": "S0",
+  "weakening": "vals",
+  "field": "sample_values_per_col",
+  "parent": "53c90649eb0c9e60",
+  "weakened": "b8c5dbd6c685ba69",
+  "calibration": {
+   "gain": 0.005,
+   "lo": -0.016208983497116993,
+   "hi": 0.026208983497116995
+  },
+  "used": false
+ },
+ {
+  "parent_src": "S0",
+  "weakening": "tool",
+  "field": "tool_enabled",
+  "parent": "53c90649eb0c9e60",
+  "weakened": "f8ce114f254f235b",
+  "calibration": {
+   "gain": -0.007,
+   "lo": -0.027089383886643833,
+   "hi": 0.013089383886643834
+  },
+  "used": false
+ }
+]
