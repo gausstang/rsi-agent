@@ -698,3 +698,21 @@ The script `bird_regrade.py` (SHA-256 `d135b6b0affb7352ca4d07c72a18d617af9a491fa
 - **Analysis.** Under the archived and the official-rule grades, the script reports pass@1 by condition, the number of changed grades by condition and their kind, and recomputes with the frozen Student-t functions HP2 (M − F-closed, seeds 1–8), HP4 (seeds 1–10, omnibus and the TOST of the proposer effect at ±1 pp), M − M-E (seeds 1–8) and M − S0 (seeds 1–10).
 - **Decision rule.** HP2 and HP4 keep their decisions under the official comparison rule if their tests pass at the Holm thresholds they faced in the primary analysis (0.05/8 and 0.05/7). E6 enters no test family and changes no registered decision. The manuscript reports E6 as a sensitivity analysis and will not be submitted before its results exist.
 - **Command.** `python bird_regrade.py --out analysis/e6_bird_rule 2>&1 | tee analysis/e6_bird_rule_console.txt`
+
+**E6 result (run 2026-12-03).** `bird_regrade.py` with the SHA-256 above, committed together with the E6 entry in d8e167c before the first run. Run 1 re-executed every answer and passed the self-check, then stopped with `ModuleNotFoundError: No module named 'scipy'` when the frozen `primary_analyze.t_greater` imported scipy; it computed no test. We installed scipy in the same conda environment with conda (Python 3.12.3, scipy 1.18.1, numpy 2.5.4), moved the outputs of run 1 to `analysis/e6_bird_rule_run1/`, and ran the unchanged script again with the same command. The decompressed grade files of the two runs are identical.
+
+- **Gold.** 1,526 of 1,534 gold results equal `gold_index.jsonl`; the 8 that differ are the date-dependent queries found by the ground-truth sensitivity check (version 2).
+- **Self-check.** 102,774 of 102,778 archived grades reproduced; 4 differences explained (the re-executed result differs from the archived one: dev1106_384 in M-E seed 6 and M-judge seed 5, dev1106_879 in F-closed seeds 3 and 8; they keep their archived grade, wrong); 0 unexplained; 0 registered-correct answers that the official rule rejects.
+- **Changed grades.** 76 of 102,778, all from wrong to correct and all from an integer-valued float compared with an integer (for example 0.0 with 0), on 4 questions; dev1106_402 changed in all 67 units. By condition, summed over runs: S0 1, M 11, M-noP 10, M-noE 10, M-h 10, M-E 11, F-closed 10, M-judge 8, M-m50 5. Pass@1 rose by 0.07 to 0.10 pp per condition (S0 44.00% to 44.07%, M 47.67% to 47.74%, F-closed 40.24% to 40.32%).
+- **Tests under the official-rule grades.** HP2 +7.54 pp [5.04, 10.04], p = 0.00019. HP4: executor +3.99 pp [2.44, 5.55], proposer −0.26 pp (90% interval −0.77 to +0.26), interaction −0.79 pp [−1.79, 0.21], omnibus p = 0.00076. M − M-E −0.32 pp; M − S0 +3.68 pp. Under the archived grades the script reproduced the registered values (HP2 +7.55 pp [5.06, 10.04], p = 0.00018; HP4 omnibus p = 0.00076; M − M-E −0.30 pp; M − S0 +3.67 pp). HP2 and HP4 keep their decisions at 0.05/8 and 0.05/7, and the proposer effect stays within ±1 pp.
+- **Output files.** Committed to the public repository in 0584641 on 2026-12-03:
+
+```
+bef84b8fb2f4c23c9e254de699fc9634ed8cad55365d7cfc64a02725c2d72cab  analysis/e6_bird_rule/e6_results.json
+b8cdb3aa89dd5f3974ee7c7ff5dc147664ba0676bb2aaaa2edf56c265a4a9507  analysis/e6_bird_rule/e6_grades.json.gz
+e96abfb4cddef4f0a9f3c6a735bbd935a2bae9f974bff34f1bb441894d53ff3c  analysis/e6_bird_rule/e6_selfcheck.json
+a588ea427224588cca3cd2008a6094736b5fcb9adf66907f2842c267a7611b0f  analysis/e6_bird_rule_console.txt
+38d51a8b40df6d739f9542a7ac4a3d7f27524e3f4ee18403ea2e0967db74bf4a  analysis/e6_bird_rule_run1/console.txt
+417d836e344cfcb2ad327a6063af98651e0d9f006d01c206795769684c660137  analysis/e6_bird_rule_run1/e6_grades.json.gz
+e96abfb4cddef4f0a9f3c6a735bbd935a2bae9f974bff34f1bb441894d53ff3c  analysis/e6_bird_rule_run1/e6_selfcheck.json
+```
